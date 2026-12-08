@@ -6,8 +6,8 @@ A multi-page personal portfolio and blog designed as an interactive descent thro
 
 - **Home:** An introduction at the ocean surface, with a depth explorer, animated marine life, and a sonar-discovery game.
 - **About:** A personal profile and interactive career/education expedition, with depth-locked stations, skill filters, language controls, and a background quiz.
-- **Projects:** A project showcase and deep-sea field-log entries.
-- **Blog:** A captain's log for personal writing.
+- **Projects:** Three Team 26 research stations with YouTube embeds, skill badges, and an interactive AND/OR breadboard gate simulator.
+- **Blog:** Filterable underwater logbooks with readable article dialogs.
 - **Shared simulator:** A live depth/zone/pressure HUD, anchor-drop navigation, motion-aware ocean visuals, and marine biology field cards.
 
 Visitors can scroll from the sunlit epipelagic zone through twilight and midnight waters into the abyss. Click a creature to read its real-world depth range and a science fact; each species is counted once in the HUD. Sonar reveals an additional collectible species, which can be logged from its field card.
@@ -18,15 +18,17 @@ Visitors can scroll from the sunlit epipelagic zone through twilight and midnigh
 .
 ├── index.html                 # Home and interactive depth explorer
 ├── about.html                 # About and expedition timeline
-├── projects.html              # Projects and field logs
-├── blog.html                  # Captain's Log
+├── projects.html              # Team 26 project stations and gate simulator
+├── blog.html                  # Filterable captain's log
 ├── css/
 │   ├── style.css              # Layout, components, responsive styles
 │   └── ocean-animations.css   # Waves, creatures, sonar and anchor motion
 ├── js/
 │   ├── main.js                # Shared navigation, footer and modal behavior
 │   ├── ocean-engine.js        # Depth HUD, species, sonar and field cards
-│   └── about-expedition.js    # Career station unlocks, skill filters and quiz
+│   ├── about-expedition.js    # Career station unlocks, skill filters and quiz
+│   ├── projects-engine.js     # Interactive AND/OR gate simulator
+│   └── blog-engine.js         # Category filters and article dialogs
 └── assets/
     └── profile.jpg            # Profile image
 ```
@@ -47,4 +49,4 @@ Keep the four HTML files, `css/`, `js/`, and `assets/` at the repository root so
 
 ## Personalization
 
-Update the page copy, career timeline, project entries, or blog posts directly in the corresponding HTML file. Change the marine species and their depth facts in `js/ocean-engine.js`; edit the skill filters or background quiz in `js/about-expedition.js`. Shared palette, layout, and component styles live in `css/style.css`; animation timing and keyframes live in `css/ocean-animations.css`.
+Update the page copy, career timeline, project entries, or blog posts directly in the corresponding HTML file. Change the marine species and their depth facts in `js/ocean-engine.js`; edit the skill filters or background quiz in `js/about-expedition.js`; tune the gate simulator in `js/projects-engine.js` and blog filters in `js/blog-engine.js`. Shared palette, layout, and component styles live in `css/style.css`; animation timing and keyframes live in `css/ocean-animations.css`.
