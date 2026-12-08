@@ -5,7 +5,21 @@
   const stations = [...document.querySelectorAll(".expedition-station[data-station-depth]")];
   const filterButtons = [...document.querySelectorAll("[data-skill-filter]")];
   const filterStatus = document.getElementById("skill-filter-status");
+  const treasureTemplate = document.getElementById("treasure-chest-template");
+  const unlockDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 30 : 2200;
   let scrollFrame = 0;
+
+  stations.forEach((station) => {
+    if (Number(station.dataset.stationDepth) === 0) return;
+    const seal = station.querySelector(".station-seal");
+    seal.classList.add("treasure-lock");
+    seal.removeAttribute("aria-hidden");
+    seal.setAttribute("role", "status");
+    seal.setAttribute("aria-live", "polite");
+    seal.replaceChildren(treasureTemplate.content.cloneNode(true));
+    station.classList.add("is-locked");
+    station.querySelector(".station-details").hidden = true;
+  });
 
   function getCurrentDepth() {
     if (!sections.length) return 0;
@@ -31,11 +45,18 @@
   function updateStations() {
     const depth = getCurrentDepth();
     stations.forEach((station) => {
-      const unlocked = depth >= Number(station.dataset.stationDepth);
-      station.classList.toggle("is-unlocked", unlocked);
-      station.classList.toggle("is-locked", !unlocked);
-      station.querySelector(".station-details").hidden = !unlocked;
-      station.querySelector(".station-seal").hidden = unlocked;
+      if (station.classList.contains("is-unlocked") || station.classList.contains("is-unlocking")) return;
+      station.classList.add("is-locked");
+      if (depth < Number(station.dataset.stationDepth)) return;
+
+      station.classList.add("is-unlocking");
+      station.querySelector(".treasure-status").textContent = "SIGNAL ACQUIRED · CHEST OPENING";
+      window.setTimeout(() => {
+        station.classList.remove("is-locked", "is-unlocking");
+        station.classList.add("is-unlocked");
+        station.querySelector(".station-details").hidden = false;
+        station.querySelector(".treasure-status").textContent = "RELICS SECURED · RECORD UNLOCKED";
+      }, unlockDuration);
     });
   }
 

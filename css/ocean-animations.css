@@ -2,6 +2,37 @@
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50% { transform: translateY(-9px) rotate(1deg); }
 }
+@keyframes ship-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(1.4deg); }
+}
+@keyframes wake-ripple {
+  0%, 100% { stroke-dashoffset: 0; opacity: .48; }
+  50% { stroke-dashoffset: 6; opacity: .95; }
+}
+@keyframes beacon-sweep {
+  from { opacity: .4; transform: rotate(-160deg); }
+  to { opacity: .82; transform: rotate(-137deg); }
+}
+@keyframes treasure-charge {
+  0%, 100% { box-shadow: inset 0 0 10px rgba(255,214,124,.05), 0 0 9px rgba(237,188,87,.08); }
+  48%, 68% { box-shadow: inset 0 0 42px rgba(255,222,130,.2), 0 0 28px rgba(252,204,99,.42); }
+}
+@keyframes treasure-open {
+  from { transform: rotate(0) translate(0,0); }
+  to { transform: rotate(-32deg) translate(-2px,-3px); }
+}
+@keyframes treasure-rise {
+  from { opacity: 0; transform: translateY(11px) scale(.8); }
+  to { opacity: 1; transform: translateY(-6px) scale(1); }
+}
+@keyframes treasure-unlock {
+  to { opacity: 0; transform: translateY(5px) scale(.7); }
+}
+@keyframes treasure-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes wave-drift {
   0% { transform: translateX(0) rotate(-2deg); }
   50% { transform: translateX(22px) rotate(-1deg); }
@@ -52,5 +83,7 @@
 .creature-button.jelly-drift { animation: jelly-drift 5s ease-in-out infinite; }
 .creature-button .creature-glow { animation: lure-glow 2.3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .surface-waves, .ocean-shimmer, .creature-button, .creature-button .creature-glow { animation: none !important; }
+  .surface-waves, .ocean-shimmer, .ship-icon, .ship-wake, .profile-porthole::before,
+  .creature-button, .creature-button .creature-glow, .treasure-lock, .chest-lid,
+  .chest-gem, .chest-lock, .station-details { animation: none !important; }
 }

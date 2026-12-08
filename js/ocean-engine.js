@@ -5,18 +5,21 @@
     {
       id: "clownfish", name: "Clownfish", scientific: "Amphiprioninae",
       range: "1–15 m", zone: "sunlight", className: "swim-right",
+      image: "assets/clownfish.jpg",
       fact: "Clownfish live among the stinging tentacles of sea anemones. A mucus coating helps protect them, while the fish can help defend the anemone from some predators.",
       color: "#ff9f59", position: [18, 30]
     },
     {
       id: "turtle", name: "Green sea turtle", scientific: "Chelonia mydas",
       range: "Surface to 1,200 m", zone: "sunlight", className: "swim-left",
+      image: "assets/green-turtle.jpg",
       fact: "Green sea turtles can rest underwater for several hours between breaths. Their dives vary with activity, habitat, and age.",
       color: "#93d5aa", position: [68, 56]
     },
     {
       id: "manta", name: "Giant oceanic manta ray", scientific: "Mobula birostris",
       range: "Surface to at least 1,000 m", zone: "twilight", className: "swim-left",
+      image: "assets/manta-ray.jpg",
       fact: "Manta rays can make deep dives while travelling between productive feeding areas. Their broad pectoral fins let them glide through the water.",
       color: "#a6caef", position: [49, 37]
     },
@@ -29,12 +32,14 @@
     {
       id: "anglerfish", name: "Deep-sea anglerfish", scientific: "Lophiiformes",
       range: "About 200–2,000 m", zone: "abyss", className: "swim-left",
+      image: "assets/anglerfish.jpg",
       fact: "Many deep-sea anglerfish use a glowing lure to draw prey close. In several species, the light is produced by symbiotic bacteria.",
       color: "#b9efa2", position: [27, 38]
     },
     {
       id: "jellyfish", name: "Atolla jellyfish", scientific: "Atolla wyvillei",
       range: "About 500–4,000 m", zone: "abyss", className: "jelly-drift",
+      image: "assets/atolla-jellyfish.jpg",
       fact: "When threatened, this deep-sea jelly can produce a bright, circling display of bioluminescence—sometimes called an alarm response.",
       color: "#9ce5e8", position: [70, 67]
     }
@@ -80,6 +85,24 @@
     return `<svg viewBox="0 0 100 84" role="presentation" focusable="false">${drawings[id]}</svg>`;
   }
 
+  function setCreatureVisual(target, animal) {
+    if (!animal.image) {
+      target.innerHTML = creatureSvg(animal.id);
+      return;
+    }
+
+    const image = document.createElement("img");
+    image.className = "species-photo";
+    image.src = animal.image;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      target.innerHTML = creatureSvg(animal.id);
+    }, { once: true });
+    target.replaceChildren(image);
+  }
+
   function renderCreatures() {
     document.querySelectorAll(".creature-field").forEach((field, fieldIndex) => {
       const fieldZone = field.closest("[data-zone]")?.dataset.zone;
@@ -93,7 +116,8 @@
         button.style.top = `${Math.min(82, animal.position[1] + (fieldIndex % 2) * 7)}%`;
         button.style.color = animal.color;
         button.style.setProperty("--swim-duration", `${8 + ((index + fieldIndex) % 4) * 1.8}s`);
-        button.innerHTML = creatureSvg(animal.id);
+        button.style.setProperty("--creature-tint", animal.color);
+        setCreatureVisual(button, animal);
         field.append(button);
       });
     });
@@ -137,7 +161,7 @@
   function openFieldCard(animal) {
     if (!card || !animal) return;
     activeSpecies = animal;
-    document.getElementById("card-icon").innerHTML = creatureSvg(animal.id);
+    setCreatureVisual(document.getElementById("card-icon"), animal);
     document.getElementById("card-icon").style.color = animal.color;
     document.getElementById("card-title").textContent = animal.name;
     document.getElementById("card-scientific").textContent = animal.scientific;
@@ -206,7 +230,8 @@
       button.style.left = `${42 + Math.random() * 24}%`;
       button.style.top = `${40 + Math.random() * 26}%`;
       button.style.color = candidate.color;
-      button.innerHTML = creatureSvg(candidate.id);
+      button.style.setProperty("--creature-tint", candidate.color);
+      setCreatureVisual(button, candidate);
       const screenCenter = window.innerHeight * 0.55;
       const activeSection = zones.find((section) => {
         const bounds = section.getBoundingClientRect();

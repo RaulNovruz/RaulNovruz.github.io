@@ -30,7 +30,9 @@ Visitors can scroll from the sunlit epipelagic zone through twilight and midnigh
 │   ├── projects-engine.js     # Interactive AND/OR gate simulator
 │   └── blog-engine.js         # Category filters and article dialogs
 └── assets/
-    └── profile.jpg            # Profile image
+    ├── profile.jpg            # Profile image
+    ├── open-water.jpg         # Ocean-surface photograph
+    └── *.jpg                  # Locally stored marine-life photographs
 ```
 
 ## Run locally
@@ -50,3 +52,18 @@ Keep the four HTML files, `css/`, `js/`, and `assets/` at the repository root so
 ## Personalization
 
 Update the page copy, career timeline, project entries, or blog posts directly in the corresponding HTML file. Change the marine species and their depth facts in `js/ocean-engine.js`; edit the skill filters or background quiz in `js/about-expedition.js`; tune the gate simulator in `js/projects-engine.js` and blog filters in `js/blog-engine.js`. Shared palette, layout, and component styles live in `css/style.css`; animation timing and keyframes live in `css/ocean-animations.css`.
+
+## Image credits
+
+The site stores these Commons images locally in `assets/`; the pages do not load species or surface photographs from third-party servers at runtime.
+
+| Asset | Credit | License and source |
+|---|---|---|
+| `clownfish.jpg` | Janderk, “Common clownfish” | [Public domain](https://commons.wikimedia.org/wiki/File:Common_clownfish.jpg) |
+| `green-turtle.jpg` | Narrissa P. Spies, “Green Turtle Keaukaha” | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Green_Turtle_Keaukaha.jpg) |
+| `manta-ray.jpg` | Daniel Sasse, “Giant oceanic manta ray” | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Giant_oceanic_manta_ray.jpg) |
+| `anglerfish.jpg` | Jon Moore / NOAA Ocean Explorer, “Himantolophus sp.” | [Public domain](https://commons.wikimedia.org/wiki/File:Himantolophus_sp.jpg) |
+| `atolla-jellyfish.jpg` | NOAA Ocean Explorer; image courtesy of Edith A. Widder, Operation Deep Scope | [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Atolla_wyvillei_(Operation_Deep_Scope_2004).jpg) |
+| `open-water.jpg` | Alvesgaspar, “Porto Covo January 2020-17” | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Porto_Covo_January_2020-17.jpg) |
+
+The Creative Commons images are credited and remain available under their respective licenses. The giant-squid illustration remains a custom in-page vector so the expedition does not mislabel a different squid species.
