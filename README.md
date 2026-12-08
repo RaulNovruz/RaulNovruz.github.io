@@ -5,7 +5,7 @@ A multi-page personal portfolio and blog designed as an interactive descent thro
 ## Experience
 
 - **Home:** An introduction at the ocean surface, with a depth explorer, animated marine life, and a sonar-discovery game.
-- **About:** A personal profile and a career/education timeline presented as expedition milestones.
+- **About:** A personal profile and interactive career/education expedition, with depth-locked stations, skill filters, language controls, and a background quiz.
 - **Projects:** A project showcase and deep-sea field-log entries.
 - **Blog:** A captain's log for personal writing.
 - **Shared simulator:** A live depth/zone/pressure HUD, anchor-drop navigation, motion-aware ocean visuals, and marine biology field cards.
@@ -25,7 +25,8 @@ Visitors can scroll from the sunlit epipelagic zone through twilight and midnigh
 │   └── ocean-animations.css   # Waves, creatures, sonar and anchor motion
 ├── js/
 │   ├── main.js                # Shared navigation, footer and modal behavior
-│   └── ocean-engine.js        # Depth HUD, species, sonar and field cards
+│   ├── ocean-engine.js        # Depth HUD, species, sonar and field cards
+│   └── about-expedition.js    # Career station unlocks, skill filters and quiz
 └── assets/
     └── profile.jpg            # Profile image
 ```
@@ -46,4 +47,4 @@ Keep the four HTML files, `css/`, `js/`, and `assets/` at the repository root so
 
 ## Personalization
 
-Update the page copy, timeline, project entries, or blog posts directly in the corresponding HTML file. Change the marine species and their depth facts in `js/ocean-engine.js`. Shared palette, layout, and component styles live in `css/style.css`; animation timing and keyframes live in `css/ocean-animations.css`.
+Update the page copy, career timeline, project entries, or blog posts directly in the corresponding HTML file. Change the marine species and their depth facts in `js/ocean-engine.js`; edit the skill filters or background quiz in `js/about-expedition.js`. Shared palette, layout, and component styles live in `css/style.css`; animation timing and keyframes live in `css/ocean-animations.css`.

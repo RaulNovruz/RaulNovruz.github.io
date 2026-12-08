@@ -13,6 +13,16 @@
     </footer>`;
   }
 
+  document.querySelectorAll(".profile-porthole .porthole-photo").forEach((image) => {
+    const showFallback = () => {
+      image.hidden = true;
+      const fallback = image.parentElement.querySelector(".porthole-fallback");
+      if (fallback) fallback.hidden = false;
+    };
+    image.addEventListener("error", showFallback, { once: true });
+    if (image.complete && image.naturalWidth === 0) showFallback();
+  });
+
   const anchor = document.getElementById("anchor-drop");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.addEventListener("click", (event) => {

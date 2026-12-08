@@ -1,33 +1,237 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062940"><meta name="description" content="Meet Raul Novruz and explore his learning journey.">
-  <title>About & Career — Raul Novruz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062940">
+  <meta name="description" content="Raul Novruz's electrical engineering studies, database engineering work, and operations experience.">
+  <title>About &amp; Career — Raul Novruz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/ocean-animations.css">
-  <script src="js/main.js" defer></script><script src="js/ocean-engine.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ocean-animations.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/ocean-engine.js" defer></script>
+  <script src="js/about-expedition.js" defer></script>
 </head>
 <body>
-  <div class="ocean-backdrop" aria-hidden="true"><div class="surface-sun"></div><div class="surface-waves"></div><div class="ocean-shimmer"></div></div>
+  <div class="ocean-backdrop" aria-hidden="true">
+    <div class="surface-sun"></div><div class="surface-waves"></div><div class="ocean-shimmer"></div>
+  </div>
+
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">RN</span><span>FIELD NOTES <small>OCEAN DESCENT · 2026</small></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">RN</span><span>FIELD NOTES <small>OCEAN DESCENT · 2026</small></span>
+    </a>
     <nav class="ship-nav" aria-label="Main navigation">
-      <a class="ship-link" href="index.html"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 22h32l-6 9H12zM16 7h10v13H16zM12 16l4-5v9h-5zM27 12l5 8h-5z" fill="currentColor"/></svg><span>HOME</span></a>
-      <a class="ship-link active" href="about.html" aria-current="page"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M4 23h34l-7 8H12zM10 19h23v4H10zM15 11h13v7H15zM20 5h4v5h-4z" fill="currentColor"/></svg><span>ABOUT &amp; CAREER</span></a>
-      <a class="ship-link" href="projects.html"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M4 23h34l-7 8H12zM13 18h16v5H13zM16 11h10v7H16zM19 5h4v6h-4z" fill="currentColor"/></svg><span>PROJECTS</span></a>
-      <a class="ship-link" href="blog.html"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 24h32l-6 7H12zM16 13h11v10H16zM18 7h7v6h-7zM20 3h3v4h-3z" fill="currentColor"/></svg><span>LOG</span></a>
-      <a class="github-buoy" href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub repository"><span aria-hidden="true">◉</span><span>GITHUB</span></a>
+      <a class="ship-link" href="index.html">
+        <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 22h32l-6 9H12zM16 7h10v13H16zM12 16l4-5v9h-5zM27 12l5 8h-5z" fill="currentColor"/></svg><span>HOME</span>
+      </a>
+      <a class="ship-link active" href="about.html" aria-current="page">
+        <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M4 23h34l-7 8H12zM10 19h23v4H10zM15 11h13v7H15zM20 5h4v5h-4z" fill="currentColor"/></svg><span>ABOUT &amp; CAREER</span>
+      </a>
+      <a class="ship-link" href="projects.html">
+        <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M4 23h34l-7 8H12zM13 18h16v5H13zM16 11h10v7H16zM19 5h4v6h-4z" fill="currentColor"/></svg><span>PROJECTS</span>
+      </a>
+      <a class="ship-link" href="blog.html">
+        <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 24h32l-6 7H12zM16 13h11v10H16zM18 7h7v6h-7zM20 3h3v4h-3z" fill="currentColor"/></svg><span>LOG</span>
+      </a>
+      <a class="github-buoy" href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub repository">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.26 3.42 1.61.1-.72.4-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9z"/></svg><span>GITHUB</span>
+      </a>
     </nav>
   </header>
-  <aside class="depth-hud" aria-label="Ocean exploration status"><div class="hud-top"><span class="live-dot"></span><span>SUBMARINE LINK</span><span class="hud-status">LIVE</span></div><div class="depth-readout"><span>DEPTH</span><strong id="depth-value">000<span>m</span></strong></div><div class="hud-zone"><span class="hud-icon" aria-hidden="true">⌁</span><span id="zone-value">Epipelagic · Sunlight</span></div><div class="pressure-line"><span>PRESSURE</span><strong id="pressure-value">1.0 ATM</strong></div><div class="species-line"><span>SPECIES LOGGED</span><strong id="species-value">0/6</strong></div><button class="sonar-button" id="sonar-button" type="button"><span aria-hidden="true">◎</span> SONAR PING</button></aside>
+
+  <aside class="depth-hud" aria-label="Ocean exploration status">
+    <div class="hud-top"><span class="live-dot"></span><span>SUBMARINE LINK</span><span class="hud-status">LIVE</span></div>
+    <div class="depth-readout"><span>DEPTH</span><strong id="depth-value">000<span>m</span></strong></div>
+    <div class="hud-zone"><span class="hud-icon" aria-hidden="true">⌁</span><span id="zone-value">Epipelagic · Sunlight</span></div>
+    <div class="pressure-line"><span>PRESSURE</span><strong id="pressure-value">1.0 ATM</strong></div>
+    <div class="species-line"><span>SPECIES LOGGED</span><strong id="species-value">0/6</strong></div>
+    <button class="sonar-button" id="sonar-button" type="button"><span aria-hidden="true">◎</span> SONAR PING</button>
+  </aside>
   <div class="sonar-message" id="sonar-message" role="status" aria-live="polite"></div>
-  <div class="anchor-drop" id="anchor-drop" aria-hidden="true"><span class="anchor-chain"></span><svg viewBox="0 0 64 84"><path d="M25 7a7 7 0 1 1 14 0 7 7 0 0 1-14 0ZM32 15v43M18 28h28M11 53c0 20 42 20 42 0M11 53l-5 8 11-2M53 53l5 8-11-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></div>
+  <div class="anchor-drop" id="anchor-drop" aria-hidden="true">
+    <span class="anchor-chain"></span><svg viewBox="0 0 64 84"><path d="M25 7a7 7 0 1 1 14 0 7 7 0 0 1-14 0ZM32 15v43M18 28h28M11 53c0 20 42 20 42 0M11 53l-5 8 11-2M53 53l5 8-11-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg>
+  </div>
+
   <main>
-    <section class="page-hero depth-section" id="surface" data-depth="0" data-zone="sunlight"><div class="page-hero-copy"><p class="eyebrow">THE PERSON BEHIND THE LOGBOOK</p><h1>A little about<br><em>the captain.</em></h1><p class="hero-intro">I’m Raul Novruz, a student who enjoys turning questions into projects and ideas into things people can use.</p></div><img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Raul Novruz"><div class="creature-field" aria-label="Marine life at the ocean surface"></div></section>
-    <section class="depth-section zone-section zone-twilight" id="twilight" data-depth="200" data-zone="twilight"><div class="section-inner"><p class="eyebrow">EXPEDITION NOTES · 01</p><h2>Learning by<br><em>exploring.</em></h2><p class="section-copy">My path is still unfolding. Each new class, collaboration, and experiment adds another waypoint to the map.</p><div class="timeline"><article class="timeline-card"><span class="timeline-year">NOW · 2026</span><h3>SITE 1101</h3><p>Studying, creating, and documenting what I learn along the way.</p></article><article class="timeline-card"><span class="timeline-year">ONGOING</span><h3>Independent projects</h3><p>Building small web experiences and strengthening my front-end skills one iteration at a time.</p></article></div><div class="creature-field" aria-label="Marine life in the twilight zone"></div></div><div class="zone-marker" aria-hidden="true">200<span>M</span></div></section>
-    <section class="depth-section zone-section zone-abyss" id="abyss" data-depth="4000" data-zone="abyss"><div class="section-inner"><p class="eyebrow">ON THE HORIZON</p><h2>Always room<br>to <em>go deeper.</em></h2><p class="section-copy">I’m interested in thoughtful design, useful technology, and the details that make a digital experience memorable.</p><p class="contact-links"><a href="https://www.linkedin.com/in/raul-novruz-097a8729b/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a></p><div class="creature-field" aria-label="Marine life in the abyssal zone"></div></div><div class="zone-marker" aria-hidden="true">4,000<span>M</span></div></section>
-  </main><div id="site-footer"></div>
-  <dialog class="field-card" id="field-card" aria-labelledby="card-title"><button class="modal-close" type="button" data-modal-close aria-label="Close field card">×</button><p class="eyebrow">MARINE BIOLOGY · FIELD CARD</p><div class="card-creature-icon" id="card-icon" aria-hidden="true"></div><h2 id="card-title">Species</h2><p class="scientific-name" id="card-scientific"></p><div class="card-range"><span>KNOWN DEPTH RANGE</span><strong id="card-range"></strong></div><p class="card-fact" id="card-fact"></p><button class="button button-primary log-species" id="log-species" type="button">Log discovery <span aria-hidden="true">＋</span></button></dialog>
-</body></html>
+    <section class="hero depth-section career-surface" id="surface" data-depth="0" data-zone="sunlight">
+      <div class="hero-copy career-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DEEP-SEA SONAR &amp; CAREER EXPEDITION</p>
+        <h1>I work across<br><em>hardware, data,</em><br>and people.</h1>
+        <p class="hero-roles">Electrical &amp; Electronics Engineering Student <span>·</span> Database &amp; Software Specialist <span>·</span> Trilingual Operations Manager</p>
+        <p class="hero-intro">I’m studying Electrical &amp; Electronics Engineering at ADA University after Computer Engineering at Koç University. I’ve built Oracle SQL-backed PDF systems, troubleshot client databases, and led financial and high-volume hospitality operations. I connect technical problem-solving with the realities of finance, service, and team leadership.</p>
+        <article class="expedition-station is-unlocked surface-ada-card" data-station-depth="0" data-skills="hardware">
+          <div class="station-heading"><span class="station-index">00</span><div><p class="station-kicker">SURFACE STATION · 2026–PRESENT</p><h2>ADA University</h2></div></div>
+          <div class="station-seal" aria-hidden="true" hidden>LOCKED · DESCEND TO UNLOCK</div>
+          <div class="station-details"><p class="station-degree">Bachelor of Science in Electrical and Electronics Engineering</p></div>
+        </article>
+        <div class="language-chips" aria-label="Languages">
+          <span>Azerbaijani · First language</span><span>English · C2 certified</span><span>Turkish · C2 certified</span>
+        </div>
+        <a class="button button-primary expedition-start" href="#station-koc">Start the expedition <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art hero-art-porthole">
+        <figure class="profile-porthole hero-porthole">
+          <div class="porthole-window" role="img" aria-label="Portrait of Raul Novruz">
+            <img class="porthole-photo" src="assets/profile.jpg" alt="">
+            <svg class="porthole-fallback" viewBox="0 0 320 320" aria-hidden="true" hidden>
+              <defs><linearGradient id="avatar-water-about" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7bcfc3"/><stop offset="1" stop-color="#173f5e"/></linearGradient></defs>
+              <circle cx="160" cy="160" r="160" fill="url(#avatar-water-about)"/>
+              <path d="M54 320c9-72 47-105 106-105s97 33 106 105" fill="#0b293e"/>
+              <path d="M113 126c0-47 20-73 49-73 33 0 51 27 48 73-3 39-22 67-49 67s-48-28-48-67Z" fill="#e1b695"/>
+              <path d="M109 124c-5-51 16-84 56-84 38 0 61 24 55 74-13-9-24-24-30-37-15 19-43 31-81 32Z" fill="#263643"/>
+              <path d="M139 143h4m35 0h4" stroke="#203041" stroke-linecap="round" stroke-width="5"/>
+              <path d="M148 170c8 7 18 7 26 0" fill="none" stroke="#9d5f55" stroke-linecap="round" stroke-width="4"/>
+            </svg>
+          </div>
+          <span class="porthole-rivet rivet-one" aria-hidden="true"></span><span class="porthole-rivet rivet-two" aria-hidden="true"></span>
+          <span class="porthole-rivet rivet-three" aria-hidden="true"></span><span class="porthole-rivet rivet-four" aria-hidden="true"></span>
+          <span class="porthole-rivet rivet-five" aria-hidden="true"></span><span class="porthole-rivet rivet-six" aria-hidden="true"></span>
+          <span class="porthole-rivet rivet-seven" aria-hidden="true"></span><span class="porthole-rivet rivet-eight" aria-hidden="true"></span>
+        </figure>
+        <div class="hero-art-caption"><span class="live-dot"></span> RAUL NOVRUZ · ON DECK</div>
+      </div>
+      <div class="creature-field" aria-label="Marine life at the ocean surface"></div>
+      <a class="scroll-cue" href="#station-koc"><span class="scroll-cue-line"></span> DESCEND TO EXPLORE MY CAREER</a>
+    </section>
+
+    <section class="depth-section zone-section zone-twilight career-depth" id="station-koc" data-depth="300" data-zone="twilight">
+      <div class="career-station-shell">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EDUCATION STATION · 300 M</p>
+        <article class="expedition-station" data-station-depth="300" data-skills="hardware,languages">
+          <div class="station-heading"><span class="station-index">01</span><div><p class="station-kicker">EDUCATION · 2024–2025</p><h2>Koç University</h2></div></div>
+          <div class="station-seal" aria-hidden="true">LOCKED · DESCEND TO UNLOCK</div>
+          <div class="station-details">
+            <p class="station-degree">Bachelor of Computer Engineering</p>
+            <p>I studied Computer Engineering at Koç University before continuing my studies in Electrical and Electronics Engineering at ADA University.</p>
+            <div class="station-tags"><span>Computer Engineering</span></div>
+            <div class="school-record"><span class="timeline-year">2018–2024 · DƏYANƏT LİSEYİ</span><h3>High School Diploma</h3><p>Graduated with a GPA of <strong>4.0 / 4.0</strong>.</p></div>
+          </div>
+        </article>
+      </div>
+      <div class="zone-marker" aria-hidden="true">300<span>M</span></div>
+    </section>
+
+    <section class="depth-section zone-section zone-twilight career-depth" id="station-gni" data-depth="800" data-zone="twilight">
+      <div class="career-station-shell">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ENGINEERING STATION · 800 M</p>
+        <article class="expedition-station" data-station-depth="800" data-skills="sql,hardware,languages">
+          <div class="station-heading"><span class="station-index">02</span><div><p class="station-kicker">DEVELOPER · 09/2023 – 06/2024</p><h2>GNI INNOTECH</h2></div></div>
+          <div class="station-seal" aria-hidden="true">LOCKED · DESCEND TO UNLOCK</div>
+          <div class="station-details">
+            <p class="station-degree">Oracle SQL · Database Systems · Software Development</p>
+            <ul class="experience-list">
+              <li>Built functional PDFs and engineered a dynamic PDF generation system powered by Oracle SQL.</li>
+              <li>Contributed to core database storage and management systems used by banks and non-bank credit institutions (NBCOs).</li>
+              <li>Troubleshot and resolved critical database issues for high-level corporate clients.</li>
+            </ul>
+            <div class="station-tags"><span>Oracle SQL</span><span>Dynamic PDF generation</span><span>Database troubleshooting</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="zone-marker" aria-hidden="true">800<span>M</span></div>
+    </section>
+
+    <section class="depth-section zone-section zone-midnight career-depth" id="station-botnical" data-depth="1500" data-zone="midnight">
+      <div class="career-station-shell">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FINANCE STATION · 1,500 M</p>
+        <article class="expedition-station" data-station-depth="1500" data-skills="leadership,languages">
+          <div class="station-heading"><span class="station-index">03</span><div><p class="station-kicker">SALES AND FINANCE MANAGER · 07/2025 – 05/2026</p><h2>Botnical</h2></div></div>
+          <div class="station-seal" aria-hidden="true">LOCKED · DESCEND TO UNLOCK</div>
+          <div class="station-details">
+            <p class="station-degree">Daily financial operations · Retail leadership</p>
+            <ul class="experience-list">
+              <li>Managed daily financial operations, balanced cash drawers, and reconciled end-of-day sales with zero discrepancies.</li>
+              <li>Oversaw store revenue, prepared financial reports, and handled direct owner settlements.</li>
+              <li>Supervised front-end transactions, trained incoming cashiers, and resolved customer inquiries.</li>
+            </ul>
+            <div class="station-tags"><span>Financial reconciliation</span><span>Team leadership</span><span>Customer service</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="zone-marker" aria-hidden="true">1,500<span>M</span></div>
+    </section>
+
+    <section class="depth-section zone-section zone-midnight career-depth" id="station-nikki" data-depth="2200" data-zone="midnight">
+      <div class="career-station-shell">
+        <p class="eyebrow"><span class="eyebrow-line"></span> OPERATIONS STATION · 2,200 M</p>
+        <article class="expedition-station" data-station-depth="2200" data-skills="leadership,languages">
+          <div class="station-heading"><span class="station-index">04</span><div><p class="station-kicker">WAITER · HOSPITALITY OPERATIONS · 05/2026 – 09/2026</p><h2>Nikki Beach</h2></div></div>
+          <div class="station-seal" aria-hidden="true">LOCKED · DESCEND TO UNLOCK</div>
+          <div class="station-details">
+            <p class="station-degree">High-volume food and beverage service</p>
+            <ul class="experience-list">
+              <li>Coordinated rapid bar-to-table drink delivery and busy food and beverage service across peak beach and restaurant shifts.</li>
+              <li>Delivered attentive service during exclusive evening events and late-night operations under intense time pressure.</li>
+            </ul>
+            <div class="station-tags"><span>Hospitality operations</span><span>High-pressure service</span><span>Team coordination</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="zone-marker" aria-hidden="true">2,200<span>M</span></div>
+    </section>
+
+    <section class="depth-section zone-section zone-abyss career-console-section" id="skills-console" data-depth="2200" data-zone="midnight">
+      <div class="career-console-shell">
+        <p class="eyebrow"><span class="eyebrow-line"></span> SUBMARINE CONTROL CONSOLE</p>
+        <h2>Trace a skill.<br><em>Test your sonar.</em></h2>
+        <p class="section-copy">Switch on a skill to light up the matching education and work stations. Then try the background check.</p>
+
+        <div class="skill-console" aria-label="Skill and language radar">
+          <p class="console-label">SKILL &amp; LANGUAGE RADAR <span>SELECT ONE OR MORE</span></p>
+          <div class="skill-switches">
+            <button type="button" class="skill-switch" data-skill-filter="sql" aria-pressed="false"><span class="switch-light"></span>SQL &amp; Databases</button>
+            <button type="button" class="skill-switch" data-skill-filter="hardware" aria-pressed="false"><span class="switch-light"></span>Hardware &amp; Logic</button>
+            <button type="button" class="skill-switch" data-skill-filter="leadership" aria-pressed="false"><span class="switch-light"></span>Leadership &amp; Finance</button>
+            <button type="button" class="skill-switch" data-skill-filter="languages" aria-pressed="false"><span class="switch-light"></span>Trilingual Comms</button>
+          </div>
+          <p class="skill-filter-status" id="skill-filter-status" role="status" aria-live="polite">No filters active. All stations are visible.</p>
+        </div>
+
+        <div class="language-panel">
+          <p class="console-label">LANGUAGE CHANNELS</p>
+          <ul class="language-list">
+            <li><span>AZ</span><strong>Azerbaijani</strong><small>First language</small></li>
+            <li><span>EN</span><strong>English</strong><small>C2 certified</small></li>
+            <li><span>TR</span><strong>Turkish</strong><small>C2 certified</small></li>
+          </ul>
+        </div>
+
+        <div class="technical-panel">
+          <p class="console-label">TECHNICAL &amp; OPERATIONAL SYSTEMS</p>
+          <div class="station-tags">
+            <span>Oracle SQL</span><span>Dynamic PDF generation</span><span>Database troubleshooting</span>
+            <span>Hardware logic &amp; robotics</span><span>Project management</span><span>Financial reconciliation</span>
+            <span>Team leadership</span><span>Microsoft Excel</span><span>Word</span><span>Outlook</span>
+          </div>
+        </div>
+
+        <div class="quiz-console" id="background-quiz">
+          <div class="quiz-topline"><p class="console-label">BACKGROUND CHECK · QUICK SONAR QUIZ</p><span id="quiz-progress">SIGNAL 1 / 3</span></div>
+          <h3 id="quiz-question">What powered the dynamic PDF generation system I developed?</h3>
+          <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Choose a response to begin.</p>
+          <button type="button" class="button button-primary quiz-next" id="quiz-next" hidden>Next signal <span aria-hidden="true">→</span></button>
+        </div>
+        <a class="text-link console-linkedin" href="https://www.linkedin.com/in/raul-novruz-097a8729b/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="zone-marker" aria-hidden="true">2,200<span>M</span></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <dialog class="field-card" id="field-card" aria-labelledby="card-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close field card">×</button>
+    <p class="eyebrow">MARINE BIOLOGY · FIELD CARD</p>
+    <div class="card-creature-icon" id="card-icon" aria-hidden="true"></div>
+    <h2 id="card-title">Species</h2>
+    <p class="scientific-name" id="card-scientific"></p>
+    <div class="card-range"><span>KNOWN DEPTH RANGE</span><strong id="card-range"></strong></div>
+    <p class="card-fact" id="card-fact"></p>
+    <button class="button button-primary log-species" id="log-species" type="button">Log discovery <span aria-hidden="true">＋</span></button>
+  </dialog>
+</body>
+</html>

@@ -169,14 +169,16 @@ h1 em, h2 em { color: var(--mint); font-family: Georgia, serif; font-weight: 400
   .ship-link span { font-size: 7px; letter-spacing: .04em; }
   .github-buoy { gap: 0; }
   .github-buoy span:last-child { display: none; }
-  .depth-hud { top: auto; right: 12px; bottom: 12px; width: 166px; padding: 10px; }
-  .hud-top { font-size: 7px; }
-  .depth-readout { margin: 8px 0 1px; }
-  .depth-readout strong { font-size: 24px; }
-  .hud-zone { padding-bottom: 7px; font-size: 9px; }
-  .pressure-line, .species-line { padding: 6px 0; font-size: 7px; }
-  .sonar-button { margin-top: 4px; padding: 8px; font-size: 8px; }
-  .sonar-message { top: auto; right: 12px; bottom: 190px; width: 166px; font-size: 10px; }
+  .depth-hud { top: auto; right: 12px; bottom: 8px; display: grid; width: calc(100vw - 24px); max-width: 420px; grid-template-areas: "status status ping" "depth zone zone" "pressure species species"; grid-template-columns: 1fr 1fr auto; gap: 5px 9px; padding: 9px 10px; }
+  .hud-top { grid-area: status; gap: 6px; font-size: 7px; }
+  .depth-readout { grid-area: depth; gap: 3px; margin: 0; }
+  .depth-readout strong { font-size: 21px; }
+  .hud-zone { grid-area: zone; min-width: 0; padding: 0; font-size: 9px; }
+  .pressure-line { grid-area: pressure; }
+  .species-line { grid-area: species; }
+  .pressure-line, .species-line { padding: 5px 0; font-size: 7px; }
+  .sonar-button { grid-area: ping; width: auto; margin: 0; padding: 7px 8px; font-size: 7px; white-space: nowrap; }
+  .sonar-message { top: auto; right: 12px; bottom: 130px; width: 200px; font-size: 10px; }
   .hero { min-height: 820px; align-items: flex-start; padding: 180px 25px 140px; }
   .hero-copy { width: 100%; }
   .hero h1 { font-size: clamp(54px, 15vw, 76px); }
@@ -213,4 +215,130 @@ h1 em, h2 em { color: var(--mint); font-family: Georgia, serif; font-weight: 400
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.career-surface .career-intro { position: relative; z-index: 3; width: min(660px, 58vw); }
+.career-surface h1 { font-size: clamp(48px, 6.1vw, 78px); }
+.career-surface .hero-intro { max-width: 610px; }
+.career-surface .creature-field { left: 58%; }
+.hero-roles { max-width: 610px; margin: -5px 0 15px; color: #d7fff0; font-size: 13px; font-weight: 700; line-height: 1.8; }
+.hero-roles span { padding: 0 4px; color: var(--mint); }
+.language-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+.language-chips span { padding: 7px 9px; border: 1px solid rgba(198,246,231,.32); background: rgba(3,19,38,.44); color: #e8fff8; font-family: var(--mono); font-size: 9px; }
+.expedition-start { min-height: 43px; }
+.hero-art-porthole { z-index: 2; right: 1%; bottom: 17%; width: 48vw; max-width: 660px; aspect-ratio: 1.6; opacity: 1; }
+.profile-porthole { position: relative; display: block; width: clamp(245px, 29vw, 380px); aspect-ratio: 1; margin: 0; padding: 17px; border: 1px solid #f4d790; border-radius: 50%; background: linear-gradient(145deg, #f8e3a9 0%, #a77734 14%, #4f482f 24%, #d7ad60 36%, #725127 51%, #efd185 67%, #443924 80%, #b88743 100%); box-shadow: 0 0 0 5px rgba(25,35,36,.9), 0 0 0 7px #c59c54, 0 18px 60px rgba(0,0,0,.4), inset 0 0 12px rgba(255,235,173,.65); }
+.porthole-window { position: relative; width: 100%; height: 100%; overflow: hidden; border: 4px solid rgba(36,65,75,.9); border-radius: 50%; background: radial-gradient(circle at 42% 28%, #9dded6, #315c78 58%, #122a46); box-shadow: inset 0 0 25px rgba(0,17,35,.6), 0 0 0 2px rgba(240,219,164,.8); }
+.porthole-window::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(128deg, rgba(237,255,255,.26), transparent 38%, transparent 68%, rgba(201,247,237,.11)); content: ""; pointer-events: none; }
+.porthole-photo, .porthole-fallback { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.porthole-fallback[hidden] { display: none; }
+.porthole-rivet { position: absolute; z-index: 2; width: 10px; height: 10px; border: 1px solid rgba(255,235,173,.9); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1bb, #795327 78%); box-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.rivet-one { top: 5%; left: calc(50% - 5px); }
+.rivet-two { top: 14%; right: 14%; }
+.rivet-three { top: calc(50% - 5px); right: 5%; }
+.rivet-four { right: 14%; bottom: 14%; }
+.rivet-five { bottom: 5%; left: calc(50% - 5px); }
+.rivet-six { bottom: 14%; left: 14%; }
+.rivet-seven { top: calc(50% - 5px); left: 5%; }
+.rivet-eight { top: 14%; left: 14%; }
+.hero-porthole { position: absolute; top: 50%; right: 8%; transform: translateY(-50%); }
+.hero-art-porthole .hero-art-caption { right: 5%; bottom: -2%; }
+.career-depth { min-height: 100svh; padding-block: 145px; }
+.career-station-shell { position: relative; z-index: 1; width: min(830px, 78%); margin: 0 9% 0 auto; }
+.career-station-shell > .eyebrow { margin-bottom: 20px; }
+.expedition-station { position: relative; padding: clamp(24px, 4vw, 48px); border: 1px solid rgba(202,239,231,.34); background: rgba(3,15,34,.91); box-shadow: 0 18px 70px rgba(0,0,0,.25); backdrop-filter: blur(14px); transition: opacity .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.surface-ada-card { margin: 0 0 20px; padding: 17px 19px; border-color: rgba(183,244,223,.46); background: rgba(3,19,37,.67); }
+.surface-ada-card .station-heading { margin-bottom: 8px; }
+.surface-ada-card .station-index { width: 30px; height: 30px; font-size: 9px; }
+.surface-ada-card .station-kicker { margin-bottom: 4px; font-size: 8px; }
+.surface-ada-card .station-heading h2 { font-size: 24px; }
+.surface-ada-card .station-degree { margin: 0; font-size: 12px; }
+.station-heading { display: flex; align-items: flex-start; gap: 17px; margin-bottom: 24px; }
+.station-index { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(183,244,223,.56); border-radius: 50%; color: var(--mint); font-family: var(--mono); font-size: 11px; }
+.station-kicker { margin: 0 0 8px; color: var(--mint); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; line-height: 1.7; }
+.station-heading h2 { margin: 0; font-size: clamp(31px, 4vw, 48px); letter-spacing: -.06em; }
+.station-degree { margin: 0 0 17px; color: #e6fff6; font-size: 15px; font-weight: 700; line-height: 1.65; }
+.station-details { color: #e2eeed; font-size: 13px; line-height: 1.85; }
+.station-details p { max-width: 690px; }
+.station-seal { display: flex; align-items: center; gap: 10px; color: #f0d397; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; }
+.station-seal::before { width: 8px; height: 8px; border: 1px solid #f0d397; border-radius: 50%; content: ""; box-shadow: 0 0 11px rgba(240,211,151,.55); }
+.station-seal[hidden] { display: none; }
+.expedition-station.is-locked { border-color: rgba(215,187,129,.32); }
+.expedition-station.skill-highlighted { border-color: var(--mint); box-shadow: 0 0 0 1px rgba(183,244,223,.32), 0 0 34px rgba(93,224,203,.13); }
+.expedition-station.skill-dimmed { opacity: .43; }
+.school-record { margin-top: 25px; padding: 19px 0 0 18px; border-top: 1px solid rgba(213,240,235,.17); border-left: 2px solid rgba(183,244,223,.5); }
+.school-record h3 { margin: 8px 0 2px; font-size: 16px; }
+.school-record p { margin: 0; color: #d7e7e5; }
+.school-record strong { color: #fff; }
+.experience-list { display: grid; gap: 11px; margin: 0 0 22px; padding-left: 19px; }
+.experience-list li { padding-left: 4px; }
+.experience-list li::marker { color: var(--mint); }
+.station-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.station-tags span { padding: 6px 9px; border: 1px solid rgba(187,225,219,.26); background: rgba(207,244,232,.06); color: #e3f7f1; font-family: var(--mono); font-size: 9px; line-height: 1.5; }
+.career-depth .zone-marker { color: rgba(220,250,242,.21); }
+.career-console-section { min-height: 100svh; padding-block: 140px 170px; }
+.career-console-shell { position: relative; z-index: 1; width: min(900px, 85%); margin: 0 auto; }
+.career-console-shell > h2 { font-size: clamp(43px, 5.8vw, 70px); }
+.career-console-shell > .section-copy { max-width: 620px; }
+.skill-console, .language-panel, .technical-panel, .quiz-console { margin-top: 22px; padding: clamp(19px, 3vw, 28px); border: 1px solid rgba(200,239,230,.27); background: rgba(3,14,32,.88); box-shadow: 0 14px 44px rgba(0,0,0,.17); backdrop-filter: blur(12px); }
+.console-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; color: var(--mint); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
+.console-label span { color: #b7ceca; font-size: 8px; }
+.skill-switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.skill-switch { display: flex; min-height: 48px; align-items: center; gap: 11px; padding: 11px 13px; border: 1px solid rgba(194,229,222,.32); background: rgba(255,255,255,.035); color: #e5f3f0; cursor: pointer; text-align: left; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.skill-switch:hover, .skill-switch[aria-pressed="true"] { border-color: var(--mint); background: rgba(88,208,177,.13); color: #fff; }
+.switch-light { width: 10px; height: 10px; flex: 0 0 auto; border: 1px solid #9ab5b0; border-radius: 50%; background: #233942; }
+.skill-switch[aria-pressed="true"] .switch-light { border-color: #e1fff1; background: var(--mint); box-shadow: 0 0 13px rgba(183,244,223,.8); }
+.skill-filter-status { margin: 14px 0 0; color: #c4d9d7; font-size: 11px; }
+.language-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.language-list li { display: grid; min-height: 95px; grid-template-columns: 35px 1fr; align-content: center; column-gap: 10px; padding: 13px; border: 1px solid rgba(194,229,222,.18); background: rgba(255,255,255,.025); }
+.language-list li > span { grid-row: span 2; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(183,244,223,.5); border-radius: 50%; color: var(--mint); font-family: var(--mono); font-size: 9px; }
+.language-list strong { color: #f1fbf8; font-size: 12px; }
+.language-list small { color: #c0d0ce; font-size: 10px; }
+.technical-panel .station-tags { margin-top: 0; }
+.quiz-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.quiz-topline > span { flex: 0 0 auto; color: #c2d5d1; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+.quiz-console h3 { margin: 8px 0 17px; color: #f3fbf9; font-size: 18px; line-height: 1.5; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option { min-height: 42px; padding: 10px 13px; border: 1px solid rgba(194,229,222,.28); background: rgba(255,255,255,.04); color: #e5f3f0; cursor: pointer; text-align: left; transition: border-color .2s ease, background .2s ease; }
+.quiz-option:hover:not(:disabled) { border-color: var(--mint); background: rgba(88,208,177,.12); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.is-correct { border-color: #9de9ba; background: rgba(54,149,104,.2); color: #d6ffe2; }
+.quiz-option.is-incorrect { border-color: #eea59a; background: rgba(153,64,67,.2); color: #ffe0db; }
+.quiz-feedback { min-height: 22px; margin: 14px 0; color: #c9ded8; font-size: 12px; }
+.quiz-next { min-height: 40px; cursor: pointer; }
+.quiz-next[hidden] { display: none; }
+.console-linkedin { display: inline-block; margin-top: 24px; }
+@media (max-width: 900px) {
+  .career-surface .career-intro { width: min(610px, 64vw); }
+  .hero-porthole { right: 0; width: clamp(230px, 28vw, 300px); }
+  .career-station-shell { width: 86%; margin-right: 5%; }
+}
+@media (max-width: 620px) {
+  .career-surface.hero { display: flex; min-height: 0; flex-direction: column; align-items: stretch; padding: 145px 25px 115px; }
+  .career-surface .career-intro { width: 100%; }
+  .career-surface h1 { font-size: clamp(42px, 12vw, 60px); }
+  .career-surface .hero-roles { font-size: 12px; }
+  .career-surface .language-chips { max-width: 370px; }
+  .career-surface .hero-art { position: relative; right: auto; bottom: auto; width: 100%; height: 300px; margin: 18px auto 0; opacity: 1; }
+  .career-surface .hero-porthole { top: 46%; right: 50%; width: 245px; max-width: 76vw; transform: translate(50%, -50%); }
+  .career-surface .creature-field { left: 0; }
+  .career-surface .hero-art-caption { right: 50%; bottom: 0; width: max-content; transform: translateX(50%); }
+  .career-surface .scroll-cue { bottom: 36px; }
+  .career-depth { min-height: 780px; padding: 135px 22px 150px; }
+  .career-station-shell { width: 100%; margin: 0; }
+  .expedition-station { padding: 23px 19px; }
+  .station-heading { gap: 11px; }
+  .station-heading h2 { font-size: 34px; }
+  .station-kicker { font-size: 8px; }
+  .station-degree { font-size: 13px; }
+  .station-details { font-size: 12px; }
+  .station-seal { font-size: 9px; }
+  .career-console-section { min-height: auto; padding: 125px 22px 245px; }
+  .career-console-shell { width: 100%; }
+  .career-console-shell > h2 { font-size: 48px; }
+  .skill-switches, .language-list { grid-template-columns: 1fr; }
+  .language-list li { min-height: 70px; }
+  .console-label { align-items: flex-start; font-size: 9px; }
+  .quiz-topline { flex-direction: column; gap: 0; }
+  .quiz-console h3 { font-size: 16px; }
 }
