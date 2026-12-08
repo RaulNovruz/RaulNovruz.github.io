@@ -1,0 +1,56 @@
+@keyframes vessel-drift {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-9px) rotate(1deg); }
+}
+@keyframes wave-drift {
+  0% { transform: translateX(0) rotate(-2deg); }
+  50% { transform: translateX(22px) rotate(-1deg); }
+  100% { transform: translateX(0) rotate(-2deg); }
+}
+@keyframes swim-right {
+  0% { transform: translate3d(-14vw, 0, 0) scaleX(1); }
+  50% { transform: translate3d(14vw, -15px, 0) scaleX(1); }
+  51% { transform: translate3d(14vw, -15px, 0) scaleX(-1); }
+  100% { transform: translate3d(-14vw, 0, 0) scaleX(-1); }
+}
+@keyframes swim-left {
+  0% { transform: translate3d(14vw, 0, 0) scaleX(-1); }
+  50% { transform: translate3d(-14vw, 13px, 0) scaleX(-1); }
+  51% { transform: translate3d(-14vw, 13px, 0) scaleX(1); }
+  100% { transform: translate3d(14vw, 0, 0) scaleX(1); }
+}
+@keyframes jelly-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(8px, -18px, 0); }
+}
+@keyframes lure-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(162,255,198,.65)); }
+  50% { filter: drop-shadow(0 0 13px rgba(162,255,198,1)); }
+}
+@keyframes sonar-ring {
+  0% { width: 14px; height: 14px; opacity: .9; }
+  100% { width: min(115vw, 115vh); height: min(115vw, 115vh); opacity: 0; }
+}
+@keyframes anchor-drop {
+  0% { opacity: 0; transform: translate(-50%, -110%); }
+  12% { opacity: 1; }
+  78% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 12%); }
+}
+@keyframes card-appear {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.surface-waves { animation: wave-drift 8s ease-in-out infinite; }
+.ocean-shimmer { animation: shimmer-breathe 7s ease-in-out infinite alternate; }
+@keyframes shimmer-breathe {
+  from { opacity: .1; transform: translateX(-8px); }
+  to { opacity: .28; transform: translateX(12px); }
+}
+.creature-button.swim-right { animation: swim-right var(--swim-duration, 9s) ease-in-out infinite; }
+.creature-button.swim-left { animation: swim-left var(--swim-duration, 11s) ease-in-out infinite; }
+.creature-button.jelly-drift { animation: jelly-drift 5s ease-in-out infinite; }
+.creature-button .creature-glow { animation: lure-glow 2.3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .surface-waves, .ocean-shimmer, .creature-button, .creature-button .creature-glow { animation: none !important; }
+}
