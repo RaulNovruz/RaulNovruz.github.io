@@ -9,45 +9,73 @@
   function initializeShoreDescent() {
     const species = [
       {
-        id: "clownfish", name: "Clownfish", zone: "shore", color: "#ff9f59", position: [18, 30],
+        id: "clownfish", name: "Clownfish", zones: ["shore", "sunlight"], color: "#ff9f59", position: [18, 30],
+        positions: { sunlight: [82, 66] },
+        swim: [-50, 64], duration: 8, rise: 7,
+        range: "Usually within the upper 15 m",
         fact: "Clownfish live among anemone tentacles, protected by a mucus coating."
       },
       {
-        id: "turtle", name: "Green sea turtle", zone: "shore", color: "#96dba7", position: [75, 58],
+        id: "turtle", name: "Green sea turtle", zones: ["shore", "sunlight"], color: "#96dba7", position: [75, 58],
+        positions: { sunlight: [88, 42] },
+        swim: [-94, 72], duration: 17, rise: 19,
+        range: "Surface waters; deep dives can exceed 1,000 m",
         fact: "Green sea turtles can rest underwater for several hours between breaths."
       },
       {
+        id: "parrotfish", name: "Parrotfish", zone: "sunlight", color: "#f5a6bf", position: [78, 82],
+        swim: [-74, 105], duration: 11, rise: 13,
+        range: "Usually found in shallow tropical reefs, often above 30 m",
+        fact: "Parrotfish scrape algae from coral and can produce sand by grinding bits of reef with their fused teeth."
+      },
+      {
         id: "manta", name: "Giant oceanic manta ray", zone: "projects", color: "#a7c8e8", position: [61, 29],
+        swim: [-130, 105], duration: 19, rise: 18,
+        range: "Surface waters to more than 1,000 m",
         fact: "Manta rays can make deep dives while travelling between productive feeding areas."
       },
       {
-        id: "dolphin", name: "Bottlenose dolphin", zone: "logic", color: "#9bd5dd", position: [70, 61],
+        id: "moon-jelly", name: "Moon jellyfish", zone: "twilight-400", color: "#c5e8ff", position: [63, 54],
+        swim: [-43, 37], duration: 23, rise: 30,
+        range: "Mostly in coastal surface waters, commonly within the upper 200 m",
+        fact: "Moon jellyfish have four horseshoe-shaped gonads visible through their translucent bells."
+      },
+      {
+        id: "dolphin", name: "Bottlenose dolphin", zones: ["twilight-600", "twilight-800"], color: "#9bd5dd", position: [69, 37],
+        swim: [-115, 145], duration: 9, rise: 11,
+        range: "Surface waters; typical dives reach tens to a few hundred meters",
         fact: "Dolphins use echolocation clicks to navigate and locate prey underwater."
       },
       {
         id: "squid", name: "Giant squid", zone: "lock", color: "#d0a6e9", position: [62, 38],
+        range: "Recorded from roughly 300 m to more than 1,000 m",
         fact: "Giant squid have exceptionally large eyes that help detect faint light."
       },
       {
         id: "anglerfish", name: "Deep-sea anglerfish", zone: "operations", color: "#c5e993", position: [69, 43],
+        range: "Many species live hundreds to several thousand meters deep",
         fact: "Many deep-sea anglerfish use a bioluminescent lure to draw prey close."
       },
       {
         id: "jellyfish", name: "Atolla jellyfish", zone: "abyss", color: "#a2e8e9", position: [75, 61],
+        range: "About 500–4,000 m",
         fact: "Atolla jellyfish can produce a bright, circling bioluminescent alarm display."
       }
     ];
     const drawings = {
       clownfish: '<path d="M12 43c17-21 45-22 63-1-18 20-46 19-63 1Zm63-1 19-20v40L75 42ZM37 25v35m17-35v34" fill="currentColor" stroke="rgba(3,20,34,.5)" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="39" r="3" fill="#192b30"/>',
       turtle: '<path d="M22 42c0-17 18-27 36-19 12 5 17 17 10 28-7 11-22 13-34 7-8-4-12-9-12-16Zm44-2 17-8 9 5-2 11-17 3M32 29 20 18l-8 4 5 14m28 18-8 12-8-1 2-12m31-29 5-11 7 1-1 12m-18 38 3 9-6 3-7-8" fill="currentColor" stroke="rgba(3,20,34,.55)" stroke-width="2"/>',
+      parrotfish: '<path d="M13 44c9-21 34-29 57-20 10 4 16 11 19 20-11 19-33 27-56 20-10-3-17-10-20-20Zm74 0 12-17v34L87 44Z" fill="currentColor" stroke="rgba(3,20,34,.55)" stroke-width="3" stroke-linejoin="round"/><path d="M31 28v32m13-37v40m13-39v37" fill="none" stroke="#f4e3bf" stroke-width="5"/><path d="M24 39q6-5 12 0m-9 10q6-5 12 0" fill="none" stroke="#263b43" stroke-width="2"/><circle cx="78" cy="39" r="3" fill="#142b35"/>',
       manta: '<path d="M50 38C33 20 12 14 4 20c8 11 13 24 27 32-5 9-8 16-7 24 11-5 20-12 26-22 7 10 16 17 27 22 1-8-2-15-7-24 14-8 19-21 27-32-8-6-29 0-47 18Z" fill="currentColor"/><path d="M43 40c-4 12-3 23 7 33 11-10 11-21 7-33" fill="none" stroke="rgba(3,20,34,.55)" stroke-width="3"/>',
       dolphin: '<path d="M12 48c18-4 26-17 36-26 8 10 17 13 38 12-8 9-15 17-27 21-14 6-29 4-47-7Z" fill="currentColor"/><path d="m45 28 8-17 8 17m-36 19-14 16 19-8m33 1 11 12-2-18" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><circle cx="72" cy="39" r="2" fill="#162b36"/>',
+      "moon-jelly": '<path d="M19 43c0-20 13-34 31-34s31 14 31 34c-16 13-46 13-62 0Z" fill="currentColor" opacity=".58" stroke="rgba(224,248,255,.9)" stroke-width="2"/><path d="M31 42c6-11 32-11 38 0m-31-1a7 7 0 1 0 14 0 7 7 0 1 0 14 0 7 7 0 1 0 14 0" fill="none" stroke="#fff4cc" stroke-width="3"/><path d="M26 48c-3 10 3 17 0 28m13-26c-2 9 3 17 1 27m12-27v27m12-27c2 10-2 18 2 27m11-28c4 11 0 18 5 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
       squid: '<path d="M50 11c17 0 25 14 23 30-2 13-11 18-23 18S29 54 27 41c-2-16 6-30 23-30Z" fill="currentColor"/><path d="M30 46c-6 12-17 18-13 30m24-15c-5 13-2 18-9 24m21-24c3 13-3 19 3 26m16-41c10 11 14 19 8 29m-36-41c0 7 4 11 6 13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
       anglerfish: '<path d="M19 42c0-19 20-28 41-24 18 4 26 19 18 32-9 14-35 17-50 7-6-4-9-9-9-15Z" fill="currentColor"/><path d="M28 52 15 69l19-9m32-21 22-12-5 22-17-2M49 22c1-14 5-17 11-19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="creature-glow" cx="62" cy="3" r="5" fill="#efffa2"/><circle cx="66" cy="35" r="3" fill="#071629"/>',
       jellyfish: '<path d="M21 39c0-18 13-29 29-29s29 11 29 29c-16 9-42 9-58 0Z" fill="currentColor" opacity=".85"/><path d="M25 43c-4 14 3 18-1 31m13-29c-4 12 4 17 0 31m14-31c2 14-4 19 1 32m13-33c5 13-3 18 5 29m6-34c7 12 2 20 8 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 29c5-7 19-10 29-3" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/>'
     };
     const depthStops = [
-      [0, [10, 129, 125]], [200, [22, 111, 130]], [600, [37, 83, 117]],
+      [0, [10, 129, 125]], [100, [17, 121, 133]], [200, [22, 111, 130]],
+      [400, [29, 94, 122]], [600, [34, 76, 112]], [800, [35, 62, 99]],
       [1000, [31, 51, 91]], [2000, [16, 29, 57]], [3500, [7, 15, 31]],
       [4200, [3, 8, 17]], [5000, [1, 3, 8]]
     ];
@@ -64,6 +92,8 @@
     const lightMeterFill = document.getElementById("light-meter-fill");
     const speciesValue = document.getElementById("species-value");
     const sonarMessage = document.getElementById("sonar-message");
+    const factCard = document.getElementById("marine-fact-card");
+    let lastCreature = null;
     const stateKey = "shore-descent-species";
     let discoveries = new Set();
     let currentDepth = 0;
@@ -84,10 +114,16 @@
       button.dataset.species = animal.id;
       button.setAttribute("aria-label", `Log ${animal.name}. ${animal.fact}`);
       button.setAttribute("aria-pressed", discoveries.has(animal.id) ? "true" : "false");
-      button.style.left = `${collectible ? 35 + Math.random() * 48 : animal.position[0]}%`;
-      button.style.top = `${collectible ? 27 + Math.random() * 47 : animal.position[1]}%`;
+      const position = animal.positions?.[field.dataset.creatureZone] || animal.position;
+      button.style.left = `${collectible ? 35 + Math.random() * 48 : position[0]}%`;
+      button.style.top = `${collectible ? 27 + Math.random() * 47 : position[1]}%`;
       button.style.setProperty("--creature-color", animal.color);
-      button.style.setProperty("--swim-duration", `${7 + Math.random() * 4}s`);
+      const swimPath = animal.swim || [-58, 64];
+      button.style.setProperty("--swim-from", `${collectible ? -75 : swimPath[0]}px`);
+      button.style.setProperty("--swim-to", `${collectible ? 75 : swimPath[1]}px`);
+      button.style.setProperty("--swim-rise", `${-(animal.rise || 12)}px`);
+      button.style.setProperty("--swim-duration", `${(animal.duration || 11) + Math.random() * 3}s`);
+      button.style.setProperty("--swim-delay", `${-Math.random() * 6}s`);
       button.title = `${animal.name} — select to log`;
       if (collectible) button.classList.add("swim-sonar");
       if (discoveries.has(animal.id)) button.classList.add("is-logged");
@@ -98,7 +134,8 @@
 
     document.querySelectorAll(".creature-bay[data-creature-zone]").forEach((field) => {
       const zone = field.dataset.creatureZone;
-      species.filter((animal) => animal.zone === zone).forEach((animal) => renderCreature(animal, field, false));
+      species.filter((animal) => animal.zone === zone || animal.zones?.includes(zone))
+        .forEach((animal) => renderCreature(animal, field, false));
     });
 
     function interpolateColor(depth) {
@@ -151,7 +188,7 @@
 
     function updateHud() {
       currentDepth = getDepth();
-      const light = currentDepth === 0 ? 100 : Math.max(0, 100 * Math.exp(-currentDepth / 650));
+      const light = currentDepth === 0 ? 100 : Math.max(0, 100 * Math.exp(-currentDepth / 400));
       const visibleLight = light < .5 ? 0 : Math.round(light);
       const zone = currentDepth < 200 ? "Epipelagic · Sunlight"
         : currentDepth < 1000 ? "Mesopelagic · Twilight"
@@ -205,7 +242,7 @@
       document.dispatchEvent(new CustomEvent("ocean:sonar"));
       const unlogged = species.filter((animal) => !discoveries.has(animal.id));
       if (!unlogged.length) {
-        showSonarMessage("All seven field records are logged. The deep is yours to explore.");
+        showSonarMessage("All nine field records are logged. The deep is yours to explore.");
         return;
       }
       const target = unlogged[Math.floor(Math.random() * unlogged.length)];
@@ -218,22 +255,45 @@
       }
     }
 
+    function showFactCard(animal, creature) {
+      if (!factCard) return;
+      lastCreature = creature;
+      factCard.querySelector("#marine-fact-title").textContent = animal.name;
+      factCard.querySelector(".marine-fact-range").textContent = `Depth range · ${animal.range}`;
+      factCard.querySelector(".marine-fact-copy").textContent = animal.fact;
+      factCard.hidden = false;
+    }
+
+    function closeFactCard() {
+      if (!factCard || factCard.hidden) return;
+      factCard.hidden = true;
+      lastCreature?.focus();
+    }
+
     document.addEventListener("click", (event) => {
       const creature = event.target.closest("[data-species]");
       if (!creature) return;
       const animal = species.find((entry) => entry.id === creature.dataset.species);
       if (!animal) return;
+      showFactCard(animal, creature);
       if (discoveries.has(animal.id)) {
         showSonarMessage(`${animal.name}: ${animal.fact}`);
         return;
       }
       discoveries.add(animal.id);
-      creature.classList.add("is-logged");
-      creature.setAttribute("aria-pressed", "true");
+      document.querySelectorAll("[data-species]").forEach((button) => {
+        if (button.dataset.species !== animal.id) return;
+        button.classList.add("is-logged");
+        button.setAttribute("aria-pressed", "true");
+      });
       saveDiscoveries();
       showSonarMessage(`Logged ${animal.name}. ${animal.fact}`);
     });
 
+    factCard?.querySelector("[data-fact-close]")?.addEventListener("click", closeFactCard);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeFactCard();
+    });
     document.getElementById("sonar-button")?.addEventListener("click", sonarPing);
     document.getElementById("lab-sonar-button")?.addEventListener("click", sonarPing);
 

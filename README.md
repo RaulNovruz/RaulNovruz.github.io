@@ -5,7 +5,9 @@ A static, vanilla HTML/CSS/JavaScript portfolio whose home page is one continuou
 ## The single-page expedition
 
 - **Shore, 0m:** A top-down illustrated beach, carved name, two detailed sandcastles, a profile-photo turret with an SVG fallback, scuttling crabs, and a scroll-responsive wash that erodes the scene.
-- **Projects, 200–600m:** Project notes and an interactive AND/OR gate with two inputs and a virtual LED. Open the clam to reveal a pearl.
+- **Sunlight and upper twilight, 100–800m:** Light and sunbeams attenuate progressively as you descend past illustrated, swimming reef and twilight species. Clicking a creature opens its field card and logs its discovery.
+- **Project chests, 200/400/600m:** Three animated SVG chests reveal the Team 26 project writeups, YouTube videos (loaded when opened), and hovering-submarine metadata. The 200m field card contains an AND/OR/NOT/XOR breadboard with push buttons, a live truth table, and LED output; each card can be minimized and reopened.
+- **800m twilight edge:** A final blue-water station sits above the 1km lock, with the pearl-revealing clam.
 - **1km lock:** Enter the SITE 1101 code (`1101`) to release the chest, or strike the lock four times and break it open.
 - **Career, 2,000–3,500m:** Career record chests glow and open after the matching depth is reached.
 - **Abyss Lab, 4,200m:** Activate a pointer-following sonar spotlight and log stylized marine-life discoveries.

@@ -59,7 +59,7 @@
     <div class="hud-zone"><span id="zone-value">Epipelagic · Sunlight</span></div>
     <div class="hud-light"><span>AMBIENT LIGHT</span><strong id="light-value">100%</strong></div>
     <div class="light-meter" role="meter" aria-label="Ambient light remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="light-meter-fill"></span></div>
-    <div class="hud-species"><span>SPECIES LOGGED</span><strong id="species-value">0/7</strong></div>
+    <div class="hud-species"><span>SPECIES LOGGED</span><strong id="species-value">0/9</strong></div>
     <button class="sonar-button" id="sonar-button" type="button"><span aria-hidden="true">◎</span> SONAR PING</button>
     <p class="sonar-message" id="sonar-message" role="status" aria-live="polite"></p>
   </aside>
@@ -143,50 +143,173 @@
       </section>
     </div>
 
-    <section class="ocean-station project-station depth-section" id="projects" data-depth="200" data-zone="twilight" aria-labelledby="projects-title">
-      <div class="station-inner">
-        <p class="station-kicker">200M · PROJECT ARCHIVE · TEAM 26</p>
-        <h2 id="projects-title">Ideas meet <em>real hardware.</em></h2>
-        <p class="station-copy">My Principles of Information Systems team built logic gates on a breadboard, then took programming concepts to a local school. I like engineering best when I can test it in the real world.</p>
-        <div class="project-card">
-          <span class="project-index">01 / CIRCUITS</span>
-          <h3>Logic gates on a breadboard</h3>
-          <p>We used push buttons as inputs and an LED as output to demonstrate AND and OR gates. I built the OR gate and helped the team work through the problems we encountered.</p>
-          <span class="project-badge">TEAM 26 · ELECTRONICS</span>
+    <section class="ocean-station sunlight-entry depth-section" id="sunlight-zone" data-depth="100" data-zone="sunlight" aria-labelledby="sunlight-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">100M · SUNLIGHT ZONE · REEF DRIFT</p>
+        <h2 id="sunlight-title">The blue still holds<br><em>its color.</em></h2>
+        <p class="station-copy">Daylight softens with every meter. Look closely among the rays: each animated creature opens a field card and adds a species to the expedition log.</p>
+        <div class="light-depth-ruler" aria-label="Light fades progressively between 100 and 800 meters">
+          <span>100M · SUNLIT</span><i aria-hidden="true"></i><span>800M · DIM BLUE</span>
         </div>
-        <div class="creature-bay" data-creature-zone="projects" aria-label="Stylized marine life near the project station"></div>
+        <div class="creature-bay" data-creature-zone="sunlight" aria-label="Illustrated clownfish, sea turtle, and parrotfish in sunlit water"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">100M</span>
+    </section>
+
+    <section class="ocean-station project-station depth-section" id="projects" data-depth="200" data-zone="twilight" aria-labelledby="projects-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">200M · CHEST 01 · TEAM 26</p>
+        <h2 id="projects-title">Ideas meet <em>real hardware.</em></h2>
+        <p class="station-copy">First expedition record: the breadboard logic-gates project. Open the chest to watch the build, read my full field notes, and test all four gates.</p>
+        <div class="project-chest-layout">
+          <button class="treasure-trigger project-chest-trigger" type="button" data-project-depth="200" aria-controls="project-panel-200" aria-expanded="false" aria-label="Unlock the 200 meter logic gates project chest">
+            <span class="chest-art" aria-hidden="true">
+              <svg viewBox="0 0 220 160">
+                <ellipse cx="110" cy="145" rx="88" ry="10" fill="rgba(0,0,0,.3)"/>
+                <path class="chest-base" d="M28 66h164v69H28z"/>
+                <path class="chest-lid" d="M24 67V48a86 54 0 0 1 172 0v19Z"/>
+                <path class="chest-band" d="M48 38v96m124-96v96M29 81h162M29 125h162"/>
+                <path class="chest-rivets" d="M37 76h7m132 0h7M37 115h7m132 0h7"/>
+                <g class="chest-padlock"><path d="M99 77v-9a11 11 0 0 1 22 0v9" fill="none" stroke="#f1d58b" stroke-width="5"/><rect x="94" y="76" width="32" height="31" rx="4" fill="#d2a84e" stroke="#62492a" stroke-width="3"/><circle cx="110" cy="89" r="3" fill="#392f26"/><path d="m110 91-3 8h6Z" fill="#392f26"/></g>
+                <path class="chest-inlay" d="m110 16 7 10 12 1-8 8 2 12-13-6-12 6 2-12-9-8 13-1Z"/>
+              </svg>
+              <span class="chest-gem" aria-hidden="true">✦</span>
+              <span class="chest-glare" aria-hidden="true"></span>
+            </span>
+            <span class="chest-caption">SEALED · 200M</span>
+          </button>
+          <div class="mini-sub-dossier">
+            <button class="mini-sub-trigger" type="button" aria-expanded="false" aria-controls="sub-info-200" aria-label="Inspect the 200 meter brass mini-submarine">
+              <svg viewBox="0 0 180 90" role="img" aria-label="Illustrated brass mini-submarine">
+                <path class="mini-sub-fin" d="m72 56-10 18h26l7-18m34-1 15 18h-24l-7-17"/>
+                <path class="mini-sub-hull" d="M22 51c9-22 31-31 70-31 35 0 57 11 66 31-9 19-30 27-66 27-38 0-60-8-70-27Z"/>
+                <path class="mini-sub-rim" d="M28 51h124"/>
+                <path class="mini-sub-dome" d="M73 25a19 19 0 0 1 38 0"/>
+                <circle class="mini-sub-glass" cx="92" cy="40" r="11"/><circle class="mini-sub-glass" cx="124" cy="50" r="7"/><circle class="mini-sub-glass" cx="143" cy="50" r="5"/>
+                <path class="mini-sub-periscope" d="M91 20V8h16v6"/>
+                <path class="mini-sub-prop" d="M20 43v16m-7-8h14"/>
+                <path class="mini-sub-lamp" d="m152 35 15-8m-14 16 18-2m-18 9 16 5"/>
+              </svg>
+              <span>INSPECT MINI-SUB</span>
+            </button>
+            <div class="mini-sub-info" id="sub-info-200">
+              <strong>TEAM 26 · CIRCUIT DIVE</strong>
+              <p>Team 26 • Role: OR Gate Hardware Construction &amp; Circuit Debugging • Components: Breadboard, Tactile Switches, Resistors, LED, 5V DC Supply</p>
+            </div>
+          </div>
+        </div>
+        <div class="creature-bay" data-creature-zone="projects" aria-label="Illustrated manta ray in the upper twilight zone"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">200M</span>
     </section>
 
-    <section class="ocean-station logic-station depth-section" id="logic-gate" data-depth="600" data-zone="twilight" aria-labelledby="gate-title">
+    <section class="ocean-station project-station project-station-400 depth-section" id="hour-of-code" data-depth="400" data-zone="twilight" aria-labelledby="hour-of-code-title">
       <div class="station-inner station-inner-wide">
-        <p class="station-kicker">600M · CIRCUIT TEST BENCH</p>
-        <h2 id="gate-title">Two inputs.<br><em>One light.</em></h2>
-        <p class="station-copy">Switch the inputs to see how my team’s breadboard gates behaved.</p>
-        <div class="gate-console" id="gate-console">
-          <div class="gate-controls">
-            <div class="gate-modes" role="group" aria-label="Choose logic gate">
-              <button class="gate-mode is-selected" type="button" data-gate-mode="AND" aria-pressed="true">AND</button>
-              <button class="gate-mode" type="button" data-gate-mode="OR" aria-pressed="false">OR</button>
+        <p class="station-kicker">400M · CHEST 02 · TEAM 26</p>
+        <h2 id="hour-of-code-title">Small steps.<br><em>Big ideas.</em></h2>
+        <p class="station-copy">Our Hour of Code team brought programming to a local school. Open the field chest for the full lesson story and the classroom video.</p>
+        <div class="project-chest-layout">
+          <button class="treasure-trigger project-chest-trigger" type="button" data-project-depth="400" aria-controls="project-panel-400" aria-expanded="false" aria-label="Unlock the 400 meter Hour of Code project chest">
+            <span class="chest-art" aria-hidden="true">
+              <svg viewBox="0 0 220 160">
+                <ellipse cx="110" cy="145" rx="88" ry="10" fill="rgba(0,0,0,.3)"/>
+                <path class="chest-base" d="M28 66h164v69H28z"/>
+                <path class="chest-lid" d="M24 67V48a86 54 0 0 1 172 0v19Z"/>
+                <path class="chest-band" d="M48 38v96m124-96v96M29 81h162M29 125h162"/>
+                <path class="chest-rivets" d="M37 76h7m132 0h7M37 115h7m132 0h7"/>
+                <g class="chest-padlock"><path d="M99 77v-9a11 11 0 0 1 22 0v9" fill="none" stroke="#f1d58b" stroke-width="5"/><rect x="94" y="76" width="32" height="31" rx="4" fill="#d2a84e" stroke="#62492a" stroke-width="3"/><circle cx="110" cy="89" r="3" fill="#392f26"/><path d="m110 91-3 8h6Z" fill="#392f26"/></g>
+                <path class="chest-inlay" d="m110 16 7 10 12 1-8 8 2 12-13-6-12 6 2-12-9-8 13-1Z"/>
+              </svg>
+              <span class="chest-gem" aria-hidden="true">✦</span>
+              <span class="chest-glare" aria-hidden="true"></span>
+            </span>
+            <span class="chest-caption">SEALED · 400M</span>
+          </button>
+          <div class="mini-sub-dossier">
+            <button class="mini-sub-trigger" type="button" aria-expanded="false" aria-controls="sub-info-400" aria-label="Inspect the 400 meter brass mini-submarine">
+              <svg viewBox="0 0 180 90" role="img" aria-label="Illustrated brass mini-submarine">
+                <path class="mini-sub-fin" d="m72 56-10 18h26l7-18m34-1 15 18h-24l-7-17"/>
+                <path class="mini-sub-hull" d="M22 51c9-22 31-31 70-31 35 0 57 11 66 31-9 19-30 27-66 27-38 0-60-8-70-27Z"/>
+                <path class="mini-sub-rim" d="M28 51h124"/>
+                <path class="mini-sub-dome" d="M73 25a19 19 0 0 1 38 0"/>
+                <circle class="mini-sub-glass" cx="92" cy="40" r="11"/><circle class="mini-sub-glass" cx="124" cy="50" r="7"/><circle class="mini-sub-glass" cx="143" cy="50" r="5"/>
+                <path class="mini-sub-periscope" d="M91 20V8h16v6"/>
+                <path class="mini-sub-prop" d="M20 43v16m-7-8h14"/>
+                <path class="mini-sub-lamp" d="m152 35 15-8m-14 16 18-2m-18 9 16 5"/>
+              </svg>
+              <span>INSPECT MINI-SUB</span>
+            </button>
+            <div class="mini-sub-info" id="sub-info-400">
+              <strong>TEAM 26 · CLASSROOM DIVE</strong>
+              <p>Team 26 • Audience: Grades 5–7 • Language: Azerbaijani • Topics Taught: For/While Loops, Algorithmic Debugging &amp; Modern LLMs (ChatGPT &amp; Gemini)</p>
             </div>
-            <div class="gate-inputs" role="group" aria-label="Toggle circuit inputs">
-              <button class="gate-input" type="button" data-gate-input="a" aria-pressed="false">INPUT A <strong>OFF</strong></button>
-              <button class="gate-input" type="button" data-gate-input="b" aria-pressed="false">INPUT B <strong>OFF</strong></button>
-            </div>
-            <p class="gate-output" id="gate-output" role="status" aria-live="polite">OUTPUT: OFF</p>
           </div>
-          <div class="gate-led" data-state="off" aria-label="LED output off"><span></span><strong>LED</strong></div>
-          <div class="gate-wiring" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
+        <div class="creature-bay" data-creature-zone="twilight-400" aria-label="Illustrated moon jellyfish drifting in the twilight zone"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">400M</span>
+    </section>
+
+    <section class="ocean-station project-station project-station-600 depth-section" id="robotics-project" data-depth="600" data-zone="twilight" aria-labelledby="robotics-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">600M · CHEST 03 · TEAM 26</p>
+        <h2 id="robotics-title">Build. Test.<br><em>Adapt.</em></h2>
+        <p class="station-copy">The robotics expedition combined mechanical assembly with programming—and taught us to test hardware connections early.</p>
+        <div class="project-chest-layout">
+          <button class="treasure-trigger project-chest-trigger" type="button" data-project-depth="600" aria-controls="project-panel-600" aria-expanded="false" aria-label="Unlock the 600 meter LEGO Mindstorms robotics project chest">
+            <span class="chest-art" aria-hidden="true">
+              <svg viewBox="0 0 220 160">
+                <ellipse cx="110" cy="145" rx="88" ry="10" fill="rgba(0,0,0,.3)"/>
+                <path class="chest-base" d="M28 66h164v69H28z"/>
+                <path class="chest-lid" d="M24 67V48a86 54 0 0 1 172 0v19Z"/>
+                <path class="chest-band" d="M48 38v96m124-96v96M29 81h162M29 125h162"/>
+                <path class="chest-rivets" d="M37 76h7m132 0h7M37 115h7m132 0h7"/>
+                <g class="chest-padlock"><path d="M99 77v-9a11 11 0 0 1 22 0v9" fill="none" stroke="#f1d58b" stroke-width="5"/><rect x="94" y="76" width="32" height="31" rx="4" fill="#d2a84e" stroke="#62492a" stroke-width="3"/><circle cx="110" cy="89" r="3" fill="#392f26"/><path d="m110 91-3 8h6Z" fill="#392f26"/></g>
+                <path class="chest-inlay" d="m110 16 7 10 12 1-8 8 2 12-13-6-12 6 2-12-9-8 13-1Z"/>
+              </svg>
+              <span class="chest-gem" aria-hidden="true">✦</span>
+              <span class="chest-glare" aria-hidden="true"></span>
+            </span>
+            <span class="chest-caption">SEALED · 600M</span>
+          </button>
+          <div class="mini-sub-dossier">
+            <button class="mini-sub-trigger" type="button" aria-expanded="false" aria-controls="sub-info-600" aria-label="Inspect the 600 meter brass mini-submarine">
+              <svg viewBox="0 0 180 90" role="img" aria-label="Illustrated brass mini-submarine">
+                <path class="mini-sub-fin" d="m72 56-10 18h26l7-18m34-1 15 18h-24l-7-17"/>
+                <path class="mini-sub-hull" d="M22 51c9-22 31-31 70-31 35 0 57 11 66 31-9 19-30 27-66 27-38 0-60-8-70-27Z"/>
+                <path class="mini-sub-rim" d="M28 51h124"/>
+                <path class="mini-sub-dome" d="M73 25a19 19 0 0 1 38 0"/>
+                <circle class="mini-sub-glass" cx="92" cy="40" r="11"/><circle class="mini-sub-glass" cx="124" cy="50" r="7"/><circle class="mini-sub-glass" cx="143" cy="50" r="5"/>
+                <path class="mini-sub-periscope" d="M91 20V8h16v6"/>
+                <path class="mini-sub-prop" d="M20 43v16m-7-8h14"/>
+                <path class="mini-sub-lamp" d="m152 35 15-8m-14 16 18-2m-18 9 16 5"/>
+              </svg>
+              <span>INSPECT MINI-SUB</span>
+            </button>
+            <div class="mini-sub-info" id="sub-info-600">
+              <strong>TEAM 26 · ROBOTICS DIVE</strong>
+              <p>Team 26 • Role: Mechanical Assembly &amp; Video Editing • Hardware: LEGO Mindstorms EV3 • Lesson: Early Hardware-Software Integration Testing</p>
+            </div>
+          </div>
+        </div>
+        <div class="creature-bay" data-creature-zone="twilight-600" aria-label="Illustrated dolphin swimming through the dim blue zone"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">600M</span>
+    </section>
+
+    <section class="ocean-station logic-station twilight-edge depth-section" id="logic-gate" data-depth="800" data-zone="twilight" aria-labelledby="twilight-edge-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">800M · UPPER TWILIGHT · LAST BLUE LIGHT</p>
+        <h2 id="twilight-edge-title">The sun is distant.<br><em>The blue remains.</em></h2>
+        <p class="station-copy">At the edge of the upper twilight, daylight is faint and filtered. The 1km lock waits below.</p>
         <button class="clam-trigger" type="button" data-treasure aria-expanded="false" aria-label="Open the clam to reveal a pearl">
           <svg viewBox="0 0 120 90" aria-hidden="true"><path class="clam-bottom" d="M15 67q45 28 90 0L60 35Z"/><path class="clam-top" d="M15 63Q18 19 60 12q42 7 45 51-45 21-90 0Z"/><path class="clam-ridge" d="M60 14v52M42 20l12 49m24-49L66 69M27 33l20 36m46-36L73 69"/><circle class="clam-pearl" cx="60" cy="53" r="11"/></svg>
           <span>Tap the clam</span>
           <span class="burst-particles" aria-hidden="true"></span>
         </button>
-        <div class="creature-bay" data-creature-zone="logic" aria-label="Stylized marine life at the circuit test bench"></div>
+        <div class="creature-bay" data-creature-zone="twilight-800" aria-label="Illustrated twilight-zone marine life"></div>
       </div>
-      <span class="depth-marker" aria-hidden="true">600M</span>
+      <span class="depth-marker" aria-hidden="true">800M</span>
     </section>
 
     <section class="ocean-station lock-station depth-section" id="lock" data-depth="1000" data-zone="midnight" aria-labelledby="lock-title">
@@ -293,5 +416,79 @@
   </footer>
 
   <div class="expedition-toast" id="expedition-toast" role="status" aria-live="polite"></div>
+  <div class="project-panel-backdrop" data-panel-backdrop hidden></div>
+  <button class="project-panel-reopen" type="button" data-panel-reopen hidden>REOPEN PROJECT FIELD CARD</button>
+  <div class="chest-glare-burst" aria-hidden="true"></div>
+  <aside class="marine-fact-card" id="marine-fact-card" aria-labelledby="marine-fact-title" hidden>
+    <button class="marine-fact-close" type="button" data-fact-close aria-label="Close marine biology field card">×</button>
+    <p class="marine-fact-kicker">MARINE BIOLOGY FIELD CARD</p>
+    <h2 id="marine-fact-title"></h2>
+    <p class="marine-fact-range"></p>
+    <p class="marine-fact-copy"></p>
+  </aside>
+
+  <aside class="project-panel" id="project-panel-200" data-project-panel="200" aria-labelledby="project-title-200" hidden>
+    <div class="project-panel-header">
+      <div><p class="project-panel-kicker">200M · CHEST 01 · TEAM 26</p><h2 id="project-title-200">Chest 1: Logic Gates on a Breadboard — Group Project (Team 26)</h2></div>
+      <button class="project-panel-minimize" type="button" data-panel-minimize="200">MINIMIZE</button>
+    </div>
+    <div class="project-panel-content">
+      <p class="project-description">For our Principles of Information Systems group project, my team (Team 26) built logic gates on an electronic breadboard. Using push buttons as inputs and an LED as the output, we showed how AND and OR gates work in real hardware: with AND, the light turns on only when both buttons are pressed, while with OR, pressing either button is enough. My role here was to construct the OR gate and help with understanding the problems faced.</p>
+      <div class="project-video"><iframe title="Logic Gates on a Breadboard — Team 26" data-video-src="https://www.youtube.com/embed/OgHKeJAoXx4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <a class="project-video-fallback" href="https://youtu.be/OgHKeJAoXx4" target="_blank" rel="noopener noreferrer">Watch the project video directly ↗</a>
+      <section class="project-gate-simulator" aria-labelledby="gate-simulator-title">
+        <div class="simulator-heading"><p class="project-panel-kicker">INTERACTIVE BREADBOARD</p><h3 id="gate-simulator-title">Four gates. Two inputs. One LED.</h3></div>
+        <div class="simulator-controls">
+          <div class="simulator-gate-modes" role="group" aria-label="Choose a logic gate">
+            <button type="button" data-sim-gate="AND" aria-pressed="true">AND</button>
+            <button type="button" data-sim-gate="OR" aria-pressed="false">OR</button>
+            <button type="button" data-sim-gate="NOT" aria-pressed="false">NOT</button>
+            <button type="button" data-sim-gate="XOR" aria-pressed="false">XOR</button>
+          </div>
+          <div class="simulator-inputs" role="group" aria-label="Toggle breadboard push-button inputs">
+            <button type="button" data-sim-input="a" aria-pressed="false"><span>INPUT A</span><strong>OFF</strong></button>
+            <button type="button" data-sim-input="b" aria-pressed="false"><span>INPUT B</span><strong>OFF</strong></button>
+          </div>
+          <div class="simulator-output">
+            <div class="simulator-led" data-sim-led="off" aria-label="LED output off"><span></span><strong>LED</strong></div>
+            <p data-sim-output role="status" aria-live="polite">OUTPUT: OFF · AND GATE</p>
+          </div>
+        </div>
+        <div class="truth-table-wrap">
+          <table class="truth-table">
+            <caption>Live truth table · highlighted row matches the push buttons</caption>
+            <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">OUTPUT</th></tr></thead>
+            <tbody data-truth-table-body></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <aside class="project-panel" id="project-panel-400" data-project-panel="400" aria-labelledby="project-title-400" hidden>
+    <div class="project-panel-header">
+      <div><p class="project-panel-kicker">400M · CHEST 02 · TEAM 26</p><h2 id="project-title-400">Chest 2: Hour of Code — Teaching Kids to Code (Team 26)</h2></div>
+      <button class="project-panel-minimize" type="button" data-panel-minimize="400">MINIMIZE</button>
+    </div>
+    <div class="project-panel-content">
+      <p class="project-description">For the Hour of Code project, our team (Team 26) visited a local school and ran a coding lesson for 5th, 6th and 7th grade students. The whole session was held in Azerbaijani so that every child could follow along easily.</p>
+      <p class="project-description">After a short introduction, we guided the students through a coding activity in which they programmed a robot to clean garbage from the ocean. Step by step, they learned to give the robot instructions and fix their mistakes. Every student completed the activity, and the kids left happy and excited about programming. My job was explaining For/While loops and showing how modern LLM's such as Chatgpt and gemini work while conducting the whole class with my peers.</p>
+      <div class="project-video"><iframe title="Hour of Code — Teaching Kids to Code, Team 26" data-video-src="https://www.youtube.com/embed/K6DnXxuGZg8" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <a class="project-video-fallback" href="https://youtu.be/K6DnXxuGZg8" target="_blank" rel="noopener noreferrer">Watch the project video directly ↗</a>
+    </div>
+  </aside>
+
+  <aside class="project-panel" id="project-panel-600" data-project-panel="600" aria-labelledby="project-title-600" hidden>
+    <div class="project-panel-header">
+      <div><p class="project-panel-kicker">600M · CHEST 03 · TEAM 26</p><h2 id="project-title-600">Chest 3: Robotics — LEGO Mindstorms Robot (Team 26)</h2></div>
+      <button class="project-panel-minimize" type="button" data-panel-minimize="600">MINIMIZE</button>
+    </div>
+    <div class="project-panel-content">
+      <p class="project-description">In the robotics project, our team (Team 26) designed and built a robot with LEGO Mindstorms and programmed it to drive through a track. Everyone on the team took part, and I took on a big share of the work: I helped build the robot and also edited the project video.</p>
+      <p class="project-description">The project did not go perfectly. We had serious trouble connecting the robot to the computer, which cost us a lot of time for programming and testing. In the end we managed to complete only one of the tracks. Still, the project taught me how much hardware problems can affect a plan, and how important it is to test early and leave time for unexpected issues.</p>
+      <div class="project-video"><iframe title="Robotics — LEGO Mindstorms Robot, Team 26" data-video-src="https://www.youtube.com/embed/xHoTwMRt9dQ" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <a class="project-video-fallback" href="https://youtu.be/xHoTwMRt9dQ" target="_blank" rel="noopener noreferrer">Watch the project video directly ↗</a>
+    </div>
+  </aside>
 </body>
 </html>

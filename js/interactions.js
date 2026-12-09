@@ -12,12 +12,18 @@
   const lockMessage = document.getElementById("lock-message");
   const strikeIndicators = [...document.querySelectorAll("#lock-strikes i")];
   const lockChest = document.querySelector(".lock-chest");
+  const projectBackdrop = document.querySelector("[data-panel-backdrop]");
+  const projectReopen = document.querySelector("[data-panel-reopen]");
+  const chestGlare = document.querySelector(".chest-glare-burst");
   const gateState = { mode: "AND", a: false, b: false };
   let strikes = 0;
   let lockUnlocked = false;
   let toastTimer = 0;
   let sonarTimer = 0;
   let navigationTimer = 0;
+  let activeProjectPanel = null;
+  let activeProjectChest = null;
+  let lastProjectDepth = null;
 
   function showToast(message) {
     if (!toast) return;
@@ -32,6 +38,84 @@
     void button.offsetWidth;
     button.classList.add("is-bursting");
     window.setTimeout(() => button.classList.remove("is-bursting"), 900);
+  }
+
+  function showProjectPanel(depth) {
+    const panel = document.querySelector(`[data-project-panel="${depth}"]`);
+    const chest = document.querySelector(`[data-project-depth="${depth}"]`);
+    if (!panel || !chest) return;
+    if (activeProjectPanel && activeProjectPanel !== panel) stopProjectVideo(activeProjectPanel);
+    document.querySelectorAll(".project-panel").forEach((item) => { item.hidden = true; });
+    activeProjectPanel = panel;
+    activeProjectChest = chest;
+    lastProjectDepth = depth;
+    panel.hidden = false;
+    panel.querySelectorAll("iframe[data-video-src]").forEach((frame) => {
+      if (frame.dataset.videoLoaded === "true") return;
+      frame.src = frame.dataset.videoSrc;
+      frame.dataset.videoLoaded = "true";
+    });
+    if (projectBackdrop) projectBackdrop.hidden = false;
+    if (projectReopen) projectReopen.hidden = true;
+    chest.setAttribute("aria-expanded", "true");
+    panel.querySelector("[data-panel-minimize]")?.focus();
+  }
+
+  function stopProjectVideo(panel) {
+    panel.querySelectorAll('iframe[data-video-loaded="true"]').forEach((frame) => {
+      frame.src = "about:blank";
+      delete frame.dataset.videoLoaded;
+    });
+  }
+
+  function minimizeProjectPanel() {
+    if (!activeProjectPanel) return;
+    stopProjectVideo(activeProjectPanel);
+    activeProjectPanel.hidden = true;
+    activeProjectChest?.setAttribute("aria-expanded", "false");
+    activeProjectPanel = null;
+    activeProjectChest = null;
+    if (projectBackdrop) projectBackdrop.hidden = true;
+    if (projectReopen) {
+      projectReopen.textContent = `REOPEN ${lastProjectDepth}M PROJECT FIELD CARD`;
+      projectReopen.setAttribute("aria-controls", `project-panel-${lastProjectDepth}`);
+      projectReopen.hidden = false;
+      projectReopen.focus();
+    }
+  }
+
+  function burstChestGlare() {
+    if (!chestGlare) return;
+    chestGlare.classList.remove("is-active");
+    void chestGlare.offsetWidth;
+    chestGlare.classList.add("is-active");
+    window.setTimeout(() => chestGlare.classList.remove("is-active"), 950);
+  }
+
+  function unlockProjectChest(button) {
+    const depth = button.dataset.projectDepth;
+    if (!depth) return;
+    if (button.dataset.projectUnlocked === "true") {
+      showProjectPanel(depth);
+      return;
+    }
+    if (button.dataset.projectUnlockStarted === "true") return;
+    button.dataset.projectUnlockStarted = "true";
+    button.disabled = true;
+    button.classList.add("is-unlocking");
+    const delay = reducedMotion ? 30 : 1450;
+    window.setTimeout(() => {
+      button.classList.remove("is-unlocking");
+      button.classList.add("is-open");
+      button.dataset.projectUnlocked = "true";
+      button.disabled = false;
+      button.setAttribute("aria-label", `Reopen the ${depth} meter project field card`);
+      button.setAttribute("aria-expanded", "true");
+      button.querySelector(".chest-caption")?.replaceChildren(document.createTextNode("ARCHIVE OPEN"));
+      burst(button);
+      burstChestGlare();
+      showProjectPanel(depth);
+    }, delay);
   }
 
   function openTreasure(button) {
@@ -94,42 +178,98 @@
     lockMessage.textContent = `Wrong code. Strike ${strikes} of 4; ${4 - strikes} ${4 - strikes === 1 ? "strike" : "strikes"} remain.`;
   }
 
-  function updateGate() {
-    const output = gateState.mode === "AND" ? gateState.a && gateState.b : gateState.a || gateState.b;
-    const led = document.querySelector(".gate-led");
-    const outputLabel = document.getElementById("gate-output");
-    if (led) {
-      led.dataset.state = output ? "on" : "off";
-      led.setAttribute("aria-label", `LED output ${output ? "on" : "off"}`);
+  const gateSimulator = document.querySelector(".project-gate-simulator");
+  if (gateSimulator) {
+    const inputBButton = gateSimulator.querySelector('[data-sim-input="b"]');
+    const tableBody = gateSimulator.querySelector("[data-truth-table-body]");
+
+    function evaluateGate(a, b) {
+      if (gateState.mode === "AND") return a && b;
+      if (gateState.mode === "OR") return a || b;
+      if (gateState.mode === "NOT") return !a;
+      return a !== b;
     }
-    if (outputLabel) outputLabel.textContent = `OUTPUT: ${output ? "ON" : "OFF"} · ${gateState.mode} GATE`;
-    document.querySelectorAll("[data-gate-input]").forEach((button) => {
-      const input = button.dataset.gateInput;
-      button.setAttribute("aria-pressed", String(gateState[input]));
-      const value = button.querySelector("strong");
-      if (value) value.textContent = gateState[input] ? "ON" : "OFF";
+
+    function updateGateSimulator() {
+      const output = evaluateGate(gateState.a, gateState.b);
+      const led = gateSimulator.querySelector("[data-sim-led]");
+      const outputLabel = gateSimulator.querySelector("[data-sim-output]");
+      if (inputBButton) {
+        inputBButton.disabled = gateState.mode === "NOT";
+        inputBButton.setAttribute("aria-pressed", String(gateState.b));
+        inputBButton.querySelector("strong").textContent = gateState.b ? "ON" : "OFF";
+      }
+      gateSimulator.querySelector('[data-sim-input="a"]')
+        .setAttribute("aria-pressed", String(gateState.a));
+      gateSimulator.querySelector('[data-sim-input="a"] strong').textContent = gateState.a ? "ON" : "OFF";
+      gateSimulator.querySelectorAll("[data-sim-gate]").forEach((button) => {
+        const selected = button.dataset.simGate === gateState.mode;
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      if (led) {
+        led.dataset.simLed = output ? "on" : "off";
+        led.setAttribute("aria-label", `LED output ${output ? "on" : "off"}`);
+      }
+      if (outputLabel) outputLabel.textContent = `OUTPUT: ${output ? "ON" : "OFF"} · ${gateState.mode} GATE`;
+
+      if (!tableBody) return;
+      const inputs = gateState.mode === "NOT"
+        ? [[false, null], [true, null]]
+        : [[false, false], [false, true], [true, false], [true, true]];
+      tableBody.replaceChildren();
+      inputs.forEach(([a, b]) => {
+        const row = document.createElement("tr");
+        const values = [a ? "1" : "0", b === null ? "—" : b ? "1" : "0", evaluateGate(a, Boolean(b)) ? "1" : "0"];
+        values.forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        const selected = a === gateState.a && (b === null || b === gateState.b);
+        row.classList.toggle("is-active", selected);
+        if (selected) row.setAttribute("aria-current", "true");
+        tableBody.append(row);
+      });
+    }
+
+    gateSimulator.querySelectorAll("[data-sim-gate]").forEach((button) => {
+      button.addEventListener("click", () => {
+        gateState.mode = button.dataset.simGate;
+        if (gateState.mode === "NOT") gateState.b = false;
+        updateGateSimulator();
+      });
     });
-    document.querySelectorAll("[data-gate-mode]").forEach((button) => {
-      const selected = button.dataset.gateMode === gateState.mode;
-      button.classList.toggle("is-selected", selected);
-      button.setAttribute("aria-pressed", String(selected));
+    gateSimulator.querySelectorAll("[data-sim-input]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
+        const input = button.dataset.simInput;
+        gateState[input] = !gateState[input];
+        updateGateSimulator();
+      });
     });
+    updateGateSimulator();
   }
 
-  document.querySelectorAll("[data-gate-mode]").forEach((button) => {
+  document.querySelectorAll("[data-project-depth]").forEach((button) => {
+    button.addEventListener("click", () => unlockProjectChest(button));
+  });
+  document.querySelectorAll(".mini-sub-trigger").forEach((button) => {
     button.addEventListener("click", () => {
-      gateState.mode = button.dataset.gateMode;
-      updateGate();
+      const dossier = button.closest(".mini-sub-dossier");
+      const expanded = dossier.classList.toggle("is-expanded");
+      button.setAttribute("aria-expanded", String(expanded));
     });
   });
-  document.querySelectorAll("[data-gate-input]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const input = button.dataset.gateInput;
-      gateState[input] = !gateState[input];
-      updateGate();
-    });
+  document.querySelectorAll("[data-panel-minimize]").forEach((button) => {
+    button.addEventListener("click", minimizeProjectPanel);
   });
-  updateGate();
+  projectBackdrop?.addEventListener("click", minimizeProjectPanel);
+  projectReopen?.addEventListener("click", () => {
+    if (!activeProjectPanel && lastProjectDepth) showProjectPanel(lastProjectDepth);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeProjectPanel) minimizeProjectPanel();
+  });
 
   if (lockForm) {
     lockForm.addEventListener("submit", (event) => {
@@ -154,6 +294,12 @@
   document.addEventListener("ocean:depth", (event) => {
     const depth = event.detail?.depth;
     if (!Number.isFinite(depth)) return;
+    const openingChest = document.querySelector('[data-project-depth][data-project-unlock-started="true"]:not([data-project-unlocked="true"])');
+    if (!activeProjectPanel && !openingChest) {
+      const nextChest = [...document.querySelectorAll("[data-project-depth]")]
+        .find((button) => depth >= Number(button.dataset.projectDepth) && button.dataset.projectUnlocked !== "true");
+      if (nextChest) unlockProjectChest(nextChest);
+    }
     document.querySelectorAll("[data-unlock-depth]").forEach((button) => {
       if (depth >= Number(button.dataset.unlockDepth)) unlockCareerRecord(button);
     });
