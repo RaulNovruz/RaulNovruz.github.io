@@ -1,6 +1,255 @@
 (() => {
   "use strict";
 
+  if (document.body.dataset.oceanExperience === "shore-descent") {
+    initializeShoreDescent();
+    return;
+  }
+
+  function initializeShoreDescent() {
+    const species = [
+      {
+        id: "clownfish", name: "Clownfish", zone: "shore", color: "#ff9f59", position: [18, 30],
+        fact: "Clownfish live among anemone tentacles, protected by a mucus coating."
+      },
+      {
+        id: "turtle", name: "Green sea turtle", zone: "shore", color: "#96dba7", position: [75, 58],
+        fact: "Green sea turtles can rest underwater for several hours between breaths."
+      },
+      {
+        id: "manta", name: "Giant oceanic manta ray", zone: "projects", color: "#a7c8e8", position: [61, 29],
+        fact: "Manta rays can make deep dives while travelling between productive feeding areas."
+      },
+      {
+        id: "dolphin", name: "Bottlenose dolphin", zone: "logic", color: "#9bd5dd", position: [70, 61],
+        fact: "Dolphins use echolocation clicks to navigate and locate prey underwater."
+      },
+      {
+        id: "squid", name: "Giant squid", zone: "lock", color: "#d0a6e9", position: [62, 38],
+        fact: "Giant squid have exceptionally large eyes that help detect faint light."
+      },
+      {
+        id: "anglerfish", name: "Deep-sea anglerfish", zone: "operations", color: "#c5e993", position: [69, 43],
+        fact: "Many deep-sea anglerfish use a bioluminescent lure to draw prey close."
+      },
+      {
+        id: "jellyfish", name: "Atolla jellyfish", zone: "abyss", color: "#a2e8e9", position: [75, 61],
+        fact: "Atolla jellyfish can produce a bright, circling bioluminescent alarm display."
+      }
+    ];
+    const drawings = {
+      clownfish: '<path d="M12 43c17-21 45-22 63-1-18 20-46 19-63 1Zm63-1 19-20v40L75 42ZM37 25v35m17-35v34" fill="currentColor" stroke="rgba(3,20,34,.5)" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="39" r="3" fill="#192b30"/>',
+      turtle: '<path d="M22 42c0-17 18-27 36-19 12 5 17 17 10 28-7 11-22 13-34 7-8-4-12-9-12-16Zm44-2 17-8 9 5-2 11-17 3M32 29 20 18l-8 4 5 14m28 18-8 12-8-1 2-12m31-29 5-11 7 1-1 12m-18 38 3 9-6 3-7-8" fill="currentColor" stroke="rgba(3,20,34,.55)" stroke-width="2"/>',
+      manta: '<path d="M50 38C33 20 12 14 4 20c8 11 13 24 27 32-5 9-8 16-7 24 11-5 20-12 26-22 7 10 16 17 27 22 1-8-2-15-7-24 14-8 19-21 27-32-8-6-29 0-47 18Z" fill="currentColor"/><path d="M43 40c-4 12-3 23 7 33 11-10 11-21 7-33" fill="none" stroke="rgba(3,20,34,.55)" stroke-width="3"/>',
+      dolphin: '<path d="M12 48c18-4 26-17 36-26 8 10 17 13 38 12-8 9-15 17-27 21-14 6-29 4-47-7Z" fill="currentColor"/><path d="m45 28 8-17 8 17m-36 19-14 16 19-8m33 1 11 12-2-18" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><circle cx="72" cy="39" r="2" fill="#162b36"/>',
+      squid: '<path d="M50 11c17 0 25 14 23 30-2 13-11 18-23 18S29 54 27 41c-2-16 6-30 23-30Z" fill="currentColor"/><path d="M30 46c-6 12-17 18-13 30m24-15c-5 13-2 18-9 24m21-24c3 13-3 19 3 26m16-41c10 11 14 19 8 29m-36-41c0 7 4 11 6 13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+      anglerfish: '<path d="M19 42c0-19 20-28 41-24 18 4 26 19 18 32-9 14-35 17-50 7-6-4-9-9-9-15Z" fill="currentColor"/><path d="M28 52 15 69l19-9m32-21 22-12-5 22-17-2M49 22c1-14 5-17 11-19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="creature-glow" cx="62" cy="3" r="5" fill="#efffa2"/><circle cx="66" cy="35" r="3" fill="#071629"/>',
+      jellyfish: '<path d="M21 39c0-18 13-29 29-29s29 11 29 29c-16 9-42 9-58 0Z" fill="currentColor" opacity=".85"/><path d="M25 43c-4 14 3 18-1 31m13-29c-4 12 4 17 0 31m14-31c2 14-4 19 1 32m13-33c5 13-3 18 5 29m6-34c7 12 2 20 8 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 29c5-7 19-10 29-3" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/>'
+    };
+    const depthStops = [
+      [0, [10, 129, 125]], [200, [22, 111, 130]], [600, [37, 83, 117]],
+      [1000, [31, 51, 91]], [2000, [16, 29, 57]], [3500, [7, 15, 31]],
+      [4200, [3, 8, 17]], [5000, [1, 3, 8]]
+    ];
+    const pageSections = [...document.querySelectorAll("[data-depth]")].sort(
+      (a, b) => Number(a.dataset.depth) - Number(b.dataset.depth)
+    );
+    const runway = document.querySelector(".shoreline-runway");
+    const stage = document.querySelector(".beach-stage");
+    const depthValue = document.getElementById("depth-value");
+    const depthKmValue = document.getElementById("depth-km-value");
+    const zoneValue = document.getElementById("zone-value");
+    const lightValue = document.getElementById("light-value");
+    const lightMeter = document.querySelector(".light-meter");
+    const lightMeterFill = document.getElementById("light-meter-fill");
+    const speciesValue = document.getElementById("species-value");
+    const sonarMessage = document.getElementById("sonar-message");
+    const stateKey = "shore-descent-species";
+    let discoveries = new Set();
+    let currentDepth = 0;
+    let scrollFrame = 0;
+    let sonarTimer = 0;
+
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(stateKey) || "[]");
+      if (Array.isArray(saved)) discoveries = new Set(saved.filter((id) => species.some((animal) => animal.id === id)));
+    } catch (error) {
+      console.warn("Could not load saved shore-descent discoveries.", error);
+    }
+
+    function renderCreature(animal, field, collectible) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "creature-button";
+      button.dataset.species = animal.id;
+      button.setAttribute("aria-label", `Log ${animal.name}. ${animal.fact}`);
+      button.setAttribute("aria-pressed", discoveries.has(animal.id) ? "true" : "false");
+      button.style.left = `${collectible ? 35 + Math.random() * 48 : animal.position[0]}%`;
+      button.style.top = `${collectible ? 27 + Math.random() * 47 : animal.position[1]}%`;
+      button.style.setProperty("--creature-color", animal.color);
+      button.style.setProperty("--swim-duration", `${7 + Math.random() * 4}s`);
+      button.title = `${animal.name} — select to log`;
+      if (collectible) button.classList.add("swim-sonar");
+      if (discoveries.has(animal.id)) button.classList.add("is-logged");
+      button.innerHTML = `<svg viewBox="0 0 100 84" role="presentation" focusable="false">${drawings[animal.id]}</svg>`;
+      field.append(button);
+      return button;
+    }
+
+    document.querySelectorAll(".creature-bay[data-creature-zone]").forEach((field) => {
+      const zone = field.dataset.creatureZone;
+      species.filter((animal) => animal.zone === zone).forEach((animal) => renderCreature(animal, field, false));
+    });
+
+    function interpolateColor(depth) {
+      let start = depthStops[0];
+      let end = depthStops[depthStops.length - 1];
+      for (let index = 0; index < depthStops.length - 1; index += 1) {
+        if (depth <= depthStops[index + 1][0]) {
+          start = depthStops[index];
+          end = depthStops[index + 1];
+          break;
+        }
+      }
+      const fraction = end[0] === start[0] ? 0 : (depth - start[0]) / (end[0] - start[0]);
+      const rgb = start[1].map((channel, index) => Math.round(channel + (end[1][index] - channel) * fraction));
+      return `rgb(${rgb.join(", ")})`;
+    }
+
+    function getDepth() {
+      if (!pageSections.length) return 0;
+      const scrollPosition = window.scrollY;
+      let before = pageSections[0];
+      let after = pageSections[pageSections.length - 1];
+      for (let index = 0; index < pageSections.length - 1; index += 1) {
+        const nextTop = pageSections[index + 1].getBoundingClientRect().top + scrollPosition;
+        if (scrollPosition < nextTop) {
+          before = pageSections[index];
+          after = pageSections[index + 1];
+          break;
+        }
+        before = pageSections[index + 1];
+        after = before;
+      }
+      const start = before.getBoundingClientRect().top + scrollPosition;
+      const end = after.getBoundingClientRect().top + scrollPosition;
+      const fraction = end === start ? 0 : Math.max(0, Math.min(1, (scrollPosition - start) / (end - start)));
+      return Math.round(Number(before.dataset.depth) +
+        (Number(after.dataset.depth) - Number(before.dataset.depth)) * fraction);
+    }
+
+    function updateShoreline() {
+      if (!runway || !stage) return;
+      const total = Math.max(1, runway.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -runway.getBoundingClientRect().top / total));
+      stage.style.setProperty("--wash-height", `${12 + progress * 84}%`);
+      stage.style.setProperty("--shore-remain", `${Math.max(0, 1 - progress * 1.5)}`);
+      stage.style.setProperty("--shore-blur", `${Math.max(0, progress * 4)}px`);
+      stage.style.setProperty("--castle-drift", `${progress * 24}px`);
+      if (progress > .015) stage.dataset.eroding = "true";
+    }
+
+    function updateHud() {
+      currentDepth = getDepth();
+      const light = currentDepth === 0 ? 100 : Math.max(0, 100 * Math.exp(-currentDepth / 650));
+      const visibleLight = light < .5 ? 0 : Math.round(light);
+      const zone = currentDepth < 200 ? "Epipelagic · Sunlight"
+        : currentDepth < 1000 ? "Mesopelagic · Twilight"
+          : currentDepth < 4000 ? "Bathypelagic · Midnight"
+            : "Abyssopelagic · Abyss";
+      document.documentElement.style.setProperty("--depth-color", interpolateColor(currentDepth));
+      document.documentElement.style.setProperty("--sunbeam-opacity", `${Math.min(.62, light / 100 * .62)}`);
+      if (depthValue) depthValue.textContent = `${currentDepth.toLocaleString()} m`;
+      if (depthKmValue) depthKmValue.textContent = `${(currentDepth / 1000).toFixed(1)} km`;
+      if (zoneValue) zoneValue.textContent = zone;
+      if (lightValue) lightValue.textContent = `${visibleLight}%`;
+      if (lightMeter) lightMeter.setAttribute("aria-valuenow", String(visibleLight));
+      if (lightMeterFill) lightMeterFill.style.width = `${light}%`;
+      if (speciesValue) speciesValue.textContent = `${discoveries.size}/${species.length}`;
+      updateShoreline();
+      updateActiveShip();
+      document.dispatchEvent(new CustomEvent("ocean:depth", { detail: { depth: currentDepth } }));
+    }
+
+    function updateActiveShip() {
+      const activeId = currentDepth < 200 ? "#shore"
+        : currentDepth < 1000 ? "#projects"
+          : currentDepth < 2000 ? "#lock"
+            : currentDepth < 4200 ? "#career"
+              : "#abyss-lab";
+      document.querySelectorAll(".ship-link").forEach((link) => {
+        const active = link.hash === activeId;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function saveDiscoveries() {
+      try {
+        window.localStorage.setItem(stateKey, JSON.stringify([...discoveries]));
+      } catch (error) {
+        console.warn("Could not save shore-descent discoveries in this browser.", error);
+      }
+      if (speciesValue) speciesValue.textContent = `${discoveries.size}/${species.length}`;
+    }
+
+    function showSonarMessage(message) {
+      if (!sonarMessage) return;
+      sonarMessage.textContent = message;
+      window.clearTimeout(sonarTimer);
+      sonarTimer = window.setTimeout(() => { sonarMessage.textContent = ""; }, 6500);
+    }
+
+    function sonarPing() {
+      document.dispatchEvent(new CustomEvent("ocean:sonar"));
+      const unlogged = species.filter((animal) => !discoveries.has(animal.id));
+      if (!unlogged.length) {
+        showSonarMessage("All seven field records are logged. The deep is yours to explore.");
+        return;
+      }
+      const target = unlogged[Math.floor(Math.random() * unlogged.length)];
+      const nearestSection = [...pageSections].reverse().find((section) => Number(section.dataset.depth) <= currentDepth);
+      const field = nearestSection?.querySelector(".creature-bay");
+      showSonarMessage(`Sonar contact: ${target.name}. A glowing specimen has surfaced nearby.`);
+      if (field) {
+        const collectible = renderCreature(target, field, true);
+        window.setTimeout(() => collectible.remove(), 12000);
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      const creature = event.target.closest("[data-species]");
+      if (!creature) return;
+      const animal = species.find((entry) => entry.id === creature.dataset.species);
+      if (!animal) return;
+      if (discoveries.has(animal.id)) {
+        showSonarMessage(`${animal.name}: ${animal.fact}`);
+        return;
+      }
+      discoveries.add(animal.id);
+      creature.classList.add("is-logged");
+      creature.setAttribute("aria-pressed", "true");
+      saveDiscoveries();
+      showSonarMessage(`Logged ${animal.name}. ${animal.fact}`);
+    });
+
+    document.getElementById("sonar-button")?.addEventListener("click", sonarPing);
+    document.getElementById("lab-sonar-button")?.addEventListener("click", sonarPing);
+
+    function scheduleUpdate() {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        updateHud();
+        scrollFrame = 0;
+      });
+    }
+
+    updateHud();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+  }
+
   const species = [
     {
       id: "clownfish", name: "Clownfish", scientific: "Amphiprioninae",

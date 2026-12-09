@@ -1,43 +1,47 @@
 # Raul Novruz — Ocean Descent Portfolio
 
-A multi-page personal portfolio and blog designed as an interactive descent through the ocean. Built with semantic HTML5, CSS3, and browser-native JavaScript; there are no framework or runtime dependencies.
+A static, vanilla HTML/CSS/JavaScript portfolio whose home page is one continuous descent from a stylized sandy shore to 5,000 meters. The older About, Projects, and Blog pages remain available as companion pages. There are no JavaScript framework or build-step dependencies.
 
-## Experience
+## The single-page expedition
 
-- **Home:** An introduction at the ocean surface, with a depth explorer, animated marine life, and a sonar-discovery game.
-- **About:** A personal profile and interactive career/education expedition, with depth-locked stations, skill filters, language controls, and a background quiz.
-- **Projects:** Three Team 26 research stations with YouTube embeds, skill badges, and an interactive AND/OR breadboard gate simulator.
-- **Blog:** Filterable underwater logbooks with readable article dialogs.
-- **Shared simulator:** A live depth/zone/pressure HUD, anchor-drop navigation, motion-aware ocean visuals, and marine biology field cards.
+- **Shore, 0m:** A top-down illustrated beach, carved name, two detailed sandcastles, a profile-photo turret with an SVG fallback, scuttling crabs, and a scroll-responsive wash that erodes the scene.
+- **Projects, 200–600m:** Project notes and an interactive AND/OR gate with two inputs and a virtual LED. Open the clam to reveal a pearl.
+- **1km lock:** Enter the SITE 1101 code (`1101`) to release the chest, or strike the lock four times and break it open.
+- **Career, 2,000–3,500m:** Career record chests glow and open after the matching depth is reached.
+- **Abyss Lab, 4,200m:** Activate a pointer-following sonar spotlight and log stylized marine-life discoveries.
+- **Live HUD:** Scroll-interpolated depth in meters and kilometers, ocean-zone name, exponential ambient-light attenuation, and a persistent species counter.
 
-Visitors can scroll from the sunlit epipelagic zone through twilight and midnight waters into the abyss. Click a creature to read its real-world depth range and a science fact; each species is counted once in the HUD. Sonar reveals an additional collectible species, which can be logged from its field card.
+The home-page beach, ships, castles, clams, chests, and marine animals are original inline SVG/CSS illustrations. The profile portrait is the only photograph shown in that scene. Reduced-motion preferences are respected. Navigation uses relative in-page anchors, animated anchor drops, and smooth scrolling.
 
 ## Project structure
 
 ```text
 .
-├── index.html                 # Home and interactive depth explorer
-├── about.html                 # About and expedition timeline
-├── projects.html              # Team 26 project stations and gate simulator
+├── index.html                 # Single-page shore-to-abyss portfolio
+├── about.html                 # Companion profile and career expedition
+├── projects.html              # Team 26 project archive and gate simulator
 ├── blog.html                  # Filterable captain's log
 ├── css/
-│   ├── style.css              # Layout, components, responsive styles
-│   └── ocean-animations.css   # Waves, creatures, sonar and anchor motion
+│   ├── base.css               # Typography, tokens, HUD, navigation, responsive rules
+│   ├── beach-and-ocean.css    # Beach erosion, depth lighting, creatures, chests and clams
+│   ├── style.css              # Companion-page layout and components
+│   └── ocean-animations.css   # Companion-page animations
 ├── js/
-│   ├── main.js                # Shared navigation, footer and modal behavior
-│   ├── ocean-engine.js        # Depth HUD, species, sonar and field cards
-│   ├── about-expedition.js    # Career station unlocks, skill filters and quiz
-│   ├── projects-engine.js     # Interactive AND/OR gate simulator
-│   └── blog-engine.js         # Category filters and article dialogs
+│   ├── ocean-engine.js        # Depth/light tracking and marine-life spawner
+│   ├── interactions.js        # Anchor navigation, lock, gate, treasures and sonar
+│   ├── main.js                # Companion-page navigation, footer and modals
+│   ├── about-expedition.js    # Companion career unlocks, filters and quiz
+│   ├── projects-engine.js     # Companion AND/OR gate simulator
+│   └── blog-engine.js         # Companion blog filters and article dialogs
 └── assets/
-    ├── profile.jpg            # Profile image
-    ├── open-water.jpg         # Ocean-surface photograph
-    └── *.jpg                  # Locally stored marine-life photographs
+    ├── profile.jpg            # Profile portrait used in the shore illustration
+    ├── open-water.jpg         # Companion-page ocean-surface image
+    └── *.jpg                  # Locally stored companion-page marine images
 ```
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this folder with any static-file server. All page links are relative, and no build step is required.
+Open `index.html` in a modern browser, or serve this folder with any static-file server. The page works on GitHub Pages without a build step. Google Fonts load from Google Fonts; system fallbacks are defined if those fonts are unavailable.
 
 ## Publish with GitHub Pages
 
@@ -47,11 +51,11 @@ Open `index.html` in a modern browser, or serve this folder with any static-file
 4. Select the `main` branch and `/ (root)`, then save.
 5. After GitHub Pages finishes publishing, use the URL shown in the Pages settings.
 
-Keep the four HTML files, `css/`, `js/`, and `assets/` at the repository root so the relative links continue to work. The site contains no raw email address or phone number; contact routes are limited to LinkedIn and GitHub.
+Keep the HTML files, `css/`, `js/`, and `assets/` at the repository root so the relative links continue to work. The site contains no raw email address or phone number; contact routes are limited to LinkedIn and GitHub.
 
 ## Personalization
 
-Update the page copy, career timeline, project entries, or blog posts directly in the corresponding HTML file. Change the marine species and their depth facts in `js/ocean-engine.js`; edit the skill filters or background quiz in `js/about-expedition.js`; tune the gate simulator in `js/projects-engine.js` and blog filters in `js/blog-engine.js`. Shared palette, layout, and component styles live in `css/style.css`; animation timing and keyframes live in `css/ocean-animations.css`.
+Update the single-page expedition content in `index.html`. Depth stops, ambient-light falloff, and illustrated species are configured in `js/ocean-engine.js`; lock, gate, chest, clam, anchor, and sonar behavior is in `js/interactions.js`. The shore and ocean visual system is in `css/beach-and-ocean.css`, with shared typography, HUD, navigation, and responsive rules in `css/base.css`. The companion pages keep their own shared engine and styles.
 
 ## Image credits
 

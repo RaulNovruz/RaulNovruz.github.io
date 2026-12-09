@@ -3,148 +3,295 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062940">
-  <meta name="description" content="Raul Novruz is an Electrical and Electronics Engineering student, database and software specialist, and trilingual operations manager.">
+  <meta name="theme-color" content="#0a716f">
+  <meta name="description" content="Explore Raul Novruz's engineering, projects, and experience in a continuous ocean descent.">
   <title>Raul Novruz — Ocean Descent</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/ocean-animations.css">
-  <script src="js/main.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/beach-and-ocean.css">
   <script src="js/ocean-engine.js" defer></script>
+  <script src="js/interactions.js" defer></script>
 </head>
-<body>
-  <div class="ocean-backdrop" aria-hidden="true">
-    <div class="surface-photo"></div>
-    <div class="surface-sun"></div><div class="surface-waves"></div>
-    <div class="ocean-shimmer"></div>
+<body data-ocean-experience="shore-descent">
+  <div class="depth-atmosphere" aria-hidden="true">
+    <div class="sunbeam-layer"></div>
+    <div class="depth-grain"></div>
   </div>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Raul Novruz, home">
-      <span class="brand-mark" aria-hidden="true">RN</span><span>FIELD NOTES <small>OCEAN DESCENT · 2026</small></span>
+    <a class="brand" href="#shore" data-anchor-nav aria-label="Raul Novruz, return to shore">
+      <span class="brand-mark" aria-hidden="true">RN</span>
+      <span class="brand-copy">OCEAN DESCENT<small>SITE 1101 · FIELD EXPEDITION</small></span>
     </a>
-    <nav class="ship-nav" aria-label="Main navigation">
-      <a class="ship-link active" href="index.html" aria-current="page">
-        <svg class="ship-icon" viewBox="0 0 56 42" aria-hidden="true"><path class="ship-hull" d="M3 27h50l-8 10H12z"/><path class="ship-deck" d="M9 23h40v4H9z"/><path class="ship-cabin" d="M18 11h21v12H18z"/><path class="ship-window" d="M21 14h5v5h-5zm8 0h5v5h-5z"/><path class="ship-mast" d="M25 5v6m-2-2h5m8 1 4-4m-4 4 5 1"/><path class="ship-wake" d="M8 40q6-3 12 0t12 0 12 0"/></svg><span>HOME</span>
+    <nav class="ship-nav" aria-label="Ocean depth navigation">
+      <a class="ship-link" href="#shore" data-anchor-nav aria-label="Shore, 0 meters">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path class="ship-hull" d="M5 30h54l-9 12H15z"/><path class="ship-deck" d="M13 25h39v5H13z"/><path class="ship-cabin" d="M22 14h22v11H22z"/><path class="ship-window" d="M26 17h5v5h-5zm9 0h5v5h-5z"/><path class="ship-mast" d="M33 7v7m-4-3h8"/><path class="ship-wake" d="M12 45q7-4 14 0t14 0 14 0"/></svg>
+        <span>SHORE <small>0M</small></span>
       </a>
-      <a class="ship-link" href="about.html">
-        <svg class="ship-icon" viewBox="0 0 56 42" aria-hidden="true"><path class="ship-hull" d="M5 28h46l-8 9H14z"/><path class="ship-deck" d="M10 24h37v4H10z"/><path class="ship-cabin" d="M18 14h19v10H18z"/><path class="ship-window" d="M21 17h5v4h-5zm8 0h5v4h-5z"/><path class="ship-mast" d="M10 17v7m0-7h9m-4 0v-5m0 5 5 4"/><path class="ship-detail" d="M14 12h3v3h-3z"/><path class="ship-wake" d="M9 40q6-3 12 0t12 0 12 0"/></svg><span>ABOUT &amp; CAREER</span>
+      <a class="ship-link" href="#projects" data-anchor-nav aria-label="Projects, 200 to 600 meters">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path class="ship-hull" d="M4 31h56L49 42H14z"/><path class="ship-deck" d="M10 26h43v5H10z"/><path class="ship-cabin" d="M19 16h19v10H19z"/><path class="ship-window" d="M23 19h5v4h-5zm9 0h4v4h-4z"/><path class="ship-mast" d="M43 9v17m0-14h8v14m-8-9h8"/><path class="ship-wake" d="M11 45q7-4 14 0t14 0 14 0"/></svg>
+        <span>PROJECTS <small>200–600M</small></span>
       </a>
-      <a class="ship-link" href="projects.html">
-        <svg class="ship-icon" viewBox="0 0 56 42" aria-hidden="true"><path class="ship-hull" d="M3 28h50l-8 9H12z"/><path class="ship-deck" d="M8 24h42v4H8z"/><path class="ship-cabin" d="M18 15h15v9H18z"/><path class="ship-window" d="M21 18h4v4h-4zm7 0h4v4h-4z"/><path class="ship-mast" d="M39 7v17m0-14h7v14m-7-10h7m-7 5h7"/><path class="ship-detail" d="M12 18h5v6h-5z"/><path class="ship-wake" d="M8 40q6-3 12 0t12 0 12 0"/></svg><span>PROJECTS</span>
+      <a class="ship-link" href="#lock" data-anchor-nav aria-label="One kilometer lock, 1000 meters">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path class="sub-hull" d="M8 27c4-8 15-12 25-12s21 4 25 12v8c-6 7-14 10-25 10S14 42 8 35z"/><path class="sub-window" d="M22 25a5 5 0 1 1 10 0 5 5 0 0 1-10 0zm13 0a5 5 0 1 1 10 0 5 5 0 0 1-10 0z"/><path class="ship-mast" d="M32 15V8m-7 4h14"/><path class="ship-wake" d="M4 46q7-3 14 0t14 0 14 0 14 0"/></svg>
+        <span>1KM LOCK <small>1000M</small></span>
       </a>
-      <a class="ship-link" href="blog.html">
-        <svg class="ship-icon" viewBox="0 0 56 42" aria-hidden="true"><path class="ship-hull" d="M4 28h48l-8 9H13z"/><path class="ship-deck" d="M9 24h39v4H9z"/><path class="ship-cabin" d="M20 16h15v8H20z"/><path class="ship-window" d="M23 18h4v4h-4zm7 0h3v4h-3z"/><path class="ship-mast" d="M14 7h5v17h-5z"/><path class="ship-detail" d="M12 6h9v2h-9zm1 5 4-4 4 4m-8 4h8"/><path class="ship-wake" d="M8 40q6-3 12 0t12 0 12 0"/></svg><span>LOG</span>
+      <a class="ship-link" href="#career" data-anchor-nav aria-label="Career, 2000 to 3500 meters">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path class="ship-hull" d="M5 31h54l-9 11H15z"/><path class="ship-deck" d="M11 26h43v5H11z"/><path class="ship-cabin" d="M22 17h20v9H22z"/><path class="ship-window" d="M26 19h5v4h-5zm9 0h4v4h-4z"/><path class="ship-mast" d="M15 13v13m-4 0h9m-5-13h8"/><path class="ship-wake" d="M12 45q7-4 14 0t14 0 14 0"/></svg>
+        <span>CAREER <small>2–3.5KM</small></span>
+      </a>
+      <a class="ship-link" href="#abyss-lab" data-anchor-nav aria-label="Abyss Lab, 4200 meters">
+        <svg viewBox="0 0 64 48" aria-hidden="true"><path class="bathysphere" d="M14 23a18 18 0 0 1 36 0v7H14z"/><path class="ship-window" d="M24 24a8 8 0 1 1 16 0 8 8 0 0 1-16 0z"/><path class="ship-mast" d="M32 5v8m-7 0h14M21 31l-5 8m27-8 5 8M23 37h18"/><path class="ship-wake" d="M8 45h48"/></svg>
+        <span>ABYSS LAB <small>4200M</small></span>
       </a>
       <a class="github-buoy" href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub repository">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.26 3.42 1.61.1-.72.4-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9z"/></svg><span>GITHUB</span>
+        <svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 3 28 14v16L16 38 4 30V14z" fill="#f3d48e" stroke="#573c24" stroke-width="2"/><circle cx="16" cy="21" r="7" fill="#134d52"/><path d="M13 21c0-2 1-3 3-3s3 1 3 3-1 3-3 3-3-1-3-3Zm3-3v-4" fill="none" stroke="#f3d48e" stroke-width="1.5"/></svg>
+        <span>GITHUB</span>
       </a>
     </nav>
   </header>
 
-  <aside class="depth-hud" aria-label="Ocean exploration status">
-    <div class="hud-top"><span class="live-dot"></span><span>SUBMARINE LINK</span><span class="hud-status">LIVE</span></div>
-    <div class="depth-readout"><span>DEPTH</span><strong id="depth-value">000<span>m</span></strong></div>
-    <div class="hud-zone"><span class="hud-icon" aria-hidden="true">⌁</span><span id="zone-value">Epipelagic · Sunlight</span></div>
-    <div class="pressure-line"><span>PRESSURE</span><strong id="pressure-value">1.0 ATM</strong></div>
-    <div class="species-line"><span>SPECIES LOGGED</span><strong id="species-value">0/6</strong></div>
+  <aside class="depth-hud" aria-label="Live ocean depth and sonar status">
+    <div class="hud-top"><span class="live-dot" aria-hidden="true"></span><span>SUBMARINE LINK</span><strong>LIVE</strong></div>
+    <div class="hud-depth"><span>DEPTH</span><strong id="depth-value">0 m</strong><span id="depth-km-value">0.0 km</span></div>
+    <div class="hud-zone"><span id="zone-value">Epipelagic · Sunlight</span></div>
+    <div class="hud-light"><span>AMBIENT LIGHT</span><strong id="light-value">100%</strong></div>
+    <div class="light-meter" role="meter" aria-label="Ambient light remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="light-meter-fill"></span></div>
+    <div class="hud-species"><span>SPECIES LOGGED</span><strong id="species-value">0/7</strong></div>
     <button class="sonar-button" id="sonar-button" type="button"><span aria-hidden="true">◎</span> SONAR PING</button>
+    <p class="sonar-message" id="sonar-message" role="status" aria-live="polite"></p>
   </aside>
-  <div class="sonar-message" id="sonar-message" role="status" aria-live="polite"></div>
+
   <div class="anchor-drop" id="anchor-drop" aria-hidden="true">
-    <span class="anchor-chain"></span><svg viewBox="0 0 64 84"><path d="M25 7a7 7 0 1 1 14 0 7 7 0 0 1-14 0ZM32 15v43M18 28h28M11 53c0 20 42 20 42 0M11 53l-5 8 11-2M53 53l5 8-11-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg>
+    <span class="anchor-chain"></span>
+    <svg viewBox="0 0 64 84"><path d="M25 7a7 7 0 1 1 14 0 7 7 0 0 1-14 0ZM32 15v43M18 28h28M11 53c0 20 42 20 42 0M11 53l-5 8 11-2M53 53l5 8-11-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg>
   </div>
+  <div class="sonar-spotlight" id="sonar-spotlight" aria-hidden="true"></div>
 
   <main>
-    <section class="hero depth-section" id="surface" data-depth="0" data-zone="sunlight">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> ELECTRICAL &amp; ELECTRONICS ENGINEERING · ADA UNIVERSITY</p>
-        <h1>I work across<br><em>hardware, data,</em><br>and people.</h1>
-        <p class="hero-roles">Electrical &amp; Electronics Engineering Student <span>·</span> Database &amp; Software Specialist <span>·</span> Trilingual Operations Manager</p>
-        <p class="hero-intro">I’m studying Electrical &amp; Electronics Engineering at ADA University after Computer Engineering at Koç University. I’ve built Oracle SQL-backed PDF systems, troubleshot client databases, and led financial and high-volume hospitality operations. I bring technical problem-solving and hands-on team leadership to the same job.</p>
-        <div class="language-chips" aria-label="Languages">
-          <span>Azerbaijani · First language</span><span>English · C2</span><span>Turkish · C2</span>
+    <div class="shoreline-runway" id="shore" data-depth="0">
+      <section class="beach-stage" aria-labelledby="shore-title">
+        <div class="sand-texture" aria-hidden="true"></div>
+        <svg class="shore-decoration shell-one" viewBox="0 0 80 62" aria-hidden="true"><path d="M9 49Q8 15 40 8q32 7 31 41c-18 10-44 10-62 0Z" fill="#f3d89d" stroke="#b28751" stroke-width="3"/><path d="M40 11v38M24 17l8 34m24-34-8 34M13 31l15 21m39-21L52 52" fill="none" stroke="#c19860" stroke-width="2"/><path d="M7 50q33 12 66 0" fill="none" stroke="#fff0c7" stroke-width="4"/></svg>
+        <svg class="shore-decoration shell-two" viewBox="0 0 80 62" aria-hidden="true"><path d="M10 44Q14 15 40 10q26 5 30 34-28 15-60 0Z" fill="#d9b786" stroke="#986e45" stroke-width="3"/><path d="M40 12v36M25 18l7 31m23-31-7 31" fill="none" stroke="#b78e5b" stroke-width="2"/></svg>
+        <svg class="shore-decoration crab crab-one" viewBox="0 0 100 70" aria-hidden="true"><path d="M24 37q-15-9-18-1m70 1q15-9 18-1M21 33 12 20m67 13 9-13M28 52l-9 9m18-6-4 11m31-11 4 11m9-14 9 9" fill="none" stroke="#a94732" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="39" rx="28" ry="20" fill="#d95d40" stroke="#903b2c" stroke-width="3"/><circle cx="40" cy="22" r="6" fill="#fff1d2"/><circle cx="60" cy="22" r="6" fill="#fff1d2"/><circle cx="41" cy="22" r="2" fill="#2c2521"/><circle cx="59" cy="22" r="2" fill="#2c2521"/></svg>
+        <svg class="shore-decoration crab crab-two" viewBox="0 0 100 70" aria-hidden="true"><path d="M24 37q-15-9-18-1m70 1q15-9 18-1M21 33 12 20m67 13 9-13M28 52l-9 9m18-6-4 11m31-11 4 11m9-14 9 9" fill="none" stroke="#a94732" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="39" rx="28" ry="20" fill="#d95d40" stroke="#903b2c" stroke-width="3"/><circle cx="40" cy="22" r="6" fill="#fff1d2"/><circle cx="60" cy="22" r="6" fill="#fff1d2"/><circle cx="41" cy="22" r="2" fill="#2c2521"/><circle cx="59" cy="22" r="2" fill="#2c2521"/></svg>
+        <div class="beach-title">
+          <p class="shore-kicker">A CONTINUOUS EXPEDITION · BAKU, AZERBAIJAN</p>
+          <h1 id="shore-title" class="sand-name">RAUL NOVRUZ</h1>
+          <p class="shore-subtitle">A portfolio written in sand, carried into the deep.</p>
         </div>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#twilight">Begin the descent <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="about.html">Meet the captain <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="coordinates"><span>40° 24′ N</span><span class="coordinate-divider"></span><span>49° 52′ E</span><span class="coordinate-label">BAKU, AZERBAIJAN</span></div>
-      </div>
-      <div class="hero-art hero-art-porthole">
-        <figure class="profile-porthole hero-porthole">
-          <div class="porthole-window" role="img" aria-label="Portrait of Raul Novruz">
-            <img class="porthole-photo" src="assets/profile.jpg" alt="">
-            <svg class="porthole-fallback" viewBox="0 0 320 320" aria-hidden="true" hidden>
-              <defs><linearGradient id="avatar-water" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7bcfc3"/><stop offset="1" stop-color="#173f5e"/></linearGradient></defs>
-              <circle cx="160" cy="160" r="160" fill="url(#avatar-water)"/>
-              <path d="M54 320c9-72 47-105 106-105s97 33 106 105" fill="#0b293e"/>
-              <path d="M113 126c0-47 20-73 49-73 33 0 51 27 48 73-3 39-22 67-49 67s-48-28-48-67Z" fill="#e1b695"/>
-              <path d="M109 124c-5-51 16-84 56-84 38 0 61 24 55 74-13-9-24-24-30-37-15 19-43 31-81 32Z" fill="#263643"/>
-              <path d="M139 143h4m35 0h4" stroke="#203041" stroke-linecap="round" stroke-width="5"/>
-              <path d="M148 170c8 7 18 7 26 0" fill="none" stroke="#9d5f55" stroke-linecap="round" stroke-width="4"/>
+
+        <div class="shore-castles">
+          <article class="castle-card profile-castle" aria-label="Raul's profile sandcastle">
+            <svg class="castle-illustration" viewBox="0 0 460 300" aria-hidden="true">
+              <path class="castle-shadow" d="M31 267q18-28 53-30l22-59 35 0 18 57h22l16-107h42l18 107h22l19-57h37l21 59q43 8 60 30v17H31z"/>
+              <path class="castle-wall" d="M50 222h359v60H50z"/>
+              <path class="castle-wall" d="M81 177h66v105H81zm232 0h66v105h-66z"/>
+              <path class="castle-tower" d="M91 173v-81l23-30 23 30v81zm232 0V92l23-30 23 30v81z"/>
+              <path class="castle-tower" d="M189 209v-92l41-42 41 42v92z"/>
+              <path class="castle-highlight" d="M55 223h350v8H55zm31-48h56v8H86zm233 0h56v8h-56z"/>
+              <path class="castle-window" d="M102 203v-25a12 12 0 0 1 24 0v25zm232 0v-25a12 12 0 0 1 24 0v25zM207 282v-46a23 23 0 0 1 46 0v46z"/>
+              <path class="castle-flag" d="M229 75V27m0 4 35 10-35 10" fill="none" stroke="#a85037" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+              <path class="castle-brick" d="M50 246h359m-305-24v60m40-60v60m208-60v60m40-60v60" fill="none" stroke="#bc9259" stroke-width="2"/>
             </svg>
+            <div class="profile-turret">
+              <div class="profile-frame">
+                <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Raul Novruz">
+                <svg class="profile-fallback" viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait fallback" hidden>
+                  <defs><linearGradient id="fallback-sand" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f2d394"/><stop offset="1" stop-color="#c57e59"/></linearGradient></defs>
+                  <circle cx="100" cy="100" r="100" fill="url(#fallback-sand)"/>
+                  <path d="M30 200c8-48 31-70 70-70s62 22 70 70" fill="#244f50"/>
+                  <path d="M61 79c0-34 16-53 40-53s40 19 40 53-16 53-40 53S61 113 61 79Z" fill="#ddb08d"/>
+                  <path d="M57 78c-3-37 14-61 45-61 28 0 48 20 43 55-16-8-26-18-32-30-13 15-31 23-56 24Z" fill="#344046"/>
+                  <path d="M82 88h4m28 0h4m-22 19q8 6 16 0" fill="none" stroke="#29323a" stroke-linecap="round" stroke-width="4"/>
+                </svg>
+              </div>
+              <span class="turret-rim" aria-hidden="true"></span>
+            </div>
+            <p class="castle-caption">THE BEACON TOWER <span>·</span> RAUL NOVRUZ</p>
+            <div class="sand-dust" aria-hidden="true"></div>
+          </article>
+
+          <article class="castle-card intro-castle" aria-label="Introduction sandcastle">
+            <svg class="castle-illustration" viewBox="0 0 460 300" aria-hidden="true">
+              <path class="castle-shadow" d="M31 267q18-28 53-30l22-59 35 0 18 57h22l16-107h42l18 107h22l19-57h37l21 59q43 8 60 30v17H31z"/>
+              <path class="castle-wall" d="M50 222h359v60H50z"/>
+              <path class="castle-wall" d="M81 177h66v105H81zm232 0h66v105h-66z"/>
+              <path class="castle-tower" d="M91 173v-81l23-30 23 30v81zm232 0V92l23-30 23 30v81z"/>
+              <path class="castle-tower" d="M189 209v-92l41-42 41 42v92z"/>
+              <path class="castle-highlight" d="M55 223h350v8H55zm31-48h56v8H86zm233 0h56v8h-56z"/>
+              <path class="castle-window" d="M102 203v-25a12 12 0 0 1 24 0v25zm232 0v-25a12 12 0 0 1 24 0v25zM207 282v-46a23 23 0 0 1 46 0v46z"/>
+              <path class="castle-flag" d="M229 75V27m0 4 35 10-35 10" fill="none" stroke="#a85037" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+              <path class="castle-brick" d="M50 246h359m-305-24v60m40-60v60m208-60v60m40-60v60" fill="none" stroke="#bc9259" stroke-width="2"/>
+            </svg>
+            <div class="intro-tablet">
+              <span class="tablet-label">FIELD IDENTIFICATION · RN–01</span>
+              <p>Electrical &amp; Electronics Engineering Student at ADA University | Database &amp; Software Specialist | Trilingual Operations Manager (English C2, Turkish C2, Azerbaijani Native).</p>
+              <span class="tablet-seal" aria-hidden="true">RN</span>
+            </div>
+            <p class="castle-caption">A CAREER BUILT ACROSS SYSTEMS <span>·</span> PEOPLE <span>·</span> OPERATIONS</p>
+            <div class="sand-dust" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="shore-creatures creature-bay" data-creature-zone="shore" aria-label="Stylized marine life near the shore"></div>
+        <div class="shore-water" aria-hidden="true"><span class="foam-line foam-one"></span><span class="foam-line foam-two"></span><span class="wash-spark wash-spark-one"></span><span class="wash-spark wash-spark-two"></span></div>
+        <a class="scroll-cue" href="#projects" data-anchor-nav><span aria-hidden="true">↓</span> DESCEND BELOW THE SURFACE</a>
+      </section>
+    </div>
+
+    <section class="ocean-station project-station depth-section" id="projects" data-depth="200" data-zone="twilight" aria-labelledby="projects-title">
+      <div class="station-inner">
+        <p class="station-kicker">200M · PROJECT ARCHIVE · TEAM 26</p>
+        <h2 id="projects-title">Ideas meet <em>real hardware.</em></h2>
+        <p class="station-copy">My Principles of Information Systems team built logic gates on a breadboard, then took programming concepts to a local school. I like engineering best when I can test it in the real world.</p>
+        <div class="project-card">
+          <span class="project-index">01 / CIRCUITS</span>
+          <h3>Logic gates on a breadboard</h3>
+          <p>We used push buttons as inputs and an LED as output to demonstrate AND and OR gates. I built the OR gate and helped the team work through the problems we encountered.</p>
+          <span class="project-badge">TEAM 26 · ELECTRONICS</span>
+        </div>
+        <div class="creature-bay" data-creature-zone="projects" aria-label="Stylized marine life near the project station"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">200M</span>
+    </section>
+
+    <section class="ocean-station logic-station depth-section" id="logic-gate" data-depth="600" data-zone="twilight" aria-labelledby="gate-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">600M · CIRCUIT TEST BENCH</p>
+        <h2 id="gate-title">Two inputs.<br><em>One light.</em></h2>
+        <p class="station-copy">Switch the inputs to see how my team’s breadboard gates behaved.</p>
+        <div class="gate-console" id="gate-console">
+          <div class="gate-controls">
+            <div class="gate-modes" role="group" aria-label="Choose logic gate">
+              <button class="gate-mode is-selected" type="button" data-gate-mode="AND" aria-pressed="true">AND</button>
+              <button class="gate-mode" type="button" data-gate-mode="OR" aria-pressed="false">OR</button>
+            </div>
+            <div class="gate-inputs" role="group" aria-label="Toggle circuit inputs">
+              <button class="gate-input" type="button" data-gate-input="a" aria-pressed="false">INPUT A <strong>OFF</strong></button>
+              <button class="gate-input" type="button" data-gate-input="b" aria-pressed="false">INPUT B <strong>OFF</strong></button>
+            </div>
+            <p class="gate-output" id="gate-output" role="status" aria-live="polite">OUTPUT: OFF</p>
           </div>
-          <span class="porthole-rivet rivet-one" aria-hidden="true"></span><span class="porthole-rivet rivet-two" aria-hidden="true"></span>
-          <span class="porthole-rivet rivet-three" aria-hidden="true"></span><span class="porthole-rivet rivet-four" aria-hidden="true"></span>
-          <span class="porthole-rivet rivet-five" aria-hidden="true"></span><span class="porthole-rivet rivet-six" aria-hidden="true"></span>
-          <span class="porthole-rivet rivet-seven" aria-hidden="true"></span><span class="porthole-rivet rivet-eight" aria-hidden="true"></span>
-        </figure>
-        <div class="hero-art-caption"><span class="live-dot"></span> RAUL NOVRUZ · BEACON ONLINE</div>
+          <div class="gate-led" data-state="off" aria-label="LED output off"><span></span><strong>LED</strong></div>
+          <div class="gate-wiring" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <button class="clam-trigger" type="button" data-treasure aria-expanded="false" aria-label="Open the clam to reveal a pearl">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path class="clam-bottom" d="M15 67q45 28 90 0L60 35Z"/><path class="clam-top" d="M15 63Q18 19 60 12q42 7 45 51-45 21-90 0Z"/><path class="clam-ridge" d="M60 14v52M42 20l12 49m24-49L66 69M27 33l20 36m46-36L73 69"/><circle class="clam-pearl" cx="60" cy="53" r="11"/></svg>
+          <span>Tap the clam</span>
+          <span class="burst-particles" aria-hidden="true"></span>
+        </button>
+        <div class="creature-bay" data-creature-zone="logic" aria-label="Stylized marine life at the circuit test bench"></div>
       </div>
-        <div class="creature-field" aria-label="Marine life at the ocean surface"></div>
-      <a class="scroll-cue" href="#twilight"><span class="scroll-cue-line"></span> SCROLL TO DESCEND</a>
+      <span class="depth-marker" aria-hidden="true">600M</span>
     </section>
 
-    <section class="depth-section zone-section zone-twilight" id="twilight" data-depth="200" data-zone="twilight">
-      <div class="section-inner">
-        <p class="eyebrow">01 / THE TWILIGHT ZONE · 200 M</p>
-        <h2>Where light<br>learns to <em>fade.</em></h2>
-        <p class="section-copy">The mesopelagic is a world of silhouettes and quiet movement. Scroll to descend through the layers, or find a creature and open its field card.</p>
-        <div class="creature-field" aria-label="Marine life in the twilight zone"></div>
-        <a class="depth-link" href="#midnight">Descend to midnight <span aria-hidden="true">↓</span></a>
+    <section class="ocean-station lock-station depth-section" id="lock" data-depth="1000" data-zone="midnight" aria-labelledby="lock-title">
+      <div class="station-inner station-inner-narrow">
+        <p class="station-kicker">1000M · FOUR-STRIKE LOCK</p>
+        <h2 id="lock-title">The deep keeps<br>its <em>own records.</em></h2>
+        <p class="station-copy">Enter the SITE 1101 course code. The lock can take four wrong strikes before the mechanism gives way.</p>
+        <div class="lock-console">
+          <div class="iron-lock" id="iron-lock" aria-label="Locked iron mechanism">
+            <svg viewBox="0 0 180 190" aria-hidden="true"><path class="lock-shackle" d="M52 77V49a38 38 0 0 1 76 0v28"/><rect class="lock-body" x="30" y="71" width="120" height="100" rx="12"/><circle class="lock-keyhole" cx="90" cy="113" r="11"/><path class="lock-keyhole" d="M85 120h10l5 21H80z"/><path class="lock-rivet" d="M45 87h5m80 0h5m-90 69h5m80 0h5"/></svg>
+            <span class="lock-strikes" id="lock-strikes" aria-label="Zero of four strikes">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+          <form class="lock-form" id="lock-form">
+            <label for="lock-code">FOUR-DIGIT EXPEDITION CODE</label>
+            <div class="lock-entry"><input id="lock-code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" aria-describedby="lock-hint lock-message" required><button type="submit">TEST CODE</button></div>
+            <p class="lock-hint" id="lock-hint">Hint: the course number is printed across this expedition.</p>
+            <p class="lock-message" id="lock-message" role="status" aria-live="polite">4 strikes available.</p>
+          </form>
+        </div>
+        <button class="treasure-trigger lock-chest" type="button" data-treasure aria-expanded="false" aria-label="Open the locked treasure chest">
+          <span class="chest-art" aria-hidden="true"><svg viewBox="0 0 140 105"><path class="chest-base" d="M20 42h100v51H20z"/><path class="chest-lid" d="M15 42V31a45 45 0 0 1 110 0v11Z"/><path class="chest-band" d="M34 22v71m72-71v71"/><path class="chest-lock" d="M62 50h16v23H62zM65 50v-5a5 5 0 0 1 10 0v5"/></svg><span class="chest-gem">✦</span></span>
+          <span>Open the lockbox</span><span class="burst-particles" aria-hidden="true"></span>
+        </button>
+        <p class="lock-reward" id="lock-reward" hidden>Lock bypassed. The archive is open—keep descending.</p>
+        <div class="creature-bay" data-creature-zone="lock" aria-label="Stylized marine life in the midnight zone"></div>
       </div>
-      <div class="zone-marker" aria-hidden="true">200<span>M</span></div>
+      <span class="depth-marker" aria-hidden="true">1,000M</span>
     </section>
 
-    <section class="depth-section zone-section zone-midnight" id="midnight" data-depth="1000" data-zone="midnight">
-      <div class="section-inner">
-        <p class="eyebrow">02 / THE MIDNIGHT ZONE · 1,000 M</p>
-        <h2>Darkness is<br>not <em>empty.</em></h2>
-        <p class="section-copy">Below the reach of sunlight, animals make their own constellations. Every ping brings a new detail into view.</p>
-        <div class="creature-field" aria-label="Marine life in the midnight zone"></div>
-        <a class="depth-link" href="#abyss">Continue to the abyss <span aria-hidden="true">↓</span></a>
+    <section class="ocean-station career-station depth-section" id="career" data-depth="2000" data-zone="midnight" aria-labelledby="career-title">
+      <div class="station-inner">
+        <p class="station-kicker">2000M · CAREER EXPEDITION · GNI INNOTECH</p>
+        <h2 id="career-title">Data that works<br><em>under pressure.</em></h2>
+        <p class="station-copy">As a developer at GNI INNOTECH, I built a dynamic PDF generation system powered by Oracle SQL, contributed to database systems serving financial institutions, and troubleshot critical issues for corporate clients.</p>
+        <article class="career-relic">
+          <div class="career-relic-copy"><span>09/2023 — 06/2024</span><h3>Oracle SQL engineering</h3><p>Dynamic PDFs · Database storage and management · Client troubleshooting</p></div>
+          <button class="treasure-trigger career-chest" type="button" data-treasure data-unlock-depth="2000" aria-expanded="false" aria-label="Career chest, unlocks at 2000 meters">
+            <span class="chest-art" aria-hidden="true"><svg viewBox="0 0 140 105"><path class="chest-base" d="M20 42h100v51H20z"/><path class="chest-lid" d="M15 42V31a45 45 0 0 1 110 0v11Z"/><path class="chest-band" d="M34 22v71m72-71v71"/><path class="chest-lock" d="M62 50h16v23H62zM65 50v-5a5 5 0 0 1 10 0v5"/></svg><span class="chest-gem">✦</span></span>
+            <span class="chest-caption">SEALED AT 2000M</span><span class="burst-particles" aria-hidden="true"></span>
+          </button>
+          <div class="relic-status" role="status">DESCEND TO UNLOCK</div>
+        </article>
+        <div class="treasure-content" data-unlock-content="2000" hidden>
+          <p><strong>Record unlocked:</strong> Developer at GNI INNOTECH, September 2023–June 2024. I developed functional PDFs and an Oracle SQL-powered generation system, supported database storage and management, and resolved critical client issues.</p>
+        </div>
+        <div class="creature-bay" data-creature-zone="career" aria-label="Stylized marine life near the career station"></div>
       </div>
-      <div class="zone-marker" aria-hidden="true">1,000<span>M</span></div>
+      <span class="depth-marker" aria-hidden="true">2,000M</span>
     </section>
 
-    <section class="depth-section zone-section zone-abyss" id="abyss" data-depth="4000" data-zone="abyss">
-      <div class="section-inner">
-        <p class="eyebrow">03 / THE ABYSSAL ZONE · 4,000 M</p>
-        <h2>Keep going.<br><em>Wonder</em> lives here.</h2>
-        <p class="section-copy">Abyssal plains stretch across a cold, pressurized world. Meet a few remarkable residents, then surface to explore the rest of my work.</p>
-        <div class="creature-field" aria-label="Marine life in the abyssal zone"></div>
-        <div class="deep-cta">
-          <a class="button button-primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="blog.html">Read the captain’s log <span aria-hidden="true">↗</span></a>
+    <section class="ocean-station career-station operations-station depth-section" id="career-operations" data-depth="3500" data-zone="abyss" aria-labelledby="operations-title">
+      <div class="station-inner">
+        <p class="station-kicker">3500M · OPERATIONS &amp; LEADERSHIP</p>
+        <h2 id="operations-title">Calm decisions<br>in <em>busy rooms.</em></h2>
+        <p class="station-copy">I have managed store finances at Botnical and supported high-volume hospitality operations at Nikki Beach. Both roles depend on clear communication, reliable teamwork, and attention to detail under time pressure.</p>
+        <article class="career-relic">
+          <div class="career-relic-copy"><span>BOTNICAL · 07/2025–05/2026</span><h3>Finance &amp; hospitality operations</h3><p>Daily reconciliation · Revenue reporting · Team supervision · High-volume service<br><span>NIKKI BEACH · 05/2026–09/2026</span></p></div>
+          <button class="treasure-trigger career-chest" type="button" data-treasure data-unlock-depth="3500" aria-expanded="false" aria-label="Operations chest, unlocks at 3500 meters">
+            <span class="chest-art" aria-hidden="true"><svg viewBox="0 0 140 105"><path class="chest-base" d="M20 42h100v51H20z"/><path class="chest-lid" d="M15 42V31a45 45 0 0 1 110 0v11Z"/><path class="chest-band" d="M34 22v71m72-71v71"/><path class="chest-lock" d="M62 50h16v23H62zM65 50v-5a5 5 0 0 1 10 0v5"/></svg><span class="chest-gem">✦</span></span>
+            <span class="chest-caption">SEALED AT 3500M</span><span class="burst-particles" aria-hidden="true"></span>
+          </button>
+          <div class="relic-status" role="status">DESCEND TO UNLOCK</div>
+        </article>
+        <div class="treasure-content" data-unlock-content="3500" hidden>
+          <p><strong>Records unlocked:</strong> At Botnical, I balanced cash drawers, reconciled daily sales, reported revenue, settled directly with the owner, and trained cashiers. At Nikki Beach, I coordinated fast bar-to-table service through peak shifts and events.</p>
+        </div>
+        <div class="creature-bay" data-creature-zone="operations" aria-label="Stylized marine life near the operations station"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">3,500M</span>
+    </section>
+
+    <section class="ocean-station abyss-station depth-section" id="abyss-lab" data-depth="4200" data-zone="abyss" aria-labelledby="abyss-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">4200M · ABYSS LAB · HADAL-STYLE SONAR</p>
+        <h2 id="abyss-title">In the dark,<br><em>look closer.</em></h2>
+        <p class="station-copy">Below the sunlight, small signals matter. Use the sonar spotlight to reveal a species and log it in your expedition record.</p>
+        <button class="lab-sonar-button" id="lab-sonar-button" type="button"><span aria-hidden="true">◎</span> ACTIVATE HADAL SONAR SPOTLIGHT</button>
+        <div class="creature-bay" data-creature-zone="abyss" aria-label="Stylized bioluminescent marine life in the abyss"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">4,200M</span>
+    </section>
+
+    <section class="ocean-station terminus-station depth-section" id="deep-end" data-depth="5000" data-zone="abyss" aria-labelledby="terminus-title">
+      <div class="station-inner terminus-inner">
+        <p class="station-kicker">5000M · END OF THIS DESCENT</p>
+        <h2 id="terminus-title">The surface is<br>still <em>within reach.</em></h2>
+        <p class="station-copy">I’m Raul Novruz, an Electrical &amp; Electronics Engineering student at ADA University. My work spans database systems, software, hardware, finance, and operations.</p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/raul-novruz-097a8729b/" target="_blank" rel="noopener noreferrer">CONNECT ON LINKEDIN ↗</a>
+          <a href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer">OPEN THE GITHUB REPOSITORY ↗</a>
+          <a href="#shore" data-anchor-nav>RETURN TO SHORE ↑</a>
         </div>
       </div>
-      <div class="zone-marker" aria-hidden="true">4,000<span>M</span></div>
+      <span class="depth-marker" aria-hidden="true">5,000M</span>
     </section>
   </main>
-  <div id="site-footer"></div>
 
-  <dialog class="field-card" id="field-card" aria-labelledby="card-title">
-    <button class="modal-close" type="button" data-modal-close aria-label="Close field card">×</button>
-    <p class="eyebrow">MARINE BIOLOGY · FIELD CARD</p>
-    <div class="card-creature-icon" id="card-icon" aria-hidden="true"></div>
-    <h2 id="card-title">Species</h2>
-    <p class="scientific-name" id="card-scientific"></p>
-    <div class="card-range"><span>KNOWN DEPTH RANGE</span><strong id="card-range"></strong></div>
-    <p class="card-fact" id="card-fact"></p>
-    <button class="button button-primary log-species" id="log-species" type="button">Log discovery <span aria-hidden="true">＋</span></button>
-  </dialog>
+  <footer class="site-footer">
+    <span>© 2026 RAUL NOVRUZ · SITE 1101</span>
+    <a href="https://www.linkedin.com/in/raul-novruz-097a8729b/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+    <a href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+  </footer>
+
+  <div class="expedition-toast" id="expedition-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
