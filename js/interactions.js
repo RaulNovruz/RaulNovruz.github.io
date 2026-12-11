@@ -12,9 +12,10 @@
   const lockMessage = document.getElementById("lock-message");
   const strikeIndicators = [...document.querySelectorAll("#lock-strikes i")];
   const lockChest = document.querySelector(".lock-chest");
-  const projectBackdrop = document.querySelector("[data-panel-backdrop]");
-  const projectReopen = document.querySelector("[data-panel-reopen]");
   const chestGlare = document.querySelector(".chest-glare-burst");
+  const submarineLink = document.getElementById("submarine-link-toggle");
+  const submarineDetails = document.getElementById("submarine-link-details");
+  const submarineLinkState = document.getElementById("submarine-link-state");
   const gateState = { mode: "AND", a: false, b: false };
   let strikes = 0;
   let lockUnlocked = false;
@@ -23,7 +24,35 @@
   let navigationTimer = 0;
   let activeProjectPanel = null;
   let activeProjectChest = null;
-  let lastProjectDepth = null;
+  let releaseChestScroll = null;
+
+  function lockPageForChest() {
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const root = document.documentElement;
+    const previous = {
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyWidth: body.style.width,
+      bodyOverflow: body.style.overflow,
+      rootOverflow: root.style.overflow
+    };
+    body.classList.add("is-chest-opening");
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
+    return () => {
+      body.classList.remove("is-chest-opening", "is-chest-shaking");
+      body.style.position = previous.bodyPosition;
+      body.style.top = previous.bodyTop;
+      body.style.width = previous.bodyWidth;
+      body.style.overflow = previous.bodyOverflow;
+      root.style.overflow = previous.rootOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }
 
   function showToast(message) {
     if (!toast) return;
@@ -44,19 +73,27 @@
     const panel = document.querySelector(`[data-project-panel="${depth}"]`);
     const chest = document.querySelector(`[data-project-depth="${depth}"]`);
     if (!panel || !chest) return;
-    if (activeProjectPanel && activeProjectPanel !== panel) stopProjectVideo(activeProjectPanel);
+    const layout = chest.closest(".project-chest-layout");
+    if (!layout) return;
+    if (activeProjectPanel && activeProjectPanel !== panel) {
+      stopProjectVideo(activeProjectPanel);
+      activeProjectPanel.hidden = true;
+      activeProjectPanel.classList.remove("is-docked");
+      activeProjectChest?.closest(".project-chest-layout")?.classList.remove("has-open-project");
+      activeProjectChest?.setAttribute("aria-expanded", "false");
+    }
     document.querySelectorAll(".project-panel").forEach((item) => { item.hidden = true; });
     activeProjectPanel = panel;
     activeProjectChest = chest;
-    lastProjectDepth = depth;
+    layout.append(panel);
+    layout.classList.add("has-open-project");
+    panel.classList.add("is-docked");
     panel.hidden = false;
     panel.querySelectorAll("iframe[data-video-src]").forEach((frame) => {
       if (frame.dataset.videoLoaded === "true") return;
       frame.src = frame.dataset.videoSrc;
       frame.dataset.videoLoaded = "true";
     });
-    if (projectBackdrop) projectBackdrop.hidden = false;
-    if (projectReopen) projectReopen.hidden = true;
     chest.setAttribute("aria-expanded", "true");
     panel.querySelector("[data-panel-minimize]")?.focus();
   }
@@ -72,24 +109,23 @@
     if (!activeProjectPanel) return;
     stopProjectVideo(activeProjectPanel);
     activeProjectPanel.hidden = true;
+    activeProjectPanel.classList.remove("is-docked");
     activeProjectChest?.setAttribute("aria-expanded", "false");
+    activeProjectChest?.closest(".project-chest-layout")?.classList.remove("has-open-project");
+    activeProjectChest?.focus();
     activeProjectPanel = null;
     activeProjectChest = null;
-    if (projectBackdrop) projectBackdrop.hidden = true;
-    if (projectReopen) {
-      projectReopen.textContent = `REOPEN ${lastProjectDepth}M PROJECT FIELD CARD`;
-      projectReopen.setAttribute("aria-controls", `project-panel-${lastProjectDepth}`);
-      projectReopen.hidden = false;
-      projectReopen.focus();
-    }
   }
 
-  function burstChestGlare() {
+  function burstChestGlare(button) {
     if (!chestGlare) return;
+    const bounds = button.getBoundingClientRect();
+    chestGlare.style.setProperty("--chest-x", `${bounds.left + bounds.width / 2}px`);
+    chestGlare.style.setProperty("--chest-y", `${bounds.top + bounds.height / 2}px`);
     chestGlare.classList.remove("is-active");
     void chestGlare.offsetWidth;
     chestGlare.classList.add("is-active");
-    window.setTimeout(() => chestGlare.classList.remove("is-active"), 950);
+    window.setTimeout(() => chestGlare.classList.remove("is-active"), 1450);
   }
 
   function unlockProjectChest(button) {
@@ -101,9 +137,10 @@
     }
     if (button.dataset.projectUnlockStarted === "true") return;
     button.dataset.projectUnlockStarted = "true";
+    releaseChestScroll = lockPageForChest();
     button.disabled = true;
     button.classList.add("is-unlocking");
-    const delay = reducedMotion ? 30 : 1450;
+    const delay = reducedMotion ? 30 : 1400;
     window.setTimeout(() => {
       button.classList.remove("is-unlocking");
       button.classList.add("is-open");
@@ -112,9 +149,18 @@
       button.setAttribute("aria-label", `Reopen the ${depth} meter project field card`);
       button.setAttribute("aria-expanded", "true");
       button.querySelector(".chest-caption")?.replaceChildren(document.createTextNode("ARCHIVE OPEN"));
-      burst(button);
-      burstChestGlare();
-      showProjectPanel(depth);
+      button.classList.add("is-bursting");
+      if (!reducedMotion) {
+        button.classList.add("is-shaking");
+        document.body.classList.add("is-chest-shaking");
+      }
+      burstChestGlare(button);
+      window.setTimeout(() => {
+        button.classList.remove("is-shaking", "is-bursting");
+        showProjectPanel(depth);
+        releaseChestScroll?.();
+        releaseChestScroll = null;
+      }, reducedMotion ? 30 : 760);
     }, delay);
   }
 
@@ -263,12 +309,18 @@
   document.querySelectorAll("[data-panel-minimize]").forEach((button) => {
     button.addEventListener("click", minimizeProjectPanel);
   });
-  projectBackdrop?.addEventListener("click", minimizeProjectPanel);
-  projectReopen?.addEventListener("click", () => {
-    if (!activeProjectPanel && lastProjectDepth) showProjectPanel(lastProjectDepth);
-  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && activeProjectPanel) minimizeProjectPanel();
+  });
+
+  submarineLink?.addEventListener("click", () => {
+    const isOpen = submarineLink.getAttribute("aria-pressed") !== "true";
+    submarineLink.setAttribute("aria-pressed", String(isOpen));
+    submarineLink.setAttribute("aria-expanded", String(isOpen));
+    submarineLink.setAttribute("aria-label", `Turn submarine link ${isOpen ? "off" : "on"}`);
+    submarineLinkState.textContent = isOpen ? "ON" : "OFF";
+    submarineDetails.hidden = !isOpen;
+    submarineLink.closest(".depth-hud")?.classList.toggle("is-link-open", isOpen);
   });
 
   if (lockForm) {
@@ -295,7 +347,7 @@
     const depth = event.detail?.depth;
     if (!Number.isFinite(depth)) return;
     const openingChest = document.querySelector('[data-project-depth][data-project-unlock-started="true"]:not([data-project-unlocked="true"])');
-    if (!activeProjectPanel && !openingChest) {
+    if (!activeProjectPanel && !releaseChestScroll && !openingChest) {
       const nextChest = [...document.querySelectorAll("[data-project-depth]")]
         .find((button) => depth >= Number(button.dataset.projectDepth) && button.dataset.projectUnlocked !== "true");
       if (nextChest) unlockProjectChest(nextChest);

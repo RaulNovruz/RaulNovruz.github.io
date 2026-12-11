@@ -5,13 +5,13 @@ A static, vanilla HTML/CSS/JavaScript portfolio whose home page is one continuou
 ## The single-page expedition
 
 - **Shore, 0m:** A top-down illustrated beach, carved name, two detailed sandcastles, a profile-photo turret with an SVG fallback, scuttling crabs, and a scroll-responsive wash that erodes the scene.
-- **Sunlight and upper twilight, 100–800m:** Light and sunbeams attenuate progressively as you descend past illustrated, swimming reef and twilight species. Clicking a creature opens its field card and logs its discovery.
-- **Project chests, 200/400/600m:** Three animated SVG chests reveal the Team 26 project writeups, YouTube videos (loaded when opened), and hovering-submarine metadata. The 200m field card contains an AND/OR/NOT/XOR breadboard with push buttons, a live truth table, and LED output; each card can be minimized and reopened.
+- **Sunlight and upper twilight, 100–800m:** Light and sunbeams attenuate progressively as you descend past illustrated, swimming reef and twilight species. Clickable shore crabs and marine life open field cards; each newly discovered species rewards 10 coins, saved locally in the browser.
+- **Project chests, 200/400/600m:** Three animated SVG chests open with a full-screen flash and shake while scrolling pauses, then unfold their project dossiers on the right side of the chest. The dossiers contain the Team 26 writeups, YouTube videos (loaded when opened), and the AND/OR/NOT/XOR breadboard simulator in the 200m record. Minimize a dossier to inspect its hovering mini-submarine, then click the open chest to reopen it.
 - **800m twilight edge:** A final blue-water station sits above the 1km lock, with the pearl-revealing clam.
 - **1km lock:** Enter the SITE 1101 code (`1101`) to release the chest, or strike the lock four times and break it open.
 - **Career, 2,000–3,500m:** Career record chests glow and open after the matching depth is reached.
 - **Abyss Lab, 4,200m:** Activate a pointer-following sonar spotlight and log stylized marine-life discoveries.
-- **Live HUD:** Scroll-interpolated depth in meters and kilometers, ocean-zone name, exponential ambient-light attenuation, and a persistent species counter.
+- **Live HUD:** An OFF-by-default submarine-link switch reveals scroll-interpolated depth in meters and kilometers, ocean-zone name, exponential ambient-light attenuation, and the species counter. A crab-marked coin purse in the header tracks locally saved discovery rewards.
 
 The home-page beach, ships, castles, clams, chests, and marine animals are original inline SVG/CSS illustrations. The profile portrait is the only photograph shown in that scene. Reduced-motion preferences are respected. Navigation uses relative in-page anchors, animated anchor drops, and smooth scrolling.
 
