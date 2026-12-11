@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/beach-and-ocean.css">
+  <script src="js/fish-catalog.js" defer></script>
+  <script src="js/sound-engine.js" defer></script>
   <script src="js/ocean-engine.js" defer></script>
   <script src="js/interactions.js" defer></script>
 </head>
@@ -51,9 +53,21 @@
         <span>GITHUB</span>
       </a>
     </nav>
-    <div class="coin-purse" aria-label="Expedition coins">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5 29 11v14L18 31 7 25V11Z" fill="#efbd57" stroke="#674522" stroke-width="2"/><path d="M12 17q2-5 6-5t6 5q-2 6-6 7t-6-7Zm-3-1-3-3m18 3 3-3m-17 8-3 3m17-3 3 3" fill="none" stroke="#7f4936" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="17" r="1" fill="#283638"/><circle cx="21" cy="17" r="1" fill="#283638"/></svg>
-      <span class="coin-label">COINS</span><strong id="coin-value" aria-live="polite">0</strong>
+    <div class="header-utilities">
+      <div class="coin-purse" aria-label="Ocean coins">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5 29 11v14L18 31 7 25V11Z" fill="#efbd57" stroke="#674522" stroke-width="2"/><path d="M12 17q2-5 6-5t6 5q-2 6-6 7t-6-7Zm-3-1-3-3m18 3 3-3m-17 8-3 3m17-3 3 3" fill="none" stroke="#7f4936" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="17" r="1" fill="#283638"/><circle cx="21" cy="17" r="1" fill="#283638"/></svg>
+        <span class="coin-label">COINS</span><strong id="coin-value" aria-live="polite">0</strong>
+      </div>
+      <div class="sound-controls" aria-label="Ocean sound controls">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute ocean audio">
+          <span aria-hidden="true">♫</span><span id="sound-toggle-label">SOUND ON</span>
+        </button>
+        <button class="sound-volume-toggle" id="sound-volume-toggle" type="button" aria-controls="sound-volume-panel" aria-expanded="false" aria-label="Show volume control">VOL</button>
+        <div class="sound-volume-panel" id="sound-volume-panel" role="group" aria-label="Ocean audio volume" hidden>
+          <label for="sound-volume">VOLUME <output id="sound-volume-value">34%</output></label>
+          <input id="sound-volume" type="range" min="0" max="100" value="34">
+        </div>
+      </div>
     </div>
   </header>
 
@@ -70,7 +84,7 @@
       <div class="hud-zone"><span id="zone-value">Epipelagic · Sunlight</span></div>
       <div class="hud-light"><span>AMBIENT LIGHT</span><strong id="light-value">100%</strong></div>
       <div class="light-meter" role="meter" aria-label="Ambient light remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="light-meter-fill"></span></div>
-      <div class="hud-species"><span>SPECIES LOGGED</span><strong id="species-value">0/16</strong></div>
+      <div class="hud-species"><span>SPECIES ENCYCLOPEDIA</span><strong id="species-value">0 / 50</strong></div>
       <button class="sonar-button" id="sonar-button" type="button"><span aria-hidden="true">◎</span> SONAR PING</button>
       <p class="sonar-message" id="sonar-message" role="status" aria-live="polite"></p>
     </div>
@@ -159,13 +173,22 @@
       <div class="station-inner station-inner-wide">
         <p class="station-kicker">100M · SUNLIGHT ZONE · REEF DRIFT</p>
         <h2 id="sunlight-title">The blue still holds<br><em>its color.</em></h2>
-        <p class="station-copy">Daylight softens with every meter. Look closely among the rays: each animated creature opens a field card and adds a species to the expedition log.</p>
+        <p class="station-copy">The shoreline and its first hundred meters stay clear. Reef life begins at the 120-meter boundary, where the 50-species expedition starts.</p>
         <div class="light-depth-ruler" aria-label="Light fades progressively between 100 and 800 meters">
           <span>100M · SUNLIT</span><i aria-hidden="true"></i><span>800M · DIM BLUE</span>
         </div>
-        <div class="creature-bay" data-creature-zone="sunlight" aria-label="Illustrated clownfish, sea turtle, parrotfish, and seahorse in sunlit water"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">100M</span>
+    </section>
+
+    <section class="ocean-station reef-station depth-section" id="reef-region" data-depth="120" data-zone="sunlight" aria-labelledby="reef-region-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">120–360M · REGION 01 · SUNLIT REEF</p>
+        <h2 id="reef-region-title">The reef is<br><em>full of signals.</em></h2>
+        <p class="station-copy">Meet the first reef species. Every discovery earns its rank's coin reward and adds its field record to the encyclopedia.</p>
+        <div class="creature-bay" data-ocean-region="1" aria-label="Three illustrated species from the sunlit reef"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">120M</span>
     </section>
 
     <section class="ocean-station project-station depth-section" id="projects" data-depth="200" data-zone="twilight" aria-labelledby="projects-title">
@@ -210,9 +233,19 @@
             </div>
           </div>
         </div>
-        <div class="creature-bay" data-creature-zone="projects" aria-label="Illustrated manta ray and octopus in the upper twilight zone"></div>
+        <div class="creature-bay" data-ocean-region="1" aria-label="Illustrated sunlit reef species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">200M</span>
+    </section>
+
+    <section class="ocean-station region-transition-station depth-section" id="twilight-region" data-depth="380" data-zone="twilight" aria-labelledby="twilight-region-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">380–850M · REGION 02 · UPPER TWILIGHT</p>
+        <h2 id="twilight-region-title">Follow the faint<br><em>blue trails.</em></h2>
+        <p class="station-copy">Light fades here, but movement does not. This habitat holds swift hunters, drifting jellies, and deep-diving visitors.</p>
+        <div class="creature-bay" data-ocean-region="2" aria-label="Three illustrated upper-twilight species"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">380M</span>
     </section>
 
     <section class="ocean-station project-station project-station-400 depth-section" id="hour-of-code" data-depth="400" data-zone="twilight" aria-labelledby="hour-of-code-title">
@@ -257,7 +290,7 @@
             </div>
           </div>
         </div>
-        <div class="creature-bay" data-creature-zone="twilight-400" aria-label="Illustrated moon jellyfish and sea angel drifting in the twilight zone"></div>
+        <div class="creature-bay" data-ocean-region="2" aria-label="Illustrated upper-twilight species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">400M</span>
     </section>
@@ -304,7 +337,7 @@
             </div>
           </div>
         </div>
-        <div class="creature-bay" data-creature-zone="twilight-600" aria-label="Illustrated dolphin and lionfish swimming through the dim blue zone"></div>
+        <div class="creature-bay" data-ocean-region="2" aria-label="Illustrated upper-twilight species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">600M</span>
     </section>
@@ -319,7 +352,7 @@
           <span>Tap the clam</span>
           <span class="burst-particles" aria-hidden="true"></span>
         </button>
-        <div class="creature-bay" data-creature-zone="twilight-800" aria-label="Illustrated dolphin and sea butterfly in the twilight zone"></div>
+        <div class="creature-bay" data-ocean-region="2" aria-label="Illustrated upper-twilight species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">800M</span>
     </section>
@@ -348,9 +381,18 @@
           <span>Open the lockbox</span><span class="burst-particles" aria-hidden="true"></span>
         </button>
         <p class="lock-reward" id="lock-reward" hidden>Lock bypassed. The archive is open—keep descending.</p>
-        <div class="creature-bay" data-creature-zone="lock" aria-label="Illustrated giant squid and barreleye fish in the midnight zone"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">1,000M</span>
+    </section>
+
+    <section class="ocean-station midnight-station depth-section" id="midnight-zone" data-depth="1120" data-zone="midnight" aria-labelledby="midnight-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">1120–1920M · REGION 03 · BATHYPELAGIC</p>
+        <h2 id="midnight-title">Darkness has<br><em>its own lights.</em></h2>
+        <p class="station-copy">Photophores, transparent bodies, and patient hunters shape life in the midnight zone.</p>
+        <div class="creature-bay" data-ocean-region="3" aria-label="Three illustrated midnight-zone species"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">1,120M</span>
     </section>
 
     <section class="ocean-station career-station depth-section" id="career" data-depth="2000" data-zone="midnight" aria-labelledby="career-title">
@@ -369,7 +411,7 @@
         <div class="treasure-content" data-unlock-content="2000" hidden>
           <p><strong>Record unlocked:</strong> Developer at GNI INNOTECH, September 2023–June 2024. I developed functional PDFs and an Oracle SQL-powered generation system, supported database storage and management, and resolved critical client issues.</p>
         </div>
-        <div class="creature-bay" data-creature-zone="career" aria-label="Stylized marine life near the career station"></div>
+        <div class="creature-bay" data-ocean-region="4" aria-label="Illustrated abyssal-plain species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">2,000M</span>
     </section>
@@ -390,9 +432,19 @@
         <div class="treasure-content" data-unlock-content="3500" hidden>
           <p><strong>Records unlocked:</strong> At Botnical, I balanced cash drawers, reconciled daily sales, reported revenue, settled directly with the owner, and trained cashiers. At Nikki Beach, I coordinated fast bar-to-table service through peak shifts and events.</p>
         </div>
-        <div class="creature-bay" data-creature-zone="operations" aria-label="Stylized marine life near the operations station"></div>
+        <div class="creature-bay" data-ocean-region="4" aria-label="Illustrated abyssal-plain species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">3,500M</span>
+    </section>
+
+    <section class="ocean-station hadal-entry depth-section" id="hadal-entry" data-depth="4000" data-zone="abyss" aria-labelledby="hadal-entry-title">
+      <div class="station-inner station-inner-wide">
+        <p class="station-kicker">4000–5000M · REGION 05 · HADAL TRENCH</p>
+        <h2 id="hadal-entry-title">Pressure rises.<br><em>Life persists.</em></h2>
+        <p class="station-copy">The trench begins at four thousand meters. Every sighting here belongs to the hadal field guide.</p>
+        <div class="creature-bay" data-ocean-region="5" aria-label="Three illustrated hadal-trench species"></div>
+      </div>
+      <span class="depth-marker" aria-hidden="true">4,000M</span>
     </section>
 
     <section class="ocean-station abyss-station depth-section" id="abyss-lab" data-depth="4200" data-zone="abyss" aria-labelledby="abyss-title">
@@ -401,7 +453,7 @@
         <h2 id="abyss-title">In the dark,<br><em>look closer.</em></h2>
         <p class="station-copy">Below the sunlight, small signals matter. Use the sonar spotlight to reveal a species and log it in your expedition record.</p>
         <button class="lab-sonar-button" id="lab-sonar-button" type="button"><span aria-hidden="true">◎</span> ACTIVATE HADAL SONAR SPOTLIGHT</button>
-        <div class="creature-bay" data-creature-zone="abyss" aria-label="Stylized bioluminescent marine life in the abyss"></div>
+        <div class="creature-bay" data-ocean-region="5" aria-label="Illustrated hadal-trench species"></div>
       </div>
       <span class="depth-marker" aria-hidden="true">4,200M</span>
     </section>
@@ -411,6 +463,7 @@
         <p class="station-kicker">5000M · END OF THIS DESCENT</p>
         <h2 id="terminus-title">The surface is<br>still <em>within reach.</em></h2>
         <p class="station-copy">I’m Raul Novruz, an Electrical &amp; Electronics Engineering student at ADA University. My work spans database systems, software, hardware, finance, and operations.</p>
+        <div class="creature-bay" data-ocean-region="5" aria-label="Illustrated hadal-trench species near the end of the descent"></div>
         <div class="contact-links">
           <a href="https://www.linkedin.com/in/raul-novruz-097a8729b/" target="_blank" rel="noopener noreferrer">CONNECT ON LINKEDIN ↗</a>
           <a href="https://github.com/RaulNovruz/RaulNovruz.github.io" target="_blank" rel="noopener noreferrer">OPEN THE GITHUB REPOSITORY ↗</a>
@@ -429,11 +482,14 @@
 
   <div class="expedition-toast" id="expedition-toast" role="status" aria-live="polite"></div>
   <div class="chest-glare-burst" aria-hidden="true"></div>
+  <div class="shoreline-splash-layer" id="shoreline-splash-layer" aria-hidden="true"></div>
   <aside class="marine-fact-card" id="marine-fact-card" aria-labelledby="marine-fact-title" hidden>
     <button class="marine-fact-close" type="button" data-fact-close aria-label="Close marine biology field card">×</button>
     <p class="marine-fact-kicker">MARINE BIOLOGY FIELD CARD</p>
     <h2 id="marine-fact-title"></h2>
+    <p class="marine-fact-rank" id="marine-fact-rank"></p>
     <p class="marine-fact-range"></p>
+    <p class="marine-fact-reward" id="marine-fact-reward"></p>
     <p class="marine-fact-copy"></p>
   </aside>
 

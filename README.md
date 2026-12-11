@@ -5,13 +5,16 @@ A static, vanilla HTML/CSS/JavaScript portfolio whose home page is one continuou
 ## The single-page expedition
 
 - **Shore, 0m:** A top-down illustrated beach, carved name, two detailed sandcastles, a profile-photo turret with an SVG fallback, scuttling crabs, and a scroll-responsive wash that erodes the scene.
-- **Sunlight and upper twilight, 100–800m:** Light and sunbeams attenuate progressively as you descend past illustrated, swimming reef and twilight species. Clickable shore crabs and marine life open field cards; each newly discovered species rewards 10 coins, saved locally in the browser.
+- **Marine field guide, 120–5,000m:** Fifty original SVG species are arranged across five depth regions, with strict no-fish bands at the shore and around the 1km lock. Each region has a baseline population before sonar is used; sonar reveals eight to ten contacts with HUD-to-creature tracer sprites.
+- **Rarity and coin economy:** Common through Raullion species have distinct rank colors, exact catalogued rewards, discovery particles, and an encyclopedia counter. Each species pays out once per browser profile; clickable shore crabs remain a separate 10-coin shore bonus.
+- **Procedural sound:** A lazily unlocked Web Audio engine crossfades beach surf into underwater pads and synthesizes sonar, splash, chest, coin, shark, anchor, and lock sounds. The HUD includes mute and volume controls; no audio files are downloaded.
+- **Shoreline entry:** Crossing the 100m mark in either direction triggers a splash-particle burst and synthesized water impact.
 - **Project chests, 200/400/600m:** Three animated SVG chests open with a full-screen flash and shake while scrolling pauses, then unfold their project dossiers on the right side of the chest. The dossiers contain the Team 26 writeups, YouTube videos (loaded when opened), and the AND/OR/NOT/XOR breadboard simulator in the 200m record. Minimize a dossier to inspect its hovering mini-submarine, then click the open chest to reopen it.
 - **800m twilight edge:** A final blue-water station sits above the 1km lock, with the pearl-revealing clam.
 - **1km lock:** Enter the SITE 1101 code (`1101`) to release the chest, or strike the lock four times and break it open.
 - **Career, 2,000–3,500m:** Career record chests glow and open after the matching depth is reached.
 - **Abyss Lab, 4,200m:** Activate a pointer-following sonar spotlight and log stylized marine-life discoveries.
-- **Live HUD:** An OFF-by-default submarine-link switch reveals scroll-interpolated depth in meters and kilometers, ocean-zone name, exponential ambient-light attenuation, and the species counter. A crab-marked coin purse in the header tracks locally saved discovery rewards.
+- **Live HUD:** An OFF-by-default submarine-link switch reveals scroll-interpolated depth in meters and kilometers, ocean-zone name, exponential ambient-light attenuation, and the 50-species counter. A crab-marked coin purse tracks locally saved rewards, with independent mute and volume controls in the header.
 
 The home-page beach, ships, castles, clams, chests, and marine animals are original inline SVG/CSS illustrations. The profile portrait is the only photograph shown in that scene. Reduced-motion preferences are respected. Navigation uses relative in-page anchors, animated anchor drops, and smooth scrolling.
 
@@ -29,8 +32,10 @@ The home-page beach, ships, castles, clams, chests, and marine animals are origi
 │   ├── style.css              # Companion-page layout and components
 │   └── ocean-animations.css   # Companion-page animations
 ├── js/
-│   ├── ocean-engine.js        # Depth/light tracking and marine-life spawner
-│   ├── interactions.js        # Anchor navigation, lock, gate, treasures and sonar
+│   ├── fish-catalog.js        # Fifty depth-assigned species, rarity data and facts
+│   ├── sound-engine.js        # Procedural Web Audio ambience and synthesized SFX
+│   ├── ocean-engine.js        # Depth/light tracking, fish spawner and sonar tracers
+│   ├── interactions.js        # Anchor navigation, rarity effects, lock, chests and sonar
 │   ├── main.js                # Companion-page navigation, footer and modals
 │   ├── about-expedition.js    # Companion career unlocks, filters and quiz
 │   ├── projects-engine.js     # Companion AND/OR gate simulator
@@ -57,7 +62,7 @@ Keep the HTML files, `css/`, `js/`, and `assets/` at the repository root so the 
 
 ## Personalization
 
-Update the single-page expedition content in `index.html`. Depth stops, ambient-light falloff, and illustrated species are configured in `js/ocean-engine.js`; lock, gate, chest, clam, anchor, and sonar behavior is in `js/interactions.js`. The shore and ocean visual system is in `css/beach-and-ocean.css`, with shared typography, HUD, navigation, and responsive rules in `css/base.css`. The companion pages keep their own shared engine and styles.
+Update the single-page expedition content in `index.html`. Depth stops, ambient-light falloff, spawning, and discoveries are handled by `js/ocean-engine.js`; the 50 species, region assignments, rarity ranks, rewards, and trivia live in `js/fish-catalog.js`. Procedural ambience and sound effects are in `js/sound-engine.js`. Lock, gate, chest, clam, anchor, rarity effects, splash particles, and sonar visuals are in `js/interactions.js`. The shore and ocean visual system is in `css/beach-and-ocean.css`, with shared typography, HUD, navigation, audio controls, and responsive rules in `css/base.css`. The companion pages keep their own shared engine and styles.
 
 ## Image credits
 

@@ -88,25 +88,57 @@
 .creature-bay { position: absolute; z-index: 1; inset: 8% 0 8% 34%; pointer-events: none; }
 .project-station .creature-bay { inset: 5% 0 6% 48%; }
 .logic-station .creature-bay { inset: 12% 0 5% 48%; }
-.creature-button { position: absolute; z-index: 2; display: grid; width: 92px; height: 75px; place-items: center; padding: 0; border: 0; background: transparent; color: var(--creature-color, #8ee4ce); cursor: pointer; pointer-events: auto; filter: drop-shadow(0 0 11px color-mix(in srgb, var(--creature-color, #8ee4ce) 44%, transparent)); animation: creature-drift var(--swim-duration, 9s) ease-in-out infinite alternate; }
-.creature-button svg { width: 100%; height: 100%; overflow: visible; }
-.creature-button:hover, .creature-button.is-logged { filter: drop-shadow(0 0 18px var(--creature-color, #8ee4ce)); }
+.creature-bay[data-ocean-region] { inset: 3% 0 4%; }
+.project-station .creature-bay[data-ocean-region] { inset: 3% 0 4%; }
+.creature-button { position: absolute; z-index: 2; display: grid; width: clamp(68px, 8vw, 104px); height: clamp(58px, 7vw, 88px); place-items: center; padding: 0; border: 0; background: transparent; color: var(--creature-color, #8ee4ce); cursor: pointer; isolation: isolate; pointer-events: auto; filter: drop-shadow(0 0 12px var(--rank-color, #86efac)); animation: creature-drift var(--swim-duration, 9s) ease-in-out infinite alternate; }
+.creature-button::before { position: absolute; z-index: -1; inset: 21%; border-radius: 50%; background: var(--rank-color, #86efac); content: ""; opacity: .16; filter: blur(9px); animation: rarity-glow 2.4s ease-in-out infinite alternate; }
+.creature-button[data-rarity="Raullion"]::before { inset: 10%; background: conic-gradient(#ff5757, #ffca57, #87ff75, #5deaff, #9b74ff, #ff66d0, #ff5757); opacity: .5; filter: blur(11px); animation: spectrum-drift 4s linear infinite; }
+.creature-button svg { position: relative; z-index: 1; width: 100%; height: 100%; overflow: visible; transform: scaleX(var(--swim-direction, 1)); }
+.creature-button:hover, .creature-button.is-logged { filter: drop-shadow(0 0 20px var(--rank-color, #86efac)); }
 .creature-button.is-logged::after { position: absolute; top: 0; right: 3px; display: grid; width: 17px; height: 17px; place-items: center; border: 1px solid #caffdc; border-radius: 50%; background: #153d3c; color: #caffdc; content: "✓"; font-size: 10px; }
 .creature-button svg .creature-glow { animation: lure-pulse 2.2s ease-in-out infinite; }
 .shore-decoration.crab { z-index: 5; width: 66px; height: 53px; padding: 0; border: 0; background: transparent; color: #d95d40; cursor: pointer; pointer-events: auto; }
+.shore-decoration.crab.creature-button { animation: crab-scuttle 12s linear infinite alternate; }
+.shore-decoration.crab.creature-button::before { display: none; }
 .shore-decoration.crab svg { overflow: visible; }
 .shore-decoration.crab:hover, .shore-decoration.crab:focus-visible { filter: drop-shadow(0 0 15px rgba(255, 190, 113, .9)); transform: scale(1.12); }
 .crab-one { animation: crab-scuttle 12s linear infinite alternate; }
 .crab-two { animation-delay: -7s; }
 .coin-float { position: absolute; z-index: 8; top: 5%; left: 50%; width: max-content; padding: 5px 8px; border: 1px solid rgba(255, 231, 155, .8); border-radius: 999px; background: rgba(57, 48, 25, .92); box-shadow: 0 0 17px rgba(255, 215, 112, .48); color: #fff0b0; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .05em; pointer-events: none; animation: coin-float-up 1.05s cubic-bezier(.16, .82, .25, 1) both; }
+.coin-float[data-rarity="Common"] { border-color: #86efac; color: #caffd8; }
+.coin-float[data-rarity="Uncommon"] { border-color: #22c55e; color: #a6ffbf; }
+.coin-float[data-rarity="Rare"] { border-color: #3b82f6; color: #c6e0ff; }
+.coin-float[data-rarity="Epic"] { border-color: #a855f7; color: #e6c6ff; }
+.coin-float[data-rarity="Mythic"] { border-color: #ef4444; color: #ffc0b8; }
+.coin-float[data-rarity="Legendary"] { border-color: #facc15; color: #fff5a8; }
+.coin-float[data-rarity="Raullion"] { border-color: #fff; background: linear-gradient(110deg, #ed4e67, #e8ad35, #53b774, #3da9dc, #a45bd8); color: #fff; }
+
+.shoreline-splash-layer { position: fixed; z-index: 50; inset: 0; overflow: hidden; pointer-events: none; }
+.shore-splash-particle { position: absolute; width: 7px; height: 7px; border: 1px solid rgba(221, 255, 251, .92); border-radius: 50%; background: rgba(160, 247, 241, .78); box-shadow: 0 0 12px 4px rgba(127, 245, 231, .52); animation: shoreline-splash-burst .9s cubic-bezier(.18, .64, .3, 1) both; }
+.sonar-tracer { position: fixed; z-index: 48; width: 8px; height: 8px; border: 1px solid #e4fff8; border-radius: 50%; background: #99ffe5; box-shadow: 0 0 13px 5px rgba(130, 255, 226, .8); pointer-events: none; animation: sonar-tracer-flight .78s cubic-bezier(.16, .72, .24, 1) both; }
+.sonar-tracer::after { position: absolute; inset: -5px; border: 1px solid rgba(190, 255, 233, .85); border-radius: 50%; content: ""; animation: sonar-tracer-impact .32s ease-out .72s both; }
+.rarity-particle { position: fixed; z-index: 52; width: 9px; height: 9px; border: 1px solid rgba(255,255,255,.62); border-radius: 50%; background: var(--particle-color, #86efac); box-shadow: 0 0 12px 4px var(--particle-color, #86efac); pointer-events: none; animation: rarity-particle-burst .82s cubic-bezier(.16, .72, .2, 1) both; }
+.rarity-uncommon { width: 7px; height: 11px; border-radius: 80% 10% 80% 10%; }
+.rarity-rare { width: 7px; height: 7px; border-radius: 2px; }
+.rarity-epic { width: 8px; height: 8px; background: #c58bff; box-shadow: 0 0 15px 6px #a855f7; }
+.rarity-mythic { width: 10px; height: 10px; background: #ff7468; box-shadow: 0 0 18px 7px #ef4444; }
+.rarity-legendary { width: 10px; height: 10px; border-radius: 1px; background: #ffe66d; box-shadow: 0 0 19px 8px #facc15; }
+.rarity-raullion { width: 11px; height: 11px; border: 0; background: conic-gradient(#ff4d58, #ffde50, #60fb78, #48e6ff, #a15cff, #ff4d58); box-shadow: 0 0 19px 8px rgba(183, 144, 255, .85); }
+.rarity-screen-flash { position: fixed; z-index: 49; inset: 0; pointer-events: none; }
+.rarity-flash-mythic { background: radial-gradient(ellipse at center, transparent 40%, rgba(239, 68, 68, .48)); animation: mythic-edge-pulse .62s ease-out both; }
+.rarity-flash-raullion { background: conic-gradient(from 25deg, rgba(255, 70, 88, .22), rgba(255, 218, 74, .2), rgba(70, 255, 130, .2), rgba(75, 216, 255, .22), rgba(164, 83, 255, .22), rgba(255, 70, 88, .22)); animation: raullion-screen-ripple 1.1s ease-out both; }
 
 .sunlight-entry { background: linear-gradient(155deg, rgba(42, 139, 145, .2), rgba(7, 37, 59, .25)); }
 .sunlight-entry::before { background: radial-gradient(ellipse at 75% 38%, rgba(126, 238, 218, .14), transparent 49%), linear-gradient(180deg, rgba(47, 150, 166, .06), rgba(0, 10, 25, .26)); }
+.reef-station { background: linear-gradient(150deg, rgba(49, 142, 138, .2), rgba(5, 33, 54, .3)); }
 .light-depth-ruler { display: flex; max-width: 550px; align-items: center; gap: 12px; color: #d3eee2; font-family: var(--mono); font-size: 8px; letter-spacing: .1em; }
 .light-depth-ruler i { height: 2px; flex: 1 1 auto; background: linear-gradient(90deg, #c9f3c9, #67c8d0 45%, #374c88); box-shadow: 0 0 12px rgba(131, 244, 211, .35); }
 .project-station-400 { background: linear-gradient(155deg, rgba(22, 87, 118, .24), rgba(8, 24, 54, .38)); }
+.region-transition-station { background: radial-gradient(ellipse at 68% 46%, rgba(84, 175, 198, .13), transparent 43%), linear-gradient(160deg, rgba(23, 67, 96, .22), rgba(7, 19, 47, .48)); }
 .project-station-600 { background: linear-gradient(155deg, rgba(20, 66, 104, .2), rgba(7, 17, 47, .44)); }
 .twilight-edge { background: linear-gradient(160deg, rgba(21, 54, 91, .2), rgba(5, 14, 37, .56)); }
+.midnight-station { background: radial-gradient(ellipse at 74% 44%, rgba(93, 177, 191, .12), transparent 45%), linear-gradient(160deg, rgba(14, 31, 64, .25), rgba(2, 8, 24, .58)); }
+.hadal-entry { background: radial-gradient(ellipse at 76% 42%, rgba(82, 214, 188, .1), transparent 42%), linear-gradient(160deg, rgba(6, 18, 38, .32), rgba(0, 3, 12, .68)); }
 .project-chest-layout { position: relative; z-index: 3; display: grid; width: 100%; max-width: 1040px; min-height: 255px; grid-template-columns: minmax(150px, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(12px, 2vw, 26px); padding: 18px 20px; border: 1px solid rgba(148, 230, 218, .38); border-radius: 28px 16px 31px 18px; background: radial-gradient(ellipse at 42% 0, rgba(103, 226, 212, .1), transparent 58%), linear-gradient(135deg, rgba(3, 27, 44, .78), rgba(6, 25, 45, .58)); box-shadow: inset 0 0 36px rgba(109, 238, 205, .065), 0 17px 50px rgba(0, 5, 13, .24); backdrop-filter: blur(9px); transition: border-color .3s ease, box-shadow .3s ease; }
 .project-chest-layout.has-open-project { align-items: stretch; border-color: rgba(175, 255, 220, .64); box-shadow: inset 0 0 42px rgba(109, 238, 205, .12), 0 20px 58px rgba(0, 5, 13, .3), 0 0 30px rgba(99, 242, 219, .1); }
 .project-chest-trigger { width: 100%; min-height: 245px; align-self: center; justify-content: center; border: 1px solid rgba(242, 205, 124, .44); border-radius: 24px 15px 26px 17px; background: radial-gradient(ellipse, rgba(247, 203, 111, .15), rgba(50, 93, 79, .04) 52%, transparent 76%); transition: background .3s ease, border-color .3s ease; }
@@ -187,7 +219,10 @@
 .marine-fact-close { position: absolute; top: 7px; right: 9px; width: 27px; height: 27px; border: 1px solid rgba(214, 242, 218, .32); border-radius: 50%; background: rgba(255, 255, 255, .04); color: #e9f4dc; cursor: pointer; font-size: 18px; line-height: 1; }
 .marine-fact-kicker { margin: 0 26px 8px 0; color: #a9ecd3; font-family: var(--mono); font-size: 7px; letter-spacing: .15em; }
 .marine-fact-card h2 { margin: 0 0 5px; color: #fff3cc; font-family: var(--display); font-size: 19px; }
+.marine-fact-rank { display: inline-block; margin: 0 0 7px; padding: 4px 8px; border: 1px solid var(--rank-color, #86efac); border-radius: 999px; color: var(--rank-color, #86efac); font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .1em; }
+.marine-fact-rank[data-rarity="Raullion"] { border-color: transparent; background: linear-gradient(90deg, #ff8e69, #ffe16d, #8fff9e, #8deaff, #c59dff); color: #09202c; }
 .marine-fact-range { margin: 0 0 9px; color: #bce7d3; font-family: var(--mono); font-size: 8px; line-height: 1.6; }
+.marine-fact-reward { margin: 0 0 9px; color: #ffe7a2; font-family: var(--mono); font-size: 8px; font-weight: 700; line-height: 1.6; }
 .marine-fact-copy { margin: 0; color: #d6e4da; font-size: 10px; line-height: 1.7; }
 
 .lock-station { background: linear-gradient(165deg, rgba(16, 24, 53, .2), rgba(3, 10, 27, .4)); }
@@ -282,6 +317,14 @@
 @keyframes project-panel-emerge { from { opacity: 0; transform: translate(-50%, 22px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 @keyframes fact-card-rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes particle-burst { from { opacity: 1; transform: translate(-50%, -50%) scale(.2); } to { opacity: 0; transform: translate(-50%, -50%) scale(1.5); } }
+@keyframes rarity-glow { from { opacity: .09; transform: scale(.8); } to { opacity: .29; transform: scale(1.18); } }
+@keyframes spectrum-drift { to { transform: rotate(360deg); } }
+@keyframes rarity-particle-burst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.35) rotate(0); } 100% { opacity: 0; transform: translate3d(calc(-50% + var(--particle-x)), calc(-50% + var(--particle-y)), 0) scale(.1) rotate(300deg); } }
+@keyframes mythic-edge-pulse { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes raullion-screen-ripple { 0% { opacity: 0; transform: scale(.2) rotate(0); } 35% { opacity: .7; } 100% { opacity: 0; transform: scale(1.6) rotate(35deg); } }
+@keyframes shoreline-splash-burst { 0% { opacity: .95; transform: translate(0, 0) scale(.4); } 65% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--splash-x), var(--splash-y)) scale(1.1); } }
+@keyframes sonar-tracer-flight { 0% { opacity: .95; transform: translate(-50%, -50%) scale(1); } 70% { opacity: 1; transform: translate(calc(-50% + var(--tracer-x)), calc(-50% + var(--tracer-y))) scale(.55); } 100% { opacity: .4; transform: translate(calc(-50% + var(--tracer-x)), calc(-50% + var(--tracer-y))) scale(.2); } }
+@keyframes sonar-tracer-impact { 0% { opacity: .9; transform: scale(.45); } 100% { opacity: 0; transform: scale(2.4); } }
 @keyframes sand-dissolve { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: .72; } 100% { opacity: 0; transform: translateY(18px); } }
 @keyframes content-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes anchor-drop { 0% { opacity: 0; transform: translate(-50%, -110%); } 12% { opacity: 1; } 78% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 12%); } }
@@ -334,6 +377,7 @@
   .project-card h3 { font-size: 17px; }
   .project-card p { font-size: 11px; }
   .project-station .creature-bay { inset: 12% 0 4% 55%; }
+  .project-station .creature-bay[data-ocean-region] { inset: 3% 0 4%; }
   .project-chest-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 13px; }
   .project-chest-trigger { min-height: 160px; }
   .mini-sub-dossier { grid-column: 1; grid-row: 2; }
@@ -414,10 +458,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sand-texture, .ship-link svg, .ship-wake, .github-buoy svg, .crab, .shore-water::before, .shore-water::after,
-  .wash-spark, .scroll-cue > span, .creature-button, .creature-button svg .creature-glow,
+  .wash-spark, .scroll-cue > span, .creature-button, .creature-button::before, .creature-button svg .creature-glow,
   .treasure-trigger.is-unlocking, .sonar-ripple, .mini-sub-trigger svg, .project-panel, .marine-fact-card,
   .chest-glare-burst.is-active, .project-chest-trigger.is-bursting .chest-glare, .project-chest-trigger.is-shaking,
-  body.is-chest-shaking, .coin-float { animation: none !important; }
+  body.is-chest-shaking, .coin-float, .rarity-particle, .rarity-screen-flash, .shore-splash-particle,
+  .sonar-tracer, .sonar-tracer::after { animation: none !important; }
 }
 
 body.is-chest-shaking { animation: screen-shake .68s ease-in-out both; }

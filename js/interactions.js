@@ -25,6 +25,64 @@
   let activeProjectPanel = null;
   let activeProjectChest = null;
   let releaseChestScroll = null;
+  const soundEngine = window.OceanSoundEngine;
+
+  function playSound(name, options) {
+    soundEngine?.play(name, options);
+  }
+
+  function emitRarityBurst(animal, button) {
+    if (!animal || !button) return;
+    const bounds = button.getBoundingClientRect();
+    const centerX = bounds.left + bounds.width / 2;
+    const centerY = bounds.top + bounds.height / 2;
+    const rarity = animal.rarity.toLowerCase();
+    const countByRarity = { common: 12, uncommon: 16, rare: 20, epic: 24, mythic: 28, legendary: 34, raullion: 48 };
+    const count = reducedMotion ? 0 : countByRarity[rarity] || 12;
+
+    for (let index = 0; index < count; index += 1) {
+      const angle = (Math.PI * 2 * index) / count + Math.random() * 0.18;
+      const distance = 42 + Math.random() * (rarity === "raullion" ? 155 : 105);
+      const particle = document.createElement("span");
+      particle.className = `rarity-particle rarity-${rarity}`;
+      particle.dataset.rarity = animal.rarity;
+      particle.setAttribute("aria-hidden", "true");
+      particle.style.left = `${centerX}px`;
+      particle.style.top = `${centerY}px`;
+      particle.style.setProperty("--particle-x", `${Math.cos(angle) * distance}px`);
+      particle.style.setProperty("--particle-y", `${Math.sin(angle) * distance}px`);
+      particle.style.setProperty("--particle-color", animal.rarityColor === "rainbow" ? "transparent" : animal.rarityColor);
+      document.body.append(particle);
+      particle.addEventListener("animationend", () => particle.remove(), { once: true });
+    }
+
+    if (!reducedMotion && (rarity === "mythic" || rarity === "raullion")) {
+      const flash = document.createElement("div");
+      flash.className = `rarity-screen-flash rarity-flash-${rarity}`;
+      flash.setAttribute("aria-hidden", "true");
+      document.body.append(flash);
+      flash.addEventListener("animationend", () => flash.remove(), { once: true });
+    }
+  }
+
+  function emitShorelineSplash() {
+    const layer = document.getElementById("shoreline-splash-layer");
+    if (!layer) return;
+    playSound("splash");
+    if (reducedMotion) return;
+    for (let index = 0; index < 34; index += 1) {
+      const particle = document.createElement("span");
+      const x = Math.random() * 100;
+      const y = 16 + Math.random() * 76;
+      particle.className = "shore-splash-particle";
+      particle.style.left = `${x}vw`;
+      particle.style.top = `${y}vh`;
+      particle.style.setProperty("--splash-x", `${(Math.random() - 0.5) * 180}px`);
+      particle.style.setProperty("--splash-y", `${-35 - Math.random() * 150}px`);
+      layer.append(particle);
+      particle.addEventListener("animationend", () => particle.remove(), { once: true });
+    }
+  }
 
   function lockPageForChest() {
     const scrollY = window.scrollY;
@@ -137,6 +195,7 @@
     }
     if (button.dataset.projectUnlockStarted === "true") return;
     button.dataset.projectUnlockStarted = "true";
+    playSound("chest");
     releaseChestScroll = lockPageForChest();
     button.disabled = true;
     button.classList.add("is-unlocking");
@@ -165,6 +224,7 @@
   }
 
   function openTreasure(button) {
+    playSound("chest");
     button.classList.remove("is-unlocking");
     button.classList.add("is-open");
     button.setAttribute("aria-expanded", "true");
@@ -203,6 +263,7 @@
 
   function strikeLock() {
     strikes += 1;
+    playSound("lock");
     strikeIndicators.forEach((indicator, index) => indicator.classList.toggle("is-struck", index < strikes));
     const lockLabel = `${strikes} of 4 strikes`;
     const strikeList = document.getElementById("lock-strikes");
@@ -314,6 +375,7 @@
   });
 
   submarineLink?.addEventListener("click", () => {
+    playSound("bubble");
     const isOpen = submarineLink.getAttribute("aria-pressed") !== "true";
     submarineLink.setAttribute("aria-pressed", String(isOpen));
     submarineLink.setAttribute("aria-expanded", String(isOpen));
@@ -365,6 +427,7 @@
       } else if (treasure.dataset.unlockDepth && treasure.dataset.unlockStarted !== "true") {
         showToast(`This career chest unlocks at ${Number(treasure.dataset.unlockDepth).toLocaleString()}m.`);
       } else if (!treasure.classList.contains("is-open")) {
+        playSound(treasure.classList.contains("clam-trigger") ? "clam" : "chest");
         treasure.classList.add("is-open");
         treasure.setAttribute("aria-expanded", "true");
         burst(treasure);
@@ -381,6 +444,7 @@
     const target = document.querySelector(link.hash);
     if (!target) return;
     event.preventDefault();
+    playSound("anchor");
     const bounds = link.getBoundingClientRect();
     anchor.style.left = `${bounds.left + bounds.width / 2}px`;
     anchor.classList.remove("is-dropping");
@@ -412,21 +476,54 @@
     spotlight.style.setProperty("--spot-y", `${y}px`);
   }
 
-  function activateSonar() {
+  function activateSonar(event) {
     if (!spotlight) return;
+    const source = event.detail?.source;
+    if (source) {
+      const bounds = source.getBoundingClientRect();
+      spotlight.style.setProperty("--spot-x", `${bounds.left + bounds.width / 2}px`);
+      spotlight.style.setProperty("--spot-y", `${bounds.top + bounds.height / 2}px`);
+    }
     spotlight.classList.add("is-active");
     window.clearTimeout(sonarTimer);
-    for (let index = 0; index < 3; index += 1) {
-      const ripple = document.createElement("span");
-      ripple.className = "sonar-ripple";
-      ripple.style.setProperty("--spot-x", spotlight.style.getPropertyValue("--spot-x") || "50%");
-      ripple.style.setProperty("--spot-y", spotlight.style.getPropertyValue("--spot-y") || "50%");
-      document.body.append(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    if (!reducedMotion) {
+      for (let index = 0; index < 3; index += 1) {
+        const ripple = document.createElement("span");
+        ripple.className = "sonar-ripple";
+        ripple.style.setProperty("--spot-x", spotlight.style.getPropertyValue("--spot-x") || "50%");
+        ripple.style.setProperty("--spot-y", spotlight.style.getPropertyValue("--spot-y") || "50%");
+        document.body.append(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      }
     }
     sonarTimer = window.setTimeout(() => spotlight.classList.remove("is-active"), 8500);
   }
 
+  document.addEventListener("ocean:fish-clicked", (event) => {
+    const animal = event.detail?.animal;
+    if (!animal) return;
+    playSound("coin", { rank: animal.rarity });
+    if (animal.isShark) playSound("shark");
+  });
+  document.addEventListener("ocean:fish-revealed", (event) => {
+    const animal = event.detail?.animal;
+    if (!animal?.isShark) return;
+    playSound("coin", { rank: animal.rarity });
+    playSound("shark");
+  });
+  document.addEventListener("ocean:fish-discovered", (event) => {
+    const { animal, button } = event.detail || {};
+    emitRarityBurst(animal, button);
+  });
+  document.addEventListener("ocean:shoreline-splash", emitShorelineSplash);
+  document.addEventListener("ocean:sonar", (event) => {
+    playSound("sonar");
+    activateSonar(event);
+  });
+  document.addEventListener("click", (event) => {
+    const control = event.target.closest(".mini-sub-trigger, [data-sim-gate], [data-sim-input], [data-panel-minimize]");
+    if (control) playSound("bubble");
+  });
+
   document.addEventListener("pointermove", updateSpotlight, { passive: true });
-  document.addEventListener("ocean:sonar", activateSonar);
 })();
