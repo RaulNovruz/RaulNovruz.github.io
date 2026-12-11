@@ -473,3 +473,150 @@ body.is-chest-shaking { animation: screen-shake .68s ease-in-out both; }
 .lock-entry input, .lock-entry button, .gate-mode, .gate-input, .simulator-gate-modes button,
 .simulator-inputs button, .sonar-button, .lab-sonar-button { border-radius: 999px; }
 .truth-table { overflow: hidden; border-radius: 14px; }
+
+.ocean-life-layer, .reef-flora-layer, .trench-walls, .volcanic-floor, .chain-debris-layer, .barrier-shockwave {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ocean-life-layer { z-index: 1; color: rgba(159, 241, 220, .2); }
+.bubble-stream { position: absolute; bottom: -34px; display: flex; width: 48px; height: 75vh; align-items: flex-end; justify-content: space-around; }
+.bubble-stream-one { left: 13%; }
+.bubble-stream-two { right: 15%; height: 61vh; }
+.bubble-stream i { position: absolute; bottom: 0; width: 7px; height: 7px; border: 1px solid rgba(204, 255, 242, .43); border-radius: 50%; background: rgba(148, 237, 224, .1); box-shadow: inset 0 0 5px rgba(205, 255, 239, .3); animation: bubble-rise 14s linear infinite; }
+.bubble-stream i:nth-child(2) { left: 19px; width: 11px; height: 11px; animation-delay: -4s; animation-duration: 18s; }
+.bubble-stream i:nth-child(3) { left: 34px; width: 5px; height: 5px; animation-delay: -7s; animation-duration: 12s; }
+.bubble-stream i:nth-child(4) { left: 9px; width: 4px; height: 4px; animation-delay: -10s; animation-duration: 16s; }
+.bubble-stream i:nth-child(5) { left: 28px; width: 8px; height: 8px; animation-delay: -13s; animation-duration: 21s; }
+.plankton-drift { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(152, 255, 222, .72) 0 1px, transparent 1.8px), radial-gradient(circle, rgba(116, 218, 227, .52) 0 1px, transparent 2px); background-position: 8px 7px, 42px 33px; background-size: 83px 97px, 127px 119px; opacity: .14; animation: plankton-float 21s ease-in-out infinite alternate; }
+.plankton-drift-two { background-position: 55px 11px, 6px 73px; background-size: 109px 121px, 151px 137px; opacity: .09; animation-duration: 29s; animation-direction: alternate-reverse; }
+.distant-school { position: absolute; top: 44%; left: 68%; width: clamp(120px, 20vw, 260px); opacity: .18; animation: school-drift 32s linear infinite alternate; }
+.sunken-relic { position: absolute; right: 13%; bottom: -12px; width: clamp(55px, 8vw, 110px); color: rgba(166, 185, 163, .25); opacity: .45; transform: rotate(-12deg); }
+
+.reef-flora-layer { z-index: 2; display: none; }
+body[data-reef-zone="true"] .reef-flora-layer { display: block; }
+.reef-flora-edge { position: absolute; bottom: 0; width: clamp(90px, 15vw, 220px); height: 100%; color: #46a891; transform-origin: 50% 100%; animation: reef-sway 7s ease-in-out infinite alternate; }
+.reef-flora-left { left: 0; }
+.reef-flora-right { right: 0; transform: scaleX(-1); animation-name: reef-sway-right; animation-delay: -3s; }
+.flora-rock { fill: rgba(12, 45, 54, .62); stroke: rgba(109, 191, 170, .22); stroke-width: 3; }
+.kelp-stem { fill: none; stroke: #387c68; stroke-width: 5; stroke-linecap: round; }
+.kelp-leaf { fill: #2f9a7c; stroke: #68c59d; stroke-width: 2; }
+.coral-branch { fill: none; stroke: #ee856f; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(243, 128, 120, .25)); }
+.brain-coral { fill: rgba(224, 135, 120, .72); stroke: #f3a18a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(244, 154, 126, .26)); }
+.sea-grass { fill: none; stroke: #72c59b; stroke-width: 5; stroke-linecap: round; }
+.sponge-tubes { fill: none; stroke: #dcaa69; stroke-width: 9; stroke-linecap: round; }
+.anemone { color: #a4e985; fill: #96e48a; filter: drop-shadow(0 0 9px rgba(143, 251, 148, .48)); animation: anemone-pulse 2.8s ease-in-out infinite alternate; }
+
+.trench-walls { z-index: 5; display: block; }
+body[data-trench-zone="open"] .trench-walls { display: none; }
+.trench-wall { position: absolute; top: 0; width: var(--trench-wall-width, 0vw); height: 100%; filter: drop-shadow(0 0 24px rgba(0, 0, 0, .6)); transition: width 1.2s cubic-bezier(.2, .7, .2, 1); }
+.trench-wall-left { left: 0; }
+.trench-wall-right { right: 0; transform: scaleX(-1); }
+body[data-trench-zone="8"] .trench-wall { opacity: .83; }
+body[data-trench-zone="14"] .trench-wall,
+body[data-trench-zone="20"] .trench-wall,
+body[data-trench-zone="26"] .trench-wall { opacity: .96; }
+
+.volcanic-floor { z-index: 4; top: auto; height: clamp(220px, 39vh, 440px); opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+body[data-volcanic="true"] .volcanic-floor { opacity: 1; transform: translateY(0); }
+.volcanic-floor > svg { position: absolute; bottom: 0; width: 100%; height: 100%; }
+.black-smoker { transform-origin: 50% 100%; animation: vent-rumble 3.4s ease-in-out infinite alternate; }
+.smoker-right { animation-delay: -1.7s; }
+.mineral-plume { position: absolute; bottom: 28%; display: flex; width: 60px; height: 130px; align-items: flex-end; justify-content: center; }
+.plume-left { left: 25.8%; }
+.plume-right { right: 27.1%; height: 110px; }
+.mineral-plume i { position: absolute; bottom: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(41, 46, 54, .76); filter: blur(7px); animation: mineral-rise 5s ease-out infinite; }
+.mineral-plume i:nth-child(2) { animation-delay: -1.2s; }
+.mineral-plume i:nth-child(3) { animation-delay: -2.4s; }
+.mineral-plume i:nth-child(4) { animation-delay: -3.1s; }
+.mineral-plume i:nth-child(5) { animation-delay: -4s; }
+.mineral-plume i:nth-child(6) { animation-delay: -2s; }
+.magma-embers { position: absolute; right: 10%; bottom: 8%; left: 8%; height: 55%; }
+.magma-embers i { position: absolute; bottom: 0; left: calc(var(--ember-index, 0) * 13%); width: 4px; height: 4px; border-radius: 50%; background: #ff9a4c; box-shadow: 0 0 12px 4px rgba(255, 105, 38, .68); animation: ember-rise 3.4s ease-out infinite; }
+.magma-embers i:nth-child(2) { left: 21%; animation-delay: -1.3s; }
+.magma-embers i:nth-child(3) { left: 38%; animation-delay: -2.2s; }
+.magma-embers i:nth-child(4) { left: 56%; animation-delay: -.6s; }
+.magma-embers i:nth-child(5) { left: 72%; animation-delay: -1.8s; }
+.magma-embers i:nth-child(6) { left: 88%; animation-delay: -2.7s; }
+.magma-embers i:nth-child(7) { left: 47%; animation-delay: -3s; }
+
+.chain-barrier { position: fixed; z-index: 1; top: 43vh; left: 0; width: 100vw; height: 150px; opacity: 0; pointer-events: none; transform: translateY(-50%) scaleY(.65); transition: opacity .24s ease, transform .34s cubic-bezier(.2, .8, .2, 1); }
+.chain-barrier.is-active { opacity: 1; transform: translateY(-50%) scaleY(1); }
+.chain-barrier.is-shattered { opacity: 0; transform: translateY(-50%) scaleY(.15); transition-duration: .5s; }
+.chain-span-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chain-center-lock { position: absolute; top: 50%; left: 50%; width: clamp(120px, 15vw, 220px); height: 150px; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .7)); transform: translate(-50%, -50%); }
+.chain-lock-shackle { fill: none; stroke: #c1cbb4; stroke-width: 17; stroke-linecap: round; }
+.chain-lock-body { fill: #455354; stroke: #c5c6a9; stroke-width: 7; }
+.chain-lock-rivet { fill: none; stroke: #d3d4b8; stroke-width: 8; stroke-linecap: round; }
+.chain-lock-glow { fill: #8dffe1; filter: drop-shadow(0 0 15px #65ffe5); animation: lure-pulse 1.6s ease-in-out infinite; }
+.chain-lock-key { fill: #18262b; }
+.chain-barrier.is-active .chain-center-lock { animation: barrier-lock-pulse 1.4s ease-in-out infinite alternate; }
+.chain-barrier.is-shattered .chain-span-art { opacity: 0; }
+.chain-debris-layer { z-index: 17; }
+.chain-debris { position: absolute; width: 28px; height: 17px; border: 6px solid #aeb9a3; border-radius: 50%; box-shadow: inset 0 0 4px #232b2c, 0 0 9px rgba(179, 231, 207, .35); animation: chain-link-sink 1.3s cubic-bezier(.12, .64, .3, 1) forwards; }
+.barrier-shockwave { z-index: 15; width: 10px; height: 10px; inset: 50% auto auto 50%; border: 5px solid rgba(149, 255, 229, .86); border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); }
+.barrier-shockwave.is-active { animation: barrier-shockwave 1s cubic-bezier(.1, .6, .18, 1) both; }
+.lock-inscription { width: fit-content; margin: -12px 0 20px; padding: 8px 12px; border: 1px solid rgba(221, 193, 124, .34); border-radius: 12px; background: rgba(65, 53, 31, .26); color: #f0d99c; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; box-shadow: 0 0 20px rgba(255, 202, 111, .08); }
+.lock-strike-button { min-height: 36px; margin-top: 9px; padding: 7px 12px; border: 1px solid rgba(240, 126, 101, .6); border-radius: 999px; background: rgba(111, 40, 42, .24); color: #ffd2be; cursor: pointer; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.lock-strike-button:hover { background: rgba(167, 55, 51, .42); box-shadow: 0 0 17px rgba(255, 113, 79, .2); }
+.iron-lock.strike-1::after { position: absolute; inset: 5%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 177, 82, .9) 0 2px, transparent 3px); content: ""; opacity: .9; animation: lock-sparks .48s ease-out both; }
+body.is-depth-locked { overscroll-behavior: none; }
+
+.career-clam { width: 126px; margin: 0; padding: 4px; }
+.career-clam svg { width: 104px; filter: drop-shadow(0 0 15px rgba(159, 249, 218, .24)); }
+.career-clam .chest-caption { margin-top: -1px; }
+.career-clam.is-unlocking { animation: clam-resonate 1.2s ease-in-out infinite; }
+.career-clam.is-open .clam-top { transform: translateY(-13px) rotate(-17deg); transform-origin: 50% 100%; fill: #d5a88c; }
+.career-clam.is-open .clam-bottom { fill: #b58b87; }
+.career-clam.is-open .clam-pearl { opacity: 1; }
+.career-record-panel { position: fixed; z-index: 42; top: calc(var(--header-height) + 18px); left: 50%; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - var(--header-height) - 36px); overflow: auto; padding: clamp(20px, 4vw, 42px); border: 1px solid rgba(192, 255, 222, .65); border-radius: 30px 20px 34px 18px; background: radial-gradient(ellipse at 50% 0, rgba(110, 228, 184, .2), transparent 60%), linear-gradient(145deg, rgba(7, 37, 51, .99), rgba(4, 12, 28, .99)); box-shadow: 0 30px 110px rgba(0, 0, 0, .72), 0 0 65px rgba(95, 235, 194, .18); color: #e8f4e9; transform: translateX(-50%); overscroll-behavior: contain; }
+.career-record-panel.is-revealed { animation: dossier-unfurl .72s cubic-bezier(.16, .88, .22, 1) both; }
+.career-record-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(198, 243, 219, .22); color: #aaf1d1; font-family: var(--mono); font-size: 8px; letter-spacing: .14em; }
+.career-record-panel > header button { flex: 0 0 auto; min-height: 38px; padding: 8px 12px; border: 1px solid rgba(195, 239, 215, .45); border-radius: 999px; background: rgba(7, 34, 45, .8); color: #e4f6df; cursor: pointer; font-family: var(--mono); font-size: 8px; }
+.career-record-panel h2 { margin: 22px 0 13px; color: #f7f1cf; font-family: var(--display); font-size: clamp(24px, 4vw, 38px); }
+.career-record-panel p { margin: 0; color: #d4e5d8; font-size: 14px; line-height: 1.9; }
+.career-record-panel strong { color: #c5f3d9; }
+
+.creature-button.is-physics-controlled { animation: none !important; }
+.creature-button.is-recoiling { animation: fish-recoil .34s ease-out !important; }
+.collision-impact { position: fixed; z-index: 48; width: 1px; height: 1px; pointer-events: none; }
+.collision-flash { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; border: 2px solid rgba(255, 250, 188, .94); border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 190, .78), rgba(110, 255, 229, .18) 45%, transparent 72%); box-shadow: 0 0 23px 10px rgba(155, 255, 231, .45); animation: collision-flash .42s ease-out both; }
+.collision-star { position: absolute; top: 0; left: 0; color: #fff3a7; font-size: 15px; text-shadow: 0 0 9px #fff3a7, 0 0 18px #65ffe2; animation: collision-star-pop .56s cubic-bezier(.12, .7, .2, 1) both; }
+
+@keyframes bubble-rise { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.5); } 12% { opacity: .8; } 90% { opacity: .42; } 100% { opacity: 0; transform: translate3d(25px, -100vh, 0) scale(1.35); } }
+@keyframes plankton-float { from { transform: translate3d(-10px, 12px, 0); } to { transform: translate3d(14px, -18px, 0); } }
+@keyframes school-drift { from { transform: translate3d(10vw, -12px, 0); } to { transform: translate3d(-26vw, 20px, 0); } }
+@keyframes reef-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.5deg); } }
+@keyframes reef-sway-right { from { transform: scaleX(-1) rotate(-1.6deg); } to { transform: scaleX(-1) rotate(1.5deg); } }
+@keyframes anemone-pulse { from { opacity: .65; } to { opacity: 1; filter: drop-shadow(0 0 17px rgba(143, 251, 148, .72)); } }
+@keyframes vent-rumble { from { transform: translateX(-2px) scaleY(.98); } to { transform: translateX(2px) scaleY(1.02); } }
+@keyframes mineral-rise { 0% { opacity: 0; transform: translate(0, 0) scale(.55); } 15% { opacity: .55; } 100% { opacity: 0; transform: translate(17px, -130px) scale(2.4); } }
+@keyframes ember-rise { 0% { opacity: .9; transform: translateY(0) scale(.8); } 100% { opacity: 0; transform: translateY(-150px) scale(.25); } }
+@keyframes barrier-lock-pulse { from { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .7)) drop-shadow(0 0 8px rgba(103, 255, 221, .35)); } to { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .7)) drop-shadow(0 0 28px rgba(103, 255, 221, .8)); } }
+@keyframes chain-link-sink { 0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); } 100% { opacity: 0; transform: translate(var(--debris-x), var(--debris-y)) rotate(var(--debris-rotate)) scale(.5); } }
+@keyframes barrier-shockwave { 0% { width: 10px; height: 10px; opacity: .95; border-width: 6px; } 100% { width: max(180vw, 180vh); height: max(180vw, 180vh); opacity: 0; border-width: 1px; } }
+@keyframes lock-sparks { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes clam-resonate { 0%, 100% { filter: drop-shadow(0 0 5px rgba(166, 255, 217, .2)); } 50% { filter: drop-shadow(0 0 24px rgba(255, 230, 143, .9)); transform: translateY(-4px) scale(1.04); } }
+@keyframes fish-recoil { 0%, 100% { transform: translateX(0) rotate(0); } 35% { transform: translateX(-6px) rotate(-6deg); } 68% { transform: translateX(3px) rotate(3deg); } }
+@keyframes collision-flash { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7); } }
+@keyframes collision-star-pop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0); } 22% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--star-x)), calc(-50% + var(--star-y))) scale(.45) rotate(180deg); } }
+
+@media (max-width: 680px) {
+  .chain-barrier { top: 40vh; height: 100px; }
+  .chain-center-lock { height: 115px; }
+  .career-clam { width: 92px; }
+  .career-clam svg { width: 78px; }
+  .depth-hud { right: auto; left: 10px; }
+  .career-record-panel { top: calc(var(--header-height) + 8px); width: calc(100vw - 18px); max-height: calc(100dvh - var(--header-height) - 18px); padding: 18px; }
+  .career-record-panel > header { align-items: flex-start; }
+  .career-record-panel > header button { max-width: 152px; font-size: 7px; }
+  .career-record-panel p { font-size: 12px; }
+  .reef-flora-edge { width: clamp(70px, 15vw, 110px); }
+  .volcanic-floor { height: 30vh; min-height: 190px; }
+  .lock-inscription { font-size: 7px; }
+}
+
+@media (max-width: 390px) {
+  .depth-hud { right: auto; left: 7px; width: min(190px, calc(100vw - 14px)); }
+}

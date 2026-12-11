@@ -202,3 +202,20 @@ img, svg { max-width: 100%; }
 
 @keyframes hud-pop-out { 0% { opacity: 0; transform: translateY(-10px) scale(.94); filter: blur(7px); } 62% { opacity: 1; transform: translateY(2px) scale(1.025); filter: blur(0); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes coin-count-pop { 0% { transform: scale(1); } 38% { transform: scale(1.18) rotate(-2deg); } 72% { transform: scale(.96) rotate(1deg); } 100% { transform: scale(1); } }
+
+.header-utilities { position: fixed; z-index: 24; top: calc(var(--header-height) + 10px); right: clamp(14px, 3vw, 44px); }
+.depth-hud { top: auto; right: auto; bottom: clamp(14px, 3vh, 30px); left: clamp(14px, 3vw, 44px); z-index: 18; }
+.hud-wallet { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(221, 246, 232, .15); }
+.hud-wallet-label { color: #c1d9ce; font-family: var(--mono); font-size: 7px; letter-spacing: .1em; }
+.hud-depth { margin-top: 10px; }
+.hud-zone { margin-bottom: 0; }
+.depth-hud.is-link-open .hud-depth { margin-top: 10px; }
+
+@media (max-width: 680px) {
+  .header-utilities { top: calc(var(--header-height) + 8px); right: 9px; }
+  .depth-hud { top: auto; right: auto; bottom: 10px; left: 10px; width: min(205px, calc(100vw - 20px)); }
+}
+
+@media (max-width: 390px) {
+  .depth-hud { left: 7px; width: min(190px, calc(100vw - 14px)); }
+}

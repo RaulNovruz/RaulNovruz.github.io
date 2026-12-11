@@ -12,19 +12,30 @@
   const lockMessage = document.getElementById("lock-message");
   const strikeIndicators = [...document.querySelectorAll("#lock-strikes i")];
   const lockChest = document.querySelector(".lock-chest");
+  const chainBarrier = document.getElementById("chain-barrier");
+  const chainDebris = document.getElementById("chain-debris-layer");
+  const barrierShockwave = document.getElementById("barrier-shockwave");
+  const lockStrikeButton = document.getElementById("lock-strike-button");
   const chestGlare = document.querySelector(".chest-glare-burst");
   const submarineLink = document.getElementById("submarine-link-toggle");
   const submarineDetails = document.getElementById("submarine-link-details");
   const submarineLinkState = document.getElementById("submarine-link-state");
   const gateState = { mode: "AND", a: false, b: false };
+  let lastDepth = Number(document.getElementById("depth-value")?.textContent.replace(/\D/g, "")) || 0;
   let strikes = 0;
   let lockUnlocked = false;
+  try {
+    lockUnlocked = window.localStorage.getItem("shore-descent-lock-breached") === "true";
+  } catch (error) {
+    console.warn("Could not read the saved depth barrier state.", error);
+  }
   let toastTimer = 0;
   let sonarTimer = 0;
   let navigationTimer = 0;
   let activeProjectPanel = null;
   let activeProjectChest = null;
-  let releaseChestScroll = null;
+  let releaseDepthScroll = null;
+  let depthLockTarget = null;
   const soundEngine = window.OceanSoundEngine;
 
   function playSound(name, options) {
@@ -84,32 +95,75 @@
     }
   }
 
-  function lockPageForChest() {
-    const scrollY = window.scrollY;
-    const body = document.body;
+  function getDepthScrollY(element) {
+    const section = element?.closest(".depth-section") || document.getElementById("lock");
+    return Math.max(0, (section?.getBoundingClientRect().top || 0) + window.scrollY);
+  }
+
+  function acquireDepthLock(targetY, allowAscend) {
+    if (releaseDepthScroll) return releaseDepthScroll;
     const root = document.documentElement;
-    const previous = {
-      bodyPosition: body.style.position,
-      bodyTop: body.style.top,
-      bodyWidth: body.style.width,
-      bodyOverflow: body.style.overflow,
-      rootOverflow: root.style.overflow
+    const previousScrollBehavior = root.style.scrollBehavior;
+    depthLockTarget = Math.round(targetY);
+    root.style.scrollBehavior = "auto";
+    document.body.classList.add("is-depth-locked");
+
+    const targetIsPanel = (target) => Boolean(target?.closest(".project-panel-content, .career-record-panel"));
+    let lastTouchY = null;
+    const trackTouchStart = (event) => {
+      if (event.touches.length) lastTouchY = event.touches[0].clientY;
     };
-    body.classList.add("is-chest-opening");
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.width = "100%";
-    body.style.overflow = "hidden";
-    root.style.overflow = "hidden";
-    return () => {
-      body.classList.remove("is-chest-opening", "is-chest-shaking");
-      body.style.position = previous.bodyPosition;
-      body.style.top = previous.bodyTop;
-      body.style.width = previous.bodyWidth;
-      body.style.overflow = previous.bodyOverflow;
-      root.style.overflow = previous.rootOverflow;
-      window.scrollTo(0, scrollY);
+    const resetTouch = () => { lastTouchY = null; };
+    const preventScrollInput = (event) => {
+      if (targetIsPanel(event.target)) return;
+      if (allowAscend) {
+        if (event.type === "wheel" && event.deltaY < 0) return;
+        if (event.type === "touchmove" && event.touches.length) {
+          const touchY = event.touches[0].clientY;
+          const movingUpPage = lastTouchY !== null && touchY > lastTouchY;
+          lastTouchY = touchY;
+          if (movingUpPage) return;
+        }
+      }
+      event.preventDefault();
     };
+    const preventPageKeys = (event) => {
+      const scrollKey = allowAscend
+        ? ["ArrowDown", "PageDown", "End", " "].includes(event.key)
+        : ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key);
+      const activeControl = event.target.closest("button, input, textarea, select, a");
+      if (scrollKey && !activeControl && !targetIsPanel(event.target)) event.preventDefault();
+    };
+    const clampScroll = () => {
+      if (allowAscend ? window.scrollY > depthLockTarget : Math.abs(window.scrollY - depthLockTarget) > 1) {
+        window.scrollTo(0, depthLockTarget);
+      }
+    };
+    window.addEventListener("wheel", preventScrollInput, { passive: false });
+    window.addEventListener("touchstart", trackTouchStart, { passive: true });
+    window.addEventListener("touchmove", preventScrollInput, { passive: false });
+    window.addEventListener("touchend", resetTouch, { passive: true });
+    document.addEventListener("keydown", preventPageKeys);
+    window.addEventListener("scroll", clampScroll, { passive: true });
+    if (!allowAscend || window.scrollY > depthLockTarget) window.scrollTo(0, depthLockTarget);
+
+    let released = false;
+    const release = () => {
+      if (released) return;
+      released = true;
+      window.removeEventListener("wheel", preventScrollInput);
+      window.removeEventListener("touchstart", trackTouchStart);
+      window.removeEventListener("touchmove", preventScrollInput);
+      window.removeEventListener("touchend", resetTouch);
+      document.removeEventListener("keydown", preventPageKeys);
+      window.removeEventListener("scroll", clampScroll);
+      root.style.scrollBehavior = previousScrollBehavior;
+      document.body.classList.remove("is-depth-locked");
+      depthLockTarget = null;
+      if (releaseDepthScroll === release) releaseDepthScroll = null;
+    };
+    releaseDepthScroll = release;
+    return release;
   }
 
   function showToast(message) {
@@ -147,13 +201,14 @@
     layout.classList.add("has-open-project");
     panel.classList.add("is-docked");
     panel.hidden = false;
+    playSound("panel-open");
     panel.querySelectorAll("iframe[data-video-src]").forEach((frame) => {
       if (frame.dataset.videoLoaded === "true") return;
       frame.src = frame.dataset.videoSrc;
       frame.dataset.videoLoaded = "true";
     });
     chest.setAttribute("aria-expanded", "true");
-    panel.querySelector("[data-panel-minimize]")?.focus();
+    panel.querySelector("[data-panel-minimize]")?.focus({ preventScroll: true });
   }
 
   function stopProjectVideo(panel) {
@@ -170,9 +225,26 @@
     activeProjectPanel.classList.remove("is-docked");
     activeProjectChest?.setAttribute("aria-expanded", "false");
     activeProjectChest?.closest(".project-chest-layout")?.classList.remove("has-open-project");
-    activeProjectChest?.focus();
+    activeProjectChest?.focus({ preventScroll: true });
     activeProjectPanel = null;
     activeProjectChest = null;
+    releaseDepthScroll?.();
+    document.body.classList.remove("is-chest-shaking");
+    playSound("panel-close");
+  }
+
+  function closeCareerPanel(panel) {
+    if (!panel) return;
+    panel.hidden = true;
+    panel.classList.remove("is-revealed");
+    const trigger = document.querySelector(`[data-unlock-depth="${panel.dataset.unlockContent}"]`);
+    if (trigger) {
+      trigger.disabled = false;
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.focus({ preventScroll: true });
+    }
+    releaseDepthScroll?.();
+    playSound("panel-close");
   }
 
   function burstChestGlare(button) {
@@ -190,13 +262,15 @@
     const depth = button.dataset.projectDepth;
     if (!depth) return;
     if (button.dataset.projectUnlocked === "true") {
+      acquireDepthLock(getDepthScrollY(button));
       showProjectPanel(depth);
       return;
     }
     if (button.dataset.projectUnlockStarted === "true") return;
     button.dataset.projectUnlockStarted = "true";
+    button.dataset.hasTriggered = "true";
     playSound("chest");
-    releaseChestScroll = lockPageForChest();
+    acquireDepthLock(getDepthScrollY(button));
     button.disabled = true;
     button.classList.add("is-unlocking");
     const delay = reducedMotion ? 30 : 1400;
@@ -217,14 +291,12 @@
       window.setTimeout(() => {
         button.classList.remove("is-shaking", "is-bursting");
         showProjectPanel(depth);
-        releaseChestScroll?.();
-        releaseChestScroll = null;
       }, reducedMotion ? 30 : 760);
     }, delay);
   }
 
   function openTreasure(button) {
-    playSound("chest");
+    if (button !== lockChest) playSound("chest");
     button.classList.remove("is-unlocking");
     button.classList.add("is-open");
     button.setAttribute("aria-expanded", "true");
@@ -249,40 +321,103 @@
   }
 
   function unlockCareerRecord(button) {
-    if (button.dataset.unlockStarted === "true") return;
+    if (button.dataset.unlockStarted === "true") {
+      const existingPanel = document.querySelector(`[data-unlock-content="${button.dataset.unlockDepth}"]`);
+      if (existingPanel?.hidden) {
+        acquireDepthLock(getDepthScrollY(button));
+        existingPanel.hidden = false;
+        existingPanel.classList.remove("is-revealed");
+        void existingPanel.offsetWidth;
+        existingPanel.classList.add("is-revealed");
+        existingPanel.querySelector("[data-career-close]")?.focus({ preventScroll: true });
+        playSound("panel-open");
+      }
+      return;
+    }
     button.dataset.unlockStarted = "true";
+    button.dataset.hasTriggered = "true";
+    acquireDepthLock(getDepthScrollY(button));
     button.classList.add("is-unlocking");
     const status = button.closest(".career-relic")?.querySelector(".relic-status");
     if (status) status.textContent = "DEPTH REACHED · CHEST RESONATING";
     const delay = reducedMotion ? 30 : 1600;
     window.setTimeout(() => {
       openTreasure(button);
-      showToast(`Career record unlocked at ${Number(button.dataset.unlockDepth).toLocaleString()}m.`);
+      const panel = document.querySelector(`[data-unlock-content="${button.dataset.unlockDepth}"]`);
+      panel?.querySelector("[data-career-close]")?.focus({ preventScroll: true });
+      if (panel) {
+        panel.classList.add("is-revealed");
+        playSound("panel-open");
+      }
     }, delay);
   }
 
+  function emitChainDebris() {
+    if (!chainDebris || reducedMotion) return;
+    chainDebris.replaceChildren();
+    for (let index = 0; index < 34; index += 1) {
+      const link = document.createElement("span");
+      link.className = "chain-debris";
+      link.style.left = `${Math.random() * 100}%`;
+      link.style.top = `${38 + Math.random() * 22}%`;
+      link.style.setProperty("--debris-x", `${(Math.random() - 0.5) * 520}px`);
+      link.style.setProperty("--debris-y", `${90 + Math.random() * 340}px`);
+      link.style.setProperty("--debris-rotate", `${Math.random() * 720 - 360}deg`);
+      chainDebris.append(link);
+      link.addEventListener("animationend", () => link.remove(), { once: true });
+    }
+  }
+
+  function breachLock(message) {
+    if (lockUnlocked) return;
+    lockUnlocked = true;
+    try {
+      window.localStorage.setItem("shore-descent-lock-breached", "true");
+    } catch (error) {
+      console.warn("Could not save the depth barrier state in this browser.", error);
+    }
+    lock.classList.add("is-broken");
+    chainBarrier?.classList.add("is-shattered");
+    const codeInput = document.getElementById("lock-code");
+    if (codeInput) codeInput.disabled = true;
+    if (lockForm?.querySelector('[type="submit"]')) lockForm.querySelector('[type="submit"]').disabled = true;
+    if (lockStrikeButton) lockStrikeButton.disabled = true;
+    emitChainDebris();
+    barrierShockwave?.classList.remove("is-active");
+    if (barrierShockwave && !reducedMotion) {
+      void barrierShockwave.offsetWidth;
+      barrierShockwave.classList.add("is-active");
+      window.setTimeout(() => barrierShockwave.classList.remove("is-active"), 1100);
+    }
+    document.body.classList.add("is-chest-shaking");
+    window.setTimeout(() => document.body.classList.remove("is-chest-shaking"), reducedMotion ? 30 : 720);
+    playSound("breach");
+    lockMessage.textContent = message;
+    openTreasure(lockChest);
+    releaseDepthScroll?.();
+    showToast("The kilometer chain has shattered. Descent unlocked.");
+  }
+
   function strikeLock() {
+    if (lockUnlocked) return;
     strikes += 1;
-    playSound("lock");
+    if (strikes === 1) playSound("strike");
     strikeIndicators.forEach((indicator, index) => indicator.classList.toggle("is-struck", index < strikes));
-    const lockLabel = `${strikes} of 4 strikes`;
+    const lockLabel = `${strikes} of 2 strikes`;
     const strikeList = document.getElementById("lock-strikes");
     if (strikeList) strikeList.setAttribute("aria-label", lockLabel);
-    lock.classList.remove("is-striking", "strike-2", "strike-3");
+    lock.classList.remove("is-striking", "strike-1");
     void lock.offsetWidth;
     lock.classList.add("is-striking");
-    if (strikes > 1) lock.classList.add(`strike-${strikes}`);
+    lock.classList.add(`strike-${strikes}`);
+    if (lockStrikeButton) lockStrikeButton.textContent = strikes === 1 ? "STRIKE LOCK · 1 REMAINS" : "LOCK SHATTERED";
 
-    if (strikes >= 4) {
-      lock.classList.add("is-broken");
-      lockUnlocked = true;
-      lockMessage.textContent = "Fourth strike. The shackle gives way; the archive is open.";
-      openTreasure(lockChest);
-      showToast("The four-strike lock broke open. The archive is yours.");
+    if (strikes >= 2) {
+      breachLock("Second strike. The lock and full-width chain shatter; descent is unlocked.");
       return;
     }
 
-    lockMessage.textContent = `Wrong code. Strike ${strikes} of 4; ${4 - strikes} ${4 - strikes === 1 ? "strike" : "strikes"} remain.`;
+    lockMessage.textContent = "Strike one. The lock overheats and fractures; one strike remains.";
   }
 
   const gateSimulator = document.querySelector(".project-gate-simulator");
@@ -341,6 +476,7 @@
 
     gateSimulator.querySelectorAll("[data-sim-gate]").forEach((button) => {
       button.addEventListener("click", () => {
+        playSound("gate");
         gateState.mode = button.dataset.simGate;
         if (gateState.mode === "NOT") gateState.b = false;
         updateGateSimulator();
@@ -349,6 +485,7 @@
     gateSimulator.querySelectorAll("[data-sim-input]").forEach((button) => {
       button.addEventListener("click", () => {
         if (button.disabled) return;
+        playSound("gate");
         const input = button.dataset.simInput;
         gateState[input] = !gateState[input];
         updateGateSimulator();
@@ -371,7 +508,10 @@
     button.addEventListener("click", minimizeProjectPanel);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && activeProjectPanel) minimizeProjectPanel();
+    if (event.key !== "Escape") return;
+    if (activeProjectPanel) minimizeProjectPanel();
+    const activeCareerPanel = document.querySelector(".career-record-panel:not([hidden])");
+    if (activeCareerPanel) closeCareerPanel(activeCareerPanel);
   });
 
   submarineLink?.addEventListener("click", () => {
@@ -389,43 +529,61 @@
     lockForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const codeInput = document.getElementById("lock-code");
-      if (lockUnlocked || strikes >= 4) return;
-      if (codeInput.value === "1101") {
-        lockUnlocked = true;
-        lock.classList.add("is-broken");
-        lockMessage.textContent = "Correct course code. The shackle releases.";
-        openTreasure(lockChest);
-        showToast("Code accepted. The archive is open.");
+      if (lockUnlocked) return;
+      if (codeInput.value.trim() === "26" || codeInput.value.trim() === "1101") {
+        playSound("lock");
+        breachLock("Correct code. The shackle releases and the chain parts.");
         return;
       }
 
+      playSound("error");
       strikeLock();
       codeInput.value = "";
-      codeInput.focus();
+      codeInput.focus({ preventScroll: true });
     });
   }
+  lockStrikeButton?.addEventListener("click", strikeLock);
+  document.getElementById("lock-code")?.addEventListener("keydown", (event) => {
+    if (/^\d$/.test(event.key)) playSound("keypad");
+  });
 
   document.addEventListener("ocean:depth", (event) => {
     const depth = event.detail?.depth;
     if (!Number.isFinite(depth)) return;
+    const previousDepth = lastDepth;
+    const descending = depth > previousDepth;
+    if (depth >= 1000 && !lockUnlocked) {
+      chainBarrier?.classList.add("is-active");
+      if (!releaseDepthScroll) releaseDepthScroll = acquireDepthLock(getDepthScrollY(lock), true);
+    } else if (depth < 1000 && !lockUnlocked) {
+      chainBarrier?.classList.remove("is-active");
+    }
     const openingChest = document.querySelector('[data-project-depth][data-project-unlock-started="true"]:not([data-project-unlocked="true"])');
-    if (!activeProjectPanel && !releaseChestScroll && !openingChest) {
+    if (descending && !activeProjectPanel && !releaseDepthScroll && !openingChest) {
       const nextChest = [...document.querySelectorAll("[data-project-depth]")]
-        .find((button) => depth >= Number(button.dataset.projectDepth) && button.dataset.projectUnlocked !== "true");
+        .find((button) => previousDepth < Number(button.dataset.projectDepth) &&
+          depth >= Number(button.dataset.projectDepth) &&
+          button.dataset.projectUnlocked !== "true" && button.dataset.hasTriggered !== "true");
       if (nextChest) unlockProjectChest(nextChest);
     }
-    document.querySelectorAll("[data-unlock-depth]").forEach((button) => {
-      if (depth >= Number(button.dataset.unlockDepth)) unlockCareerRecord(button);
-    });
+    if (descending && !releaseDepthScroll) {
+      const nextCareerRecord = [...document.querySelectorAll("[data-unlock-depth]")]
+        .find((button) => previousDepth < Number(button.dataset.unlockDepth) &&
+          depth >= Number(button.dataset.unlockDepth) &&
+          button.dataset.hasTriggered !== "true");
+      if (nextCareerRecord) unlockCareerRecord(nextCareerRecord);
+    }
+    lastDepth = depth;
   });
 
   document.addEventListener("click", (event) => {
     const treasure = event.target.closest("[data-treasure]");
     if (treasure) {
+      if (treasure.matches("[data-project-depth]")) return;
       if (treasure === lockChest && !lockUnlocked) {
-        showToast("The lockbox is sealed. Solve the four-digit course-code challenge first.");
+        showToast("The lockbox is sealed. Enter code 26 or 1101, or strike twice.");
       } else if (treasure.dataset.unlockDepth && treasure.dataset.unlockStarted !== "true") {
-        showToast(`This career chest unlocks at ${Number(treasure.dataset.unlockDepth).toLocaleString()}m.`);
+        unlockCareerRecord(treasure);
       } else if (!treasure.classList.contains("is-open")) {
         playSound(treasure.classList.contains("clam-trigger") ? "clam" : "chest");
         treasure.classList.add("is-open");
@@ -436,6 +594,10 @@
           showToast("A pearl from the shelf.");
         }
       }
+    }
+    if (event.target.closest("[data-career-close]")) {
+      const panel = event.target.closest(".career-record-panel");
+      if (panel) closeCareerPanel(panel);
     }
 
     const link = event.target.closest("a[data-anchor-nav]");
@@ -521,8 +683,22 @@
     activateSonar(event);
   });
   document.addEventListener("click", (event) => {
-    const control = event.target.closest(".mini-sub-trigger, [data-sim-gate], [data-sim-input], [data-panel-minimize]");
-    if (control) playSound("bubble");
+    if (event.target.closest(".mini-sub-trigger")) playSound("toggle");
+  });
+
+  let lastHoverControl = null;
+  document.addEventListener("pointerover", (event) => {
+    const control = event.target.closest("button, a");
+    if (!control || control.contains(event.relatedTarget) || control === lastHoverControl || control.disabled) return;
+    lastHoverControl = control;
+    playSound("ui-hover");
+  });
+  document.addEventListener("pointerout", (event) => {
+    const control = event.target.closest("button, a");
+    if (control && control === lastHoverControl && !control.contains(event.relatedTarget)) lastHoverControl = null;
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("button, a")) playSound("ui-click");
   });
 
   document.addEventListener("pointermove", updateSpotlight, { passive: true });

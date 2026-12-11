@@ -13,10 +13,12 @@
   let noiseBuffer = null;
   let beachGain = null;
   let underwaterGain = null;
+  let volcanicGain = null;
   let depth = 0;
   let volume = volumeInput ? Number(volumeInput.value) / 100 : 0.34;
   let muted = false;
   let bubbleTimer = 0;
+  let volcanicHissTimer = 0;
   let lastAmbientMix = null;
 
   function updateToggle() {
@@ -135,17 +137,60 @@
       oscillator.start();
     });
 
+    volcanicGain = audioContext.createGain();
+    volcanicGain.gain.value = 0.0001;
+    volcanicGain.connect(masterGain);
+    const volcanicTone = audioContext.createOscillator();
+    const volcanicToneGain = audioContext.createGain();
+    volcanicTone.type = "sine";
+    volcanicTone.frequency.value = 38;
+    volcanicToneGain.gain.value = 0.035;
+    volcanicTone.connect(volcanicToneGain);
+    volcanicToneGain.connect(volcanicGain);
+    volcanicTone.start();
+    const volcanicNoise = audioContext.createBufferSource();
+    const volcanicFilter = audioContext.createBiquadFilter();
+    const volcanicNoiseGain = audioContext.createGain();
+    volcanicNoise.buffer = noiseBuffer;
+    volcanicNoise.loop = true;
+    volcanicFilter.type = "lowpass";
+    volcanicFilter.frequency.value = 180;
+    volcanicNoiseGain.gain.value = 0.025;
+    volcanicNoise.connect(volcanicFilter);
+    volcanicFilter.connect(volcanicNoiseGain);
+    volcanicNoiseGain.connect(volcanicGain);
+    volcanicNoise.start();
+
     updateAmbientDepth();
   }
 
   function updateAmbientDepth() {
-    if (!context || !beachGain || !underwaterGain) return;
+    if (!context || !beachGain || !underwaterGain || !volcanicGain) return;
     const mix = Math.max(0, Math.min(1, (depth - 80) / 90));
-    if (lastAmbientMix !== null && Math.abs(mix - lastAmbientMix) < 0.015) return;
-    lastAmbientMix = mix;
     const now = context.currentTime;
-    beachGain.gain.setTargetAtTime(mix >= 1 ? 0.0001 : 0.16 * (1 - mix), now, 0.8);
-    underwaterGain.gain.setTargetAtTime(mix <= 0 ? 0.0001 : 0.12 * mix, now, 0.8);
+    if (lastAmbientMix === null || Math.abs(mix - lastAmbientMix) >= 0.015) {
+      lastAmbientMix = mix;
+      beachGain.gain.setTargetAtTime(mix >= 1 ? 0.0001 : 0.16 * (1 - mix), now, 0.8);
+      underwaterGain.gain.setTargetAtTime(mix <= 0 ? 0.0001 : 0.12 * mix, now, 0.8);
+    }
+    const volcanicMix = Math.max(0, Math.min(1, (depth - 4550) / 450));
+    volcanicGain.gain.setTargetAtTime(volcanicMix ? 0.28 * volcanicMix : 0.0001, now, 1.4);
+    if (depth >= 4700 && !volcanicHissTimer) scheduleVolcanicHiss();
+    if (depth < 4700 && volcanicHissTimer) {
+      window.clearTimeout(volcanicHissTimer);
+      volcanicHissTimer = 0;
+    }
+  }
+
+  function scheduleVolcanicHiss() {
+    volcanicHissTimer = window.setTimeout(() => {
+      volcanicHissTimer = 0;
+      if (depth < 4700) return;
+      if (!muted && context && context.state === "running") {
+        makeNoiseBurst(0.75, 0.012, "lowpass", 1250, 360);
+      }
+      scheduleVolcanicHiss();
+    }, 14000 + Math.random() * 11000);
   }
 
   function playBubble() {
@@ -188,7 +233,38 @@
       return;
     }
     const settings = options || {};
-    if (name === "sonar") {
+    if (name === "ui-hover") {
+      makeTone(920, 0.075, 0.012, "sine", 1120);
+    } else if (name === "ui-click") {
+      makeTone(640, 0.09, 0.022, "sine", 430);
+      makeNoiseBurst(0.075, 0.009, "bandpass", 1800, 900);
+    } else if (name === "panel-open") {
+      makeNoiseBurst(0.56, 0.055, "lowpass", 720, 180);
+      makeTone(160, 0.42, 0.025, "sine", 80);
+    } else if (name === "panel-close") {
+      makeNoiseBurst(0.38, 0.04, "lowpass", 340, 90);
+      makeTone(140, 0.32, 0.02, "sine", 220);
+    } else if (name === "keypad") {
+      makeTone(540, 0.085, 0.045, "square", 500);
+    } else if (name === "error") {
+      makeTone(190, 0.24, 0.07, "sawtooth", 82);
+      makeNoiseBurst(0.2, 0.045, "bandpass", 780, 300);
+    } else if (name === "strike") {
+      makeNoiseBurst(0.62, 0.14, "bandpass", 1200, 260);
+      makeTone(118, 0.5, 0.13, "triangle", 56, 0.035);
+      makeTone(690, 0.16, 0.065, "square", 360, 0.12);
+    } else if (name === "breach") {
+      makeNoiseBurst(1.05, 0.24, "lowpass", 2100, 80);
+      makeNoiseBurst(0.68, 0.15, "highpass", 3100, 520, 0.035);
+      makeTone(82, 0.95, 0.19, "sawtooth", 29, 0.02);
+      makeTone(310, 0.6, 0.12, "triangle", 48, 0.08);
+    } else if (name === "bonk") {
+      makeTone(205, 0.16, 0.045, "sine", 88);
+      makeNoiseBurst(0.12, 0.022, "lowpass", 780, 230);
+    } else if (name === "toggle" || name === "gate") {
+      makeNoiseBurst(0.08, 0.025, "highpass", 2100, 800);
+      makeTone(name === "gate" ? 280 : 360, 0.09, 0.025, "triangle", 190);
+    } else if (name === "sonar") {
       makeTone(1200, 0.34, 0.12, "sine", 720);
       makeTone(960, 0.42, 0.035, "sine", 520, 0.12);
     } else if (name === "splash") {

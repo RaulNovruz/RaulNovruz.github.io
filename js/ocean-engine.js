@@ -8,14 +8,114 @@
     return;
   }
 
+  function showCollisionImpact(x, y) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const impact = document.createElement("span");
+    impact.className = "collision-impact";
+    impact.style.left = `${x}px`;
+    impact.style.top = `${y}px`;
+    impact.setAttribute("aria-hidden", "true");
+    const flash = document.createElement("i");
+    flash.className = "collision-flash";
+    impact.append(flash);
+    const starCount = 3 + Math.floor(Math.random() * 3);
+    for (let index = 0; index < starCount; index += 1) {
+      const star = document.createElement("i");
+      star.className = "collision-star";
+      star.textContent = "✦";
+      const angle = (Math.PI * 2 * index) / starCount + Math.random() * 0.3;
+      const distance = 24 + Math.random() * 28;
+      star.style.setProperty("--star-x", `${Math.cos(angle) * distance}px`);
+      star.style.setProperty("--star-y", `${Math.sin(angle) * distance}px`);
+      impact.append(star);
+    }
+    document.body.append(impact);
+    window.setTimeout(() => impact.remove(), 850);
+  }
+
+  function animateCreatures(timestamp) {
+    const delta = Math.min(0.05, lastAnimationTime ? (timestamp - lastAnimationTime) / 1000 : 0);
+    lastAnimationTime = timestamp;
+    const trenchWidth = Number(document.body.dataset.trenchZone) || 0;
+    const wallInset = window.innerWidth * trenchWidth / 100;
+    const obstacles = [...document.querySelectorAll(
+      ".header-utilities, .sound-volume-panel:not([hidden]), .depth-hud, #chain-barrier.is-active, " +
+      ".project-panel:not([hidden]), .career-record-panel:not([hidden]), #marine-fact-card:not([hidden])"
+    )].map((element) => element.getBoundingClientRect())
+      .filter((bounds) => bounds.bottom > 0 && bounds.top < window.innerHeight);
+    if (document.body.classList.contains("is-depth-locked")) {
+      const keypad = document.getElementById("lock-form")?.getBoundingClientRect();
+      if (keypad && keypad.bottom > 0 && keypad.top < window.innerHeight) obstacles.push(keypad);
+    }
+
+    creatureMotions.forEach((motion, button) => {
+      if (!button.isConnected) {
+        creatureMotions.delete(button);
+        return;
+      }
+      if (button.hidden || !delta) return;
+      const field = button.parentElement;
+      const fieldBounds = field.getBoundingClientRect();
+      if (!fieldBounds.width || !fieldBounds.height ||
+          fieldBounds.bottom < 0 || fieldBounds.top > window.innerHeight) return;
+      motion.width = button.offsetWidth || motion.width;
+      motion.height = button.offsetHeight || motion.height;
+      const minX = Math.max(0, wallInset - fieldBounds.left);
+      const maxX = Math.max(minX, Math.min(fieldBounds.width - motion.width,
+        window.innerWidth - wallInset - fieldBounds.left - motion.width));
+      const maxY = Math.max(0, fieldBounds.height - motion.height);
+      motion.x += motion.vx * delta;
+      motion.y += motion.vy * delta;
+      if (motion.x < minX || motion.x > maxX) {
+        motion.x = Math.max(minX, Math.min(maxX, motion.x));
+        motion.vx *= -1;
+      }
+      if (motion.y < 0 || motion.y > maxY) {
+        motion.y = Math.max(0, Math.min(maxY, motion.y));
+        motion.vy *= -1;
+      }
+      button.style.left = `${motion.x}px`;
+      button.style.top = `${motion.y}px`;
+      button.style.setProperty("--swim-direction", motion.vx > 0 ? "1" : "-1");
+
+      const bounds = button.getBoundingClientRect();
+      const obstacle = obstacles.find((rect) =>
+        bounds.left < rect.right && bounds.right > rect.left &&
+        bounds.top < rect.bottom && bounds.bottom > rect.top);
+      if (!obstacle || timestamp < motion.nextBump) return;
+
+      const oldDirection = Math.sign(motion.vx) || 1;
+      motion.vx = -motion.vx;
+      motion.x = Math.max(minX, Math.min(maxX, motion.x - oldDirection * 20));
+      motion.y = Math.max(0, Math.min(maxY, motion.y + (bounds.top < obstacle.top + obstacle.height / 2 ? -4 : 4)));
+      motion.nextBump = timestamp + 450;
+      button.style.left = `${motion.x}px`;
+      button.style.top = `${motion.y}px`;
+      button.style.setProperty("--swim-direction", motion.vx > 0 ? "1" : "-1");
+      button.classList.remove("is-recoiling");
+      void button.offsetWidth;
+      button.classList.add("is-recoiling");
+      window.setTimeout(() => button.classList.remove("is-recoiling"), 360);
+      const impactX = oldDirection > 0 ? obstacle.left : obstacle.right;
+      const impactY = Math.max(obstacle.top + 8, Math.min(obstacle.bottom - 8, bounds.top + bounds.height / 2));
+      showCollisionImpact(impactX, impactY);
+      if (timestamp - lastBonkTime > 360) {
+        window.OceanSoundEngine?.play("bonk");
+        lastBonkTime = timestamp;
+      }
+    });
+    window.requestAnimationFrame(animateCreatures);
+  }
+
   const { species, regions, byId } = catalog;
   const depthStops = [
     [0, [10, 129, 125]], [100, [17, 121, 133]], [200, [22, 111, 130]],
     [400, [29, 94, 122]], [600, [34, 76, 112]], [800, [35, 62, 99]],
-    [1000, [31, 51, 91]], [2000, [16, 29, 57]], [3500, [7, 15, 31]],
+    [1000, [31, 51, 91]], [2000, [16, 29, 57]], [2500, [12, 23, 46]],
+    [3000, [9, 18, 38]], [3500, [7, 15, 31]],
     [4200, [3, 8, 17]], [5000, [1, 3, 8]]
   ];
-  const pageSections = [...document.querySelectorAll("[data-depth]")].sort(
+  const pageSections = [...document.querySelectorAll("main .depth-section[data-depth], main .shoreline-runway[data-depth]")].sort(
     (a, b) => Number(a.dataset.depth) - Number(b.dataset.depth)
   );
   const runway = document.querySelector(".shoreline-runway");
@@ -52,6 +152,9 @@
   let sonarTimer = 0;
   let lastCreature = null;
   let shoreCrabLogged = false;
+  const creatureMotions = new Map();
+  let lastAnimationTime = 0;
+  let lastBonkTime = 0;
 
   try {
     const saved = JSON.parse(window.localStorage.getItem(speciesStorageKey) || "[]");
@@ -158,6 +261,14 @@
           : "Abyssopelagic · Abyss";
     document.documentElement.style.setProperty("--depth-color", interpolateColor(currentDepth));
     document.documentElement.style.setProperty("--sunbeam-opacity", `${Math.min(.62, light / 100 * .62)}`);
+    const trenchWidth = currentDepth < 1000 ? 0
+      : currentDepth < 2000 ? 8
+        : currentDepth < 3000 ? 14
+          : currentDepth < 4000 ? 20 : 26;
+    document.documentElement.style.setProperty("--trench-wall-width", `${trenchWidth}vw`);
+    document.body.dataset.trenchZone = trenchWidth ? String(trenchWidth) : "open";
+    document.body.dataset.reefZone = currentDepth >= 120 && currentDepth < 1000 ? "true" : "false";
+    document.body.dataset.volcanic = currentDepth >= 4700 ? "true" : "false";
     if (depthValue) depthValue.textContent = `${currentDepth.toLocaleString()} m`;
     if (depthKmValue) depthKmValue.textContent = `${(currentDepth / 1000).toFixed(1)} km`;
     if (zoneValue) zoneValue.textContent = zone;
@@ -312,14 +423,11 @@
     const direction = Math.random() < 0.5 ? -1 : 1;
     button.style.left = `${left}%`;
     button.style.top = `${top}%`;
+    button.classList.add("is-physics-controlled");
     button.style.setProperty("--creature-color", animal.color);
     button.style.setProperty("--rank-color", animal.rarityColor === "rainbow" ? "#ffd965" : animal.rarityColor);
     button.style.setProperty("--swim-direction", String(direction));
-    button.style.setProperty("--swim-from", `${direction * -45}px`);
-    button.style.setProperty("--swim-to", `${direction * 55}px`);
-    button.style.setProperty("--swim-rise", `${-8 - Math.random() * 25}px`);
-    button.style.setProperty("--swim-duration", `${8 + Math.random() * 10}s`);
-    button.style.setProperty("--swim-delay", `${-Math.random() * 8}s`);
+    button.style.setProperty("--swim-direction", String(direction));
     button.title = `${animal.name} · ${animal.rarity} · ${animal.reward.toLocaleString()} coins`;
     if (discoveries.has(animal.id)) button.classList.add("is-logged");
     if (isSonar) {
@@ -328,6 +436,22 @@
     }
     button.innerHTML = makeSvg(animal);
     field.append(button);
+    const fieldBounds = field.getBoundingClientRect();
+    const creatureBounds = button.getBoundingClientRect();
+    const x = Math.max(0, (left / 100) * fieldBounds.width - creatureBounds.width / 2);
+    const y = Math.max(0, (top / 100) * fieldBounds.height - creatureBounds.height / 2);
+    button.style.left = `${x}px`;
+    button.style.top = `${y}px`;
+    button.style.animation = "none";
+    creatureMotions.set(button, {
+      x,
+      y,
+      vx: direction * (18 + Math.random() * 24),
+      vy: (Math.random() - 0.5) * 12,
+      width: creatureBounds.width || 80,
+      height: creatureBounds.height || 70,
+      nextBump: 0
+    });
     return button;
   }
 
@@ -417,7 +541,7 @@
   function closeFactCard() {
     if (!factCard || factCard.hidden) return;
     factCard.hidden = true;
-    if (lastCreature?.isConnected) lastCreature.focus();
+    if (lastCreature?.isConnected) lastCreature.focus({ preventScroll: true });
   }
 
   function getNearestField(region) {
@@ -562,6 +686,7 @@
   populateBaselineCreatures();
   updateLoggedSpecies();
   updateHud();
+  window.requestAnimationFrame(animateCreatures);
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
 })();
