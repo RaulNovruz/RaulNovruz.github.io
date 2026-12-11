@@ -209,6 +209,7 @@
     });
     chest.setAttribute("aria-expanded", "true");
     panel.querySelector("[data-panel-minimize]")?.focus({ preventScroll: true });
+    releaseDepthScroll?.();
   }
 
   function stopProjectVideo(panel) {
@@ -245,6 +246,12 @@
     }
     releaseDepthScroll?.();
     playSound("panel-close");
+  }
+
+  function closeOtherCareerPanels(depth) {
+    document.querySelectorAll(".career-record-panel:not([hidden])").forEach((panel) => {
+      if (panel.dataset.unlockContent !== String(depth)) closeCareerPanel(panel);
+    });
   }
 
   function burstChestGlare(button) {
@@ -290,6 +297,7 @@
       burstChestGlare(button);
       window.setTimeout(() => {
         button.classList.remove("is-shaking", "is-bursting");
+        document.body.classList.remove("is-chest-shaking");
         showProjectPanel(depth);
       }, reducedMotion ? 30 : 760);
     }, delay);
@@ -321,8 +329,11 @@
   }
 
   function unlockCareerRecord(button) {
+    const depth = button.dataset.unlockDepth;
+    if (!depth) return;
+    closeOtherCareerPanels(depth);
     if (button.dataset.unlockStarted === "true") {
-      const existingPanel = document.querySelector(`[data-unlock-content="${button.dataset.unlockDepth}"]`);
+      const existingPanel = document.querySelector(`[data-unlock-content="${depth}"]`);
       if (existingPanel?.hidden) {
         acquireDepthLock(getDepthScrollY(button));
         existingPanel.hidden = false;
@@ -331,6 +342,7 @@
         existingPanel.classList.add("is-revealed");
         existingPanel.querySelector("[data-career-close]")?.focus({ preventScroll: true });
         playSound("panel-open");
+        releaseDepthScroll?.();
       }
       return;
     }
@@ -349,6 +361,7 @@
         panel.classList.add("is-revealed");
         playSound("panel-open");
       }
+      releaseDepthScroll?.();
     }, delay);
   }
 
@@ -559,7 +572,7 @@
       chainBarrier?.classList.remove("is-active");
     }
     const openingChest = document.querySelector('[data-project-depth][data-project-unlock-started="true"]:not([data-project-unlocked="true"])');
-    if (descending && !activeProjectPanel && !releaseDepthScroll && !openingChest) {
+    if (descending && !releaseDepthScroll && !openingChest) {
       const nextChest = [...document.querySelectorAll("[data-project-depth]")]
         .find((button) => previousDepth < Number(button.dataset.projectDepth) &&
           depth >= Number(button.dataset.projectDepth) &&

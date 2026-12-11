@@ -33,13 +33,46 @@
     window.setTimeout(() => impact.remove(), 850);
   }
 
+  function intersects(left, right) {
+    return left.left < right.right && left.right > right.left &&
+      left.top < right.bottom && left.bottom > right.top;
+  }
+
+  function findClearPosition(motion, fieldBounds, target, obstacles, minX, maxX, maxY) {
+    const gap = 12;
+    const candidates = [
+      { side: "left", x: target.left - fieldBounds.left - motion.width - gap, y: motion.y },
+      { side: "right", x: target.right - fieldBounds.left + gap, y: motion.y },
+      { side: "top", x: motion.x, y: target.top - fieldBounds.top - motion.height - gap },
+      { side: "bottom", x: motion.x, y: target.bottom - fieldBounds.top + gap }
+    ].map((candidate) => ({
+      ...candidate,
+      x: Math.max(minX, Math.min(maxX, candidate.x)),
+      y: Math.max(0, Math.min(maxY, candidate.y))
+    }));
+
+    return candidates
+      .filter((candidate) => {
+        const bounds = {
+          left: fieldBounds.left + candidate.x,
+          right: fieldBounds.left + candidate.x + motion.width,
+          top: fieldBounds.top + candidate.y,
+          bottom: fieldBounds.top + candidate.y + motion.height
+        };
+        return !obstacles.some((obstacle) => intersects(bounds, obstacle));
+      })
+      .sort((left, right) =>
+        Math.hypot(left.x - motion.x, left.y - motion.y) -
+        Math.hypot(right.x - motion.x, right.y - motion.y))[0] || null;
+  }
+
   function animateCreatures(timestamp) {
     const delta = Math.min(0.05, lastAnimationTime ? (timestamp - lastAnimationTime) / 1000 : 0);
     lastAnimationTime = timestamp;
     const trenchWidth = Number(document.body.dataset.trenchZone) || 0;
     const wallInset = window.innerWidth * trenchWidth / 100;
     const obstacles = [...document.querySelectorAll(
-      ".header-utilities, .sound-volume-panel:not([hidden]), .depth-hud, #chain-barrier.is-active, " +
+      ".site-header, .header-utilities, .sound-volume-panel:not([hidden]), .depth-hud, #chain-barrier.is-active, " +
       ".project-panel:not([hidden]), .career-record-panel:not([hidden]), #marine-fact-card:not([hidden])"
     )].map((element) => element.getBoundingClientRect())
       .filter((bounds) => bounds.bottom > 0 && bounds.top < window.innerHeight);
@@ -79,29 +112,56 @@
       button.style.setProperty("--swim-direction", motion.vx > 0 ? "1" : "-1");
 
       const bounds = button.getBoundingClientRect();
-      const obstacle = obstacles.find((rect) =>
-        bounds.left < rect.right && bounds.right > rect.left &&
-        bounds.top < rect.bottom && bounds.bottom > rect.top);
-      if (!obstacle || timestamp < motion.nextBump) return;
+      const obstacle = obstacles.find((rect) => intersects(bounds, rect));
+      if (!obstacle) {
+        if (motion.isOccluded) {
+          motion.isOccluded = false;
+          button.style.visibility = "";
+        }
+        return;
+      }
 
-      const oldDirection = Math.sign(motion.vx) || 1;
-      motion.vx = -motion.vx;
-      motion.x = Math.max(minX, Math.min(maxX, motion.x - oldDirection * 20));
-      motion.y = Math.max(0, Math.min(maxY, motion.y + (bounds.top < obstacle.top + obstacle.height / 2 ? -4 : 4)));
-      motion.nextBump = timestamp + 450;
+      const clearPosition = findClearPosition(motion, fieldBounds, obstacle, obstacles, minX, maxX, maxY);
+      if (!clearPosition) {
+        motion.isOccluded = true;
+        button.style.visibility = "hidden";
+        return;
+      }
+
+      const shouldPlayImpact = timestamp >= motion.nextBump;
+      motion.x = clearPosition.x;
+      motion.y = clearPosition.y;
+      if (clearPosition.side === "left") motion.vx = -Math.abs(motion.vx);
+      else if (clearPosition.side === "right") motion.vx = Math.abs(motion.vx);
+      else {
+        motion.vx *= -1;
+        motion.vy = clearPosition.side === "top"
+          ? -Math.max(8, Math.abs(motion.vy))
+          : Math.max(8, Math.abs(motion.vy));
+      }
       button.style.left = `${motion.x}px`;
       button.style.top = `${motion.y}px`;
       button.style.setProperty("--swim-direction", motion.vx > 0 ? "1" : "-1");
-      button.classList.remove("is-recoiling");
-      void button.offsetWidth;
-      button.classList.add("is-recoiling");
-      window.setTimeout(() => button.classList.remove("is-recoiling"), 360);
-      const impactX = oldDirection > 0 ? obstacle.left : obstacle.right;
-      const impactY = Math.max(obstacle.top + 8, Math.min(obstacle.bottom - 8, bounds.top + bounds.height / 2));
-      showCollisionImpact(impactX, impactY);
-      if (timestamp - lastBonkTime > 360) {
-        window.OceanSoundEngine?.play("bonk");
-        lastBonkTime = timestamp;
+      button.style.visibility = "";
+      motion.isOccluded = false;
+
+      if (shouldPlayImpact) {
+        motion.nextBump = timestamp + 450;
+        button.classList.remove("is-recoiling");
+        void button.offsetWidth;
+        button.classList.add("is-recoiling");
+        window.setTimeout(() => button.classList.remove("is-recoiling"), 360);
+        const impactX = clearPosition.side === "left" ? obstacle.left
+          : clearPosition.side === "right" ? obstacle.right
+            : fieldBounds.left + motion.x + motion.width / 2;
+        const impactY = clearPosition.side === "top" ? obstacle.top
+          : clearPosition.side === "bottom" ? obstacle.bottom
+            : fieldBounds.top + motion.y + motion.height / 2;
+        showCollisionImpact(impactX, impactY);
+        if (timestamp - lastBonkTime > 360) {
+          window.OceanSoundEngine?.play("bonk");
+          lastBonkTime = timestamp;
+        }
       }
     });
     window.requestAnimationFrame(animateCreatures);
@@ -261,13 +321,15 @@
           : "Abyssopelagic · Abyss";
     document.documentElement.style.setProperty("--depth-color", interpolateColor(currentDepth));
     document.documentElement.style.setProperty("--sunbeam-opacity", `${Math.min(.62, light / 100 * .62)}`);
+    const reefReveal = Math.min(1, Math.max(0, (currentDepth - 80) / 420));
+    const reefFade = Math.min(1, Math.max(0, (1000 - currentDepth) / 160));
+    document.documentElement.style.setProperty("--reef-flora-opacity", (reefReveal * reefFade * .7).toFixed(3));
     const trenchWidth = currentDepth < 1000 ? 0
       : currentDepth < 2000 ? 8
         : currentDepth < 3000 ? 14
           : currentDepth < 4000 ? 20 : 26;
     document.documentElement.style.setProperty("--trench-wall-width", `${trenchWidth}vw`);
     document.body.dataset.trenchZone = trenchWidth ? String(trenchWidth) : "open";
-    document.body.dataset.reefZone = currentDepth >= 120 && currentDepth < 1000 ? "true" : "false";
     document.body.dataset.volcanic = currentDepth >= 4700 ? "true" : "false";
     if (depthValue) depthValue.textContent = `${currentDepth.toLocaleString()} m`;
     if (depthKmValue) depthKmValue.textContent = `${(currentDepth / 1000).toFixed(1)} km`;
