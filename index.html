@@ -94,6 +94,30 @@
     </div>
   </aside>
 
+  <div class="pilot-sub-craft" id="pilot-sub-craft" aria-hidden="true" hidden>
+    <svg viewBox="0 0 180 96">
+      <path class="pilot-sub-fin" d="m70 57-12 22h28l8-21m31-2 17 22h-27l-10-19"/>
+      <path class="pilot-sub-hull" d="M17 51c9-22 35-33 74-33s64 11 73 33c-9 22-34 31-73 31S26 73 17 51Z"/>
+      <path class="pilot-sub-rim" d="M24 53h132M76 22a16 16 0 0 1 32 0"/>
+      <circle class="pilot-sub-window" cx="91" cy="43" r="13"/>
+      <circle class="pilot-sub-port" cx="130" cy="52" r="7"/>
+      <path class="pilot-sub-periscope" d="M90 20V8h16v6"/>
+      <path class="pilot-sub-prop" d="M17 43v17m-8-9h16"/>
+      <path class="pilot-sub-beam" d="m156 38 18-9m-17 19 20 1m-21 8 18 10"/>
+    </svg>
+    <span>REMOTE PILOT</span>
+  </div>
+  <aside class="pilot-sub-controls" id="pilot-sub-controls" aria-label="Mini-submarine controls" hidden>
+    <div><strong>MINI-SUB PILOT</strong><span>W/S ascend or descend · A/D steer</span></div>
+    <div class="pilot-dpad" aria-label="Mini-sub directional controls">
+      <button type="button" data-pilot-key="w" aria-label="Ascend">↑</button>
+      <button type="button" data-pilot-key="a" aria-label="Steer left">←</button>
+      <button type="button" data-pilot-key="s" aria-label="Descend">↓</button>
+      <button type="button" data-pilot-key="d" aria-label="Steer right">→</button>
+    </div>
+    <button class="pilot-sub-exit" id="pilot-sub-exit" type="button">SURFACE CONTROLS</button>
+  </aside>
+
   <div class="anchor-drop" id="anchor-drop" aria-hidden="true">
     <span class="anchor-chain"></span>
     <svg viewBox="0 0 64 84"><path d="M25 7a7 7 0 1 1 14 0 7 7 0 0 1-14 0ZM32 15v43M18 28h28M11 53c0 20 42 20 42 0M11 53l-5 8 11-2M53 53l5 8-11-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg>
@@ -105,6 +129,9 @@
     <div class="plankton-drift plankton-drift-one"></div>
     <div class="plankton-drift plankton-drift-two"></div>
     <svg class="distant-school" viewBox="0 0 260 90"><g fill="currentColor"><path d="M12 34q18-20 42 0-24 20-42 0Zm38 0 14-10v20Zm40 22q18-20 42 0-24 20-42 0Zm38 0 14-10v20Zm38-35q18-20 42 0-24 20-42 0Zm38 0 14-10v20Z"/></g></svg>
+    <svg class="distant-school distant-school-two" viewBox="0 0 260 90"><g fill="currentColor"><path d="M12 34q18-20 42 0-24 20-42 0Zm38 0 14-10v20Zm40 22q18-20 42 0-24 20-42 0Zm38 0 14-10v20Zm38-35q18-20 42 0-24 20-42 0Zm38 0 14-10v20Z"/></g></svg>
+    <div class="sediment-current sediment-current-one"></div>
+    <div class="sediment-current sediment-current-two"></div>
     <svg class="sunken-relic" viewBox="0 0 110 190"><path d="M52 5v112M34 33h36M29 116c0 52 50 52 50 0M29 116l-18 17 26-3m42-14 18 17-26-3" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 31q18-18 36 0" fill="none" stroke="currentColor" stroke-width="4"/></svg>
   </div>
   <div class="reef-flora-layer" id="reef-flora-layer" aria-hidden="true">
@@ -141,15 +168,19 @@
   <div class="trench-walls" id="trench-walls" aria-hidden="true">
     <svg class="trench-wall trench-wall-left" viewBox="0 0 220 900" preserveAspectRatio="none">
       <defs><linearGradient id="basalt-left" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#111923"/><stop offset=".62" stop-color="#28313a"/><stop offset="1" stop-color="#090e18"/></linearGradient></defs>
-      <path d="M0 0h220v105l-44 42 24 54-45 44 31 76-55 51 24 67-52 55 31 63-53 53 21 73-43 42 15 59-48 38 14 48-40 30Z" fill="url(#basalt-left)"/>
-      <path d="m175 148-55 82m45 54-64 58m42 78-59 58m45 68-60 61m47 70-67 55" fill="none" stroke="#64717a" stroke-opacity=".35" stroke-width="5"/>
-      <path d="m118 230 20 23m-37 89 28 25m-46 93 29 24m-48 93 32 19m-44 93 28 18" fill="none" stroke="#11141b" stroke-width="13"/>
+      <path d="M0 0h220v46l-27 35 13 54-36 43 12 56-34 48 10 54-31 50 8 58-29 46 7 61-26 46 6 62-24 46 4 63-25 46 2 82H0Z" fill="url(#basalt-left)"/>
+      <path d="m184 81-48 69 14 32-48 58m40 72-40 48 9 42-38 44m43 52-43 42 8 44-34 38m33 52-37 42" fill="none" stroke="#64717a" stroke-opacity=".38" stroke-width="5"/>
+      <path d="m138 180 17 20m-54 42 25 15m-38 77 25 21m-42 76 22 17m-40 76 21 19m-31 74 18 17m-28 74 18 15" fill="none" stroke="#11141b" stroke-width="12"/>
+      <path d="m197 30-19 22m-44 178 23-19m-61 113 20-17m-50 144 18-18m-38 147 16-14m-25 108 15-12" fill="none" stroke="#95ac9d" stroke-opacity=".32" stroke-width="3"/>
+      <g fill="#8ef0d0" opacity=".34"><circle cx="181" cy="125" r="3"/><circle cx="151" cy="287" r="2"/><circle cx="117" cy="415" r="3"/><circle cx="89" cy="596" r="2"/><circle cx="54" cy="758" r="3"/></g>
     </svg>
     <svg class="trench-wall trench-wall-right" viewBox="0 0 220 900" preserveAspectRatio="none">
       <defs><linearGradient id="basalt-right" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#111923"/><stop offset=".62" stop-color="#28313a"/><stop offset="1" stop-color="#090e18"/></linearGradient></defs>
-      <path d="M0 0h220v105l-44 42 24 54-45 44 31 76-55 51 24 67-52 55 31 63-53 53 21 73-43 42 15 59-48 38 14 48-40 30Z" fill="url(#basalt-right)"/>
-      <path d="m175 148-55 82m45 54-64 58m42 78-59 58m45 68-60 61m47 70-67 55" fill="none" stroke="#64717a" stroke-opacity=".35" stroke-width="5"/>
-      <path d="m118 230 20 23m-37 89 28 25m-46 93 29 24m-48 93 32 19m-44 93 28 18" fill="none" stroke="#11141b" stroke-width="13"/>
+      <path d="M0 0h220v46l-27 35 13 54-36 43 12 56-34 48 10 54-31 50 8 58-29 46 7 61-26 46 6 62-24 46 4 63-25 46 2 82H0Z" fill="url(#basalt-right)"/>
+      <path d="m184 81-48 69 14 32-48 58m40 72-40 48 9 42-38 44m43 52-43 42 8 44-34 38m33 52-37 42" fill="none" stroke="#64717a" stroke-opacity=".38" stroke-width="5"/>
+      <path d="m138 180 17 20m-54 42 25 15m-38 77 25 21m-42 76 22 17m-40 76 21 19m-31 74 18 17m-28 74 18 15" fill="none" stroke="#11141b" stroke-width="12"/>
+      <path d="m197 30-19 22m-44 178 23-19m-61 113 20-17m-50 144 18-18m-38 147 16-14m-25 108 15-12" fill="none" stroke="#95ac9d" stroke-opacity=".32" stroke-width="3"/>
+      <g fill="#8ef0d0" opacity=".34"><circle cx="181" cy="125" r="3"/><circle cx="151" cy="287" r="2"/><circle cx="117" cy="415" r="3"/><circle cx="89" cy="596" r="2"/><circle cx="54" cy="758" r="3"/></g>
     </svg>
   </div>
   <div class="volcanic-floor" id="volcanic-floor" aria-hidden="true">
@@ -296,7 +327,7 @@
                 <path class="mini-sub-prop" d="M20 43v16m-7-8h14"/>
                 <path class="mini-sub-lamp" d="m152 35 15-8m-14 16 18-2m-18 9 16 5"/>
               </svg>
-              <span>INSPECT MINI-SUB</span>
+              <span class="mini-sub-cta">INSPECT MINI-SUB <i aria-hidden="true">↗</i></span>
             </button>
             <div class="mini-sub-info" id="sub-info-200">
               <strong>TEAM 26 · CIRCUIT DIVE</strong>
@@ -353,7 +384,7 @@
                 <path class="mini-sub-prop" d="M20 43v16m-7-8h14"/>
                 <path class="mini-sub-lamp" d="m152 35 15-8m-14 16 18-2m-18 9 16 5"/>
               </svg>
-              <span>INSPECT MINI-SUB</span>
+              <span class="mini-sub-cta">INSPECT MINI-SUB <i aria-hidden="true">↗</i></span>
             </button>
             <div class="mini-sub-info" id="sub-info-400">
               <strong>TEAM 26 · CLASSROOM DIVE</strong>
@@ -400,7 +431,7 @@
                 <path class="mini-sub-prop" d="M20 43v16m-7-8h14"/>
                 <path class="mini-sub-lamp" d="m152 35 15-8m-14 16 18-2m-18 9 16 5"/>
               </svg>
-              <span>INSPECT MINI-SUB</span>
+              <span class="mini-sub-cta">INSPECT MINI-SUB <i aria-hidden="true">↗</i></span>
             </button>
             <div class="mini-sub-info" id="sub-info-600">
               <strong>TEAM 26 · ROBOTICS DIVE</strong>
@@ -418,6 +449,11 @@
         <p class="station-kicker">800M · UPPER TWILIGHT · LAST BLUE LIGHT</p>
         <h2 id="twilight-edge-title">The sun is distant.<br><em>The blue remains.</em></h2>
         <p class="station-copy">At the edge of the upper twilight, daylight is faint and filtered. The 1km lock waits below.</p>
+        <div class="pilot-sub-upgrade" id="pilot-sub-upgrade">
+          <svg viewBox="0 0 80 96" aria-hidden="true"><path d="M40 4v68M24 22h32M40 7 25 23h30Z" fill="#e2c47d" stroke="#584931" stroke-width="3"/><path d="M40 72c-17 0-27 7-27 14s10 7 27 7 27 0 27-7-10-14-27-14Z" fill="#147a84" stroke="#91e7d4" stroke-width="3"/><circle cx="40" cy="84" r="6" fill="#f3d982"/></svg>
+          <div><span class="station-kicker">SALVAGE BUOY · 1,000 COINS</span><strong>Remote mini-sub available</strong><p id="pilot-sub-status" role="status" aria-live="polite">Earn 1,000 coins to deploy a steerable sub.</p></div>
+          <button class="pilot-sub-buy" id="pilot-sub-buy" type="button" data-pilot-cost="1000" disabled>BUY MINI-SUB · 1,000 COINS</button>
+        </div>
         <button class="clam-trigger" type="button" data-treasure aria-expanded="false" aria-label="Open the clam to reveal a pearl">
           <svg viewBox="0 0 120 90" aria-hidden="true"><path class="clam-bottom" d="M15 67q45 28 90 0L60 35Z"/><path class="clam-top" d="M15 63Q18 19 60 12q42 7 45 51-45 21-90 0Z"/><path class="clam-ridge" d="M60 14v52M42 20l12 49m24-49L66 69M27 33l20 36m46-36L73 69"/><circle class="clam-pearl" cx="60" cy="53" r="11"/></svg>
           <span>Tap the clam</span>

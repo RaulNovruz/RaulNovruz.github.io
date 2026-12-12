@@ -20,6 +20,10 @@
   const submarineLink = document.getElementById("submarine-link-toggle");
   const submarineDetails = document.getElementById("submarine-link-details");
   const submarineLinkState = document.getElementById("submarine-link-state");
+  const pilotBuyButton = document.getElementById("pilot-sub-buy");
+  const pilotStatus = document.getElementById("pilot-sub-status");
+  const pilotCraft = document.getElementById("pilot-sub-craft");
+  const pilotControls = document.getElementById("pilot-sub-controls");
   const gateState = { mode: "AND", a: false, b: false };
   let lastDepth = Number(document.getElementById("depth-value")?.textContent.replace(/\D/g, "")) || 0;
   let strikes = 0;
@@ -36,10 +40,102 @@
   let activeProjectChest = null;
   let releaseDepthScroll = null;
   let depthLockTarget = null;
+  const pilotStorageKey = "shore-descent-mini-sub-owned";
+  const pilotKeys = new Set();
+  let pilotOwned = false;
+  let pilotActive = false;
+  let pilotX = 0;
+  let pilotFrame = 0;
+  let pilotLastFrameTime = 0;
+  let pilotLastSoundTime = 0;
+  try {
+    pilotOwned = window.localStorage.getItem(pilotStorageKey) === "true";
+  } catch (error) {
+    console.warn("Could not read the saved mini-sub purchase.", error);
+  }
   const soundEngine = window.OceanSoundEngine;
 
   function playSound(name, options) {
     soundEngine?.play(name, options);
+  }
+
+  function updatePilotUpgrade() {
+    if (!pilotBuyButton) return;
+    const balance = window.OceanWallet?.getBalance() || 0;
+    pilotBuyButton.disabled = pilotActive || (!pilotOwned && balance < Number(pilotBuyButton.dataset.pilotCost));
+    pilotBuyButton.textContent = pilotActive
+      ? "MINI-SUB DEPLOYED"
+      : pilotOwned ? "DEPLOY MINI-SUB · OWNED" : "BUY MINI-SUB · 1,000 COINS";
+    if (!pilotStatus) return;
+    if (pilotActive) {
+      pilotStatus.textContent = "Remote controls active. Use W/S to dive or ascend and A/D to steer.";
+    } else if (pilotOwned) {
+      pilotStatus.textContent = "Mini-sub owned. Deploy it here for free whenever you are ready.";
+    } else {
+      pilotStatus.textContent = balance >= 1000
+        ? "Salvage funds secured. Purchase the remote mini-sub for 1,000 coins."
+        : `Earn ${Math.max(0, 1000 - balance).toLocaleString()} more coins to unlock the 1,000-coin mini-sub.`;
+    }
+  }
+
+  function activatePilotSub() {
+    if (!pilotOwned || pilotActive || !pilotCraft || !pilotControls) return;
+    pilotActive = true;
+    pilotCraft.hidden = false;
+    pilotCraft.setAttribute("aria-hidden", "false");
+    pilotControls.hidden = false;
+    pilotX = 0;
+    pilotCraft.style.setProperty("--pilot-x", "0px");
+    pilotCraft.classList.add("is-deployed");
+    playSound("sub-start");
+    updatePilotUpgrade();
+  }
+
+  function deactivatePilotSub() {
+    if (!pilotActive) return;
+    pilotActive = false;
+    pilotKeys.clear();
+    if (pilotFrame) window.cancelAnimationFrame(pilotFrame);
+    pilotFrame = 0;
+    pilotLastFrameTime = 0;
+    pilotCraft.hidden = true;
+    pilotCraft.setAttribute("aria-hidden", "true");
+    pilotCraft.classList.remove("is-deployed", "is-steering-left");
+    pilotControls.hidden = true;
+    playSound("sub-stop");
+    updatePilotUpgrade();
+  }
+
+  function animatePilotSub(timestamp) {
+    pilotFrame = 0;
+    if (!pilotActive || pilotKeys.size === 0) return;
+    const elapsed = pilotLastFrameTime ? Math.min((timestamp - pilotLastFrameTime) / 1000, 0.05) : 0;
+    pilotLastFrameTime = timestamp;
+    const steer = (pilotKeys.has("d") ? 1 : 0) - (pilotKeys.has("a") ? 1 : 0);
+    const dive = (pilotKeys.has("s") ? 1 : 0) - (pilotKeys.has("w") ? 1 : 0);
+    const wallPercent = Number(document.body.dataset.trenchZone) || 0;
+    const wallInset = window.innerWidth * wallPercent / 100;
+    const horizontalLimit = Math.max(0, window.innerWidth / 2 - wallInset - 78);
+    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 300 * elapsed));
+    pilotCraft.style.setProperty("--pilot-x", `${pilotX}px`);
+    pilotCraft.classList.toggle("is-steering-left", steer < 0);
+    if (dive || steer) window.scrollBy(0, dive * 245 * elapsed);
+    if (timestamp - pilotLastSoundTime > 520) {
+      playSound("sub-engine", { dive, steer });
+      pilotLastSoundTime = timestamp;
+    }
+    pilotFrame = window.requestAnimationFrame(animatePilotSub);
+  }
+
+  function startPilotMovement(key) {
+    if (!pilotActive || !["w", "a", "s", "d"].includes(key)) return;
+    pilotKeys.add(key);
+    if (!pilotFrame) pilotFrame = window.requestAnimationFrame(animatePilotSub);
+  }
+
+  function stopPilotMovement(key) {
+    pilotKeys.delete(key);
+    if (pilotKeys.size === 0) pilotLastFrameTime = 0;
   }
 
   function emitRarityBurst(animal, button) {
@@ -517,6 +613,51 @@
       button.setAttribute("aria-expanded", String(expanded));
     });
   });
+  pilotBuyButton?.addEventListener("click", () => {
+    if (!pilotOwned) {
+      const cost = Number(pilotBuyButton.dataset.pilotCost);
+      if (!window.OceanWallet?.spend(cost)) {
+        updatePilotUpgrade();
+        if (pilotStatus) pilotStatus.textContent = "Not enough coins yet. Discover more marine species to earn coins.";
+        return;
+      }
+      pilotOwned = true;
+      try {
+        window.localStorage.setItem(pilotStorageKey, "true");
+      } catch (error) {
+        console.warn("Could not save the mini-sub purchase in this browser.", error);
+      }
+    }
+    activatePilotSub();
+  });
+  document.getElementById("pilot-sub-exit")?.addEventListener("click", deactivatePilotSub);
+  window.addEventListener("keydown", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!pilotActive || event.altKey || event.ctrlKey || event.metaKey ||
+        target?.closest("input, textarea, select, [contenteditable='true']")) return;
+    const key = event.key.toLowerCase();
+    if (!["w", "a", "s", "d"].includes(key)) return;
+    event.preventDefault();
+    startPilotMovement(key);
+  });
+  window.addEventListener("keyup", (event) => stopPilotMovement(event.key.toLowerCase()));
+  window.addEventListener("blur", () => {
+    pilotKeys.clear();
+    pilotLastFrameTime = 0;
+  });
+  document.querySelectorAll("[data-pilot-key]").forEach((button) => {
+    const key = button.dataset.pilotKey;
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      startPilotMovement(key);
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
+      button.addEventListener(eventName, () => stopPilotMovement(key));
+    });
+  });
+  document.addEventListener("ocean:wallet-updated", updatePilotUpgrade);
+  updatePilotUpgrade();
   document.querySelectorAll("[data-panel-minimize]").forEach((button) => {
     button.addEventListener("click", minimizeProjectPanel);
   });

@@ -551,16 +551,38 @@
     updateLoggedSpecies();
   }
 
-  function awardCoins(button, reward, rarity) {
-    if (!reward) return;
-    coins += reward;
+  function updateWallet(animate) {
     if (coinValue) coinValue.textContent = coins.toLocaleString();
-    if (coinPurse) {
+    if (animate && coinPurse) {
       coinPurse.classList.remove("is-counting");
       void coinPurse.offsetWidth;
       coinPurse.classList.add("is-counting");
       window.setTimeout(() => coinPurse.classList.remove("is-counting"), 650);
     }
+    document.dispatchEvent(new CustomEvent("ocean:wallet-updated", { detail: { balance: coins } }));
+  }
+
+  window.OceanWallet = Object.freeze({
+    getBalance() {
+      return coins;
+    },
+    spend(amount) {
+      if (!Number.isSafeInteger(amount) || amount <= 0 || coins < amount) return false;
+      coins -= amount;
+      updateWallet(true);
+      try {
+        window.localStorage.setItem(coinStorageKey, String(coins));
+      } catch (error) {
+        console.warn("Could not save ocean coins in this browser.", error);
+      }
+      return true;
+    }
+  });
+
+  function awardCoins(button, reward, rarity) {
+    if (!reward) return;
+    coins += reward;
+    updateWallet(true);
     const rewardTag = document.createElement("span");
     rewardTag.className = "coin-float";
     rewardTag.dataset.rarity = rarity;
@@ -748,6 +770,7 @@
   populateBaselineCreatures();
   updateLoggedSpecies();
   updateHud();
+  updateWallet(false);
   window.requestAnimationFrame(animateCreatures);
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
