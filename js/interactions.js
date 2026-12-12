@@ -111,7 +111,8 @@
     pilotDriftTimer = 0;
     pilotCraft.hidden = true;
     pilotCraft.setAttribute("aria-hidden", "true");
-    pilotCraft.classList.remove("is-deployed", "is-steering-left");
+    pilotCraft.classList.remove("is-deployed", "is-steering-left", "is-gliding", "is-diving", "is-rising");
+    pilotCraft.style.setProperty("--pilot-pitch", "0deg");
     pilotControls.hidden = true;
     playSound("sub-stop");
     updatePilotUpgrade();
@@ -152,11 +153,14 @@
     const wallPercent = Number(document.body.dataset.trenchZone) || 0;
     const wallInset = window.innerWidth * wallPercent / 100;
     const horizontalLimit = Math.max(0, window.innerWidth / 2 - wallInset - 78);
-    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 4500 * elapsed));
+    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 2250 * elapsed));
     pilotCraft.style.setProperty("--pilot-x", `${pilotX}px`);
     pilotCraft.classList.toggle("is-steering-left", steer < 0);
     pilotCraft.classList.toggle("is-gliding", Boolean(dive || steer));
-    if (dive) scrollPilotPage(dive * 3675 * elapsed);
+    pilotCraft.classList.toggle("is-diving", dive > 0);
+    pilotCraft.classList.toggle("is-rising", dive < 0);
+    pilotCraft.style.setProperty("--pilot-pitch", dive > 0 ? "70deg" : dive < 0 ? "-28deg" : "0deg");
+    if (dive) scrollPilotPage(dive * 1837.5 * elapsed);
     if ((dive || steer) && timestamp - pilotLastWakeTime > 85) {
       spawnPilotWake(steer, dive);
       pilotLastWakeTime = timestamp;
@@ -182,7 +186,8 @@
     pilotKeys.delete(key);
     if (pilotKeys.size === 0) {
       pilotLastFrameTime = 0;
-      pilotCraft?.classList.remove("is-gliding", "is-steering-left");
+      pilotCraft?.classList.remove("is-gliding", "is-steering-left", "is-diving", "is-rising");
+      pilotCraft?.style.setProperty("--pilot-pitch", "0deg");
     }
   }
 
@@ -801,7 +806,8 @@
   window.addEventListener("blur", () => {
     pilotKeys.clear();
     pilotLastFrameTime = 0;
-    pilotCraft?.classList.remove("is-gliding", "is-steering-left");
+    pilotCraft?.classList.remove("is-gliding", "is-steering-left", "is-diving", "is-rising");
+    pilotCraft?.style.setProperty("--pilot-pitch", "0deg");
   });
   document.querySelectorAll("[data-pilot-key]").forEach((button) => {
     const key = button.dataset.pilotKey;

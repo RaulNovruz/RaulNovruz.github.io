@@ -325,9 +325,9 @@
     const reefFade = Math.min(1, Math.max(0, (1000 - currentDepth) / 160));
     document.documentElement.style.setProperty("--reef-flora-opacity", (reefReveal * reefFade * .7).toFixed(3));
     const trenchWidth = currentDepth < 1000 ? 0
-      : currentDepth < 2000 ? 8
-        : currentDepth < 3000 ? 14
-          : currentDepth < 4000 ? 20 : 26;
+      : currentDepth < 2000 ? 4
+        : currentDepth < 3000 ? 7
+          : currentDepth < 4000 ? 10 : 13;
     document.documentElement.style.setProperty("--trench-wall-width", `${trenchWidth}vw`);
     document.body.dataset.trenchZone = trenchWidth ? String(trenchWidth) : "open";
     document.body.dataset.volcanic = currentDepth >= 4700 ? "true" : "false";

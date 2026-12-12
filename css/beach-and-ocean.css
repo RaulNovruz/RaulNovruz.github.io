@@ -316,7 +316,8 @@
 @keyframes dossier-unfurl { 0% { opacity: 0; filter: blur(16px) brightness(2.2); clip-path: polygon(0 45%, 0 45%, 0 55%, 0 55%); transform: perspective(900px) translateX(-25%) scale(.12, .12) rotateY(-27deg); } 48% { opacity: 1; filter: blur(2px) brightness(1.4); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 88%); transform: perspective(900px) translateX(-4%) scale(1.025, .96) rotateY(5deg); } 76% { clip-path: polygon(0 1%, 100% 0, 100% 100%, 0 99%); transform: perspective(900px) translateX(1%) scale(.995, 1.01) rotateY(-1deg); } 100% { opacity: 1; filter: blur(0) brightness(1); clip-path: inset(0 round 26px 14px 28px 16px); transform: none; } }
 @keyframes coin-float-up { 0% { opacity: 0; transform: translate(-50%, 16px) scale(.65) rotate(-8deg); } 22% { opacity: 1; transform: translate(-50%, -5px) scale(1.12) rotate(3deg); } 100% { opacity: 0; transform: translate(-50%, -53px) scale(.94) rotate(0); } }
 @keyframes pilot-sub-bob { 0%, 100% { transform: translateY(0) rotate(-2deg) scaleX(var(--pilot-facing, 1)); } 50% { transform: translateY(-8px) rotate(2deg) scaleX(var(--pilot-facing, 1)); } }
-@keyframes pilot-sub-glide { 0%, 100% { transform: translateY(1px) rotate(-4deg) scaleX(var(--pilot-facing, 1)) scale(1.015); } 50% { transform: translateY(-5px) rotate(4deg) scaleX(var(--pilot-facing, 1)) scale(1.055); } }
+@keyframes pilot-sub-glide { 0%, 100% { transform: translateY(1px) rotate(calc(var(--pilot-pitch, 0deg) - 5deg)) scaleX(var(--pilot-facing, 1)) scale(1.015); } 25% { transform: translateY(-3px) rotate(calc(var(--pilot-pitch, 0deg) + 2deg)) scaleX(var(--pilot-facing, 1)) scale(1.04); } 50% { transform: translateY(-6px) rotate(calc(var(--pilot-pitch, 0deg) + 5deg)) scaleX(var(--pilot-facing, 1)) scale(1.055); } 75% { transform: translateY(-2px) rotate(calc(var(--pilot-pitch, 0deg) - 2deg)) scaleX(var(--pilot-facing, 1)) scale(1.03); } }
+@keyframes pilot-tail-wag { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
 @keyframes pilot-wake-burst { 0% { opacity: .9; transform: translate(-50%, -50%) scale(.55); } 100% { opacity: 0; transform: translate(calc(-50% + var(--wake-x)), calc(-50% + var(--wake-y))) scale(2.2); } }
 @keyframes project-panel-emerge { from { opacity: 0; transform: translate(-50%, 22px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 @keyframes fact-card-rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
@@ -666,6 +667,9 @@ body.is-depth-locked { overscroll-behavior: none; }
 .pilot-sub-craft svg { width: 150px; overflow: visible; filter: drop-shadow(0 0 16px rgba(143, 255, 226, .68)); animation: pilot-sub-bob 1.15s ease-in-out infinite; }
 .pilot-sub-craft.is-gliding { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)) drop-shadow(0 0 29px rgba(116, 255, 223, .86)); }
 .pilot-sub-craft.is-gliding svg { animation: pilot-sub-glide .42s ease-in-out infinite; }
+.pilot-sub-craft.is-gliding .pilot-sub-prop { transform-box: fill-box; transform-origin: center; animation: pilot-tail-wag .14s ease-in-out infinite alternate; }
+.pilot-sub-craft.is-diving svg { --pilot-pitch: 70deg; }
+.pilot-sub-craft.is-rising svg { --pilot-pitch: -28deg; }
 .pilot-sub-hull { fill: #dcae4f; stroke: #604523; stroke-width: 3; }
 .pilot-sub-fin { fill: #a97933; stroke: #684b2d; stroke-width: 2; stroke-linejoin: round; }
 .pilot-sub-rim, .pilot-sub-periscope, .pilot-sub-prop { fill: none; stroke: #f4d57f; stroke-width: 4; stroke-linecap: round; }
@@ -718,7 +722,8 @@ body.is-depth-locked { overscroll-behavior: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sediment-current, .pilot-sub-upgrade, .pilot-sub-buy, .pilot-sub-craft svg, .pilot-wake-particle,
+  .sediment-current, .pilot-sub-upgrade, .pilot-sub-buy, .pilot-sub-craft svg,
+  .pilot-sub-craft.is-gliding .pilot-sub-prop, .pilot-wake-particle,
   .pilot-sub-beam, .mini-sub-dossier.is-expanded .mini-sub-info,
   .mini-sub-dossier.is-expanded .mini-sub-trigger::after { animation: none !important; }
 }
