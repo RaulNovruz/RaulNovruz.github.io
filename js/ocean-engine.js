@@ -625,8 +625,8 @@
     factCard.querySelector(".marine-fact-copy").textContent = animal.fact;
     factCard.classList.remove("is-dismissing");
     factCard.hidden = false;
-    factCardFadeTimer = window.setTimeout(() => factCard.classList.add("is-dismissing"), 5000);
-    factCardDismissTimer = window.setTimeout(closeFactCard, 10000);
+    factCardFadeTimer = window.setTimeout(() => factCard.classList.add("is-dismissing"), 3000);
+    factCardDismissTimer = window.setTimeout(closeFactCard, 5000);
   }
 
   function closeFactCard() {

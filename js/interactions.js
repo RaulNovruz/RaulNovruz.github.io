@@ -33,6 +33,9 @@
   let navigationTimer = 0;
   let activeProjectPanel = null;
   let activeProjectChest = null;
+  let activeCareerPanel = null;
+  let careerExitFrame = 0;
+  let careerExitTimer = 0;
   let releaseDepthScroll = null;
   let depthLockTarget = null;
   const pilotStorageKey = "shore-descent-mini-sub-owned";
@@ -147,14 +150,14 @@
     const wallPercent = Number(document.body.dataset.trenchZone) || 0;
     const wallInset = window.innerWidth * wallPercent / 100;
     const horizontalLimit = Math.max(0, window.innerWidth / 2 - wallInset - 78);
-    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 2250 * elapsed));
+    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 675 * elapsed));
     pilotCraft.style.setProperty("--pilot-x", `${pilotX}px`);
     pilotCraft.classList.toggle("is-steering-left", steer < 0);
     pilotCraft.classList.toggle("is-gliding", Boolean(dive || steer));
     pilotCraft.classList.toggle("is-diving", dive > 0);
     pilotCraft.classList.toggle("is-rising", dive < 0);
     pilotCraft.style.setProperty("--pilot-pitch", dive > 0 ? "70deg" : dive < 0 ? "-28deg" : "0deg");
-    if (dive) scrollPilotPage(dive * 1837.5 * elapsed);
+    if (dive) scrollPilotPage(dive * 551.25 * elapsed);
     if ((dive || steer) && timestamp - pilotLastWakeTime > 85) {
       spawnPilotWake(steer, dive);
       pilotLastWakeTime = timestamp;
@@ -464,8 +467,11 @@
 
   function closeCareerPanel(panel) {
     if (!panel) return;
+    window.clearTimeout(careerExitTimer);
+    careerExitTimer = 0;
+    if (activeCareerPanel === panel) activeCareerPanel = null;
     panel.hidden = true;
-    panel.classList.remove("is-revealed");
+    panel.classList.remove("is-revealed", "is-dissipating");
     const trigger = document.querySelector(`[data-unlock-depth="${panel.dataset.unlockContent}"]`);
     if (trigger) {
       trigger.disabled = false;
@@ -475,6 +481,42 @@
     releaseDepthScroll?.();
     playSound("panel-close");
   }
+
+  function updateCareerPanelExit() {
+    if (!activeCareerPanel || activeCareerPanel.hidden) return;
+    const panel = activeCareerPanel;
+    const section = panel.closest("section");
+    if (!section) return;
+    const bounds = section.getBoundingClientRect();
+    const outsideSection = bounds.bottom <= 0 || bounds.top >= window.innerHeight;
+    if (!outsideSection) {
+      if (careerExitTimer) {
+        window.clearTimeout(careerExitTimer);
+        careerExitTimer = 0;
+        panel.classList.remove("is-dissipating");
+      }
+      return;
+    }
+    if (careerExitTimer) return;
+    panel.classList.add("is-dissipating");
+    careerExitTimer = window.setTimeout(() => {
+      careerExitTimer = 0;
+      if (activeCareerPanel !== panel || panel.hidden) return;
+      const currentBounds = section.getBoundingClientRect();
+      if (currentBounds.bottom <= 0 || currentBounds.top >= window.innerHeight) closeCareerPanel(panel);
+      else panel.classList.remove("is-dissipating");
+    }, 420);
+  }
+
+  function scheduleCareerPanelExit() {
+    if (careerExitFrame) return;
+    careerExitFrame = window.requestAnimationFrame(() => {
+      careerExitFrame = 0;
+      updateCareerPanelExit();
+    });
+  }
+
+  window.addEventListener("scroll", scheduleCareerPanelExit, { passive: true });
 
   function closeOtherCareerPanels(depth) {
     document.querySelectorAll(".career-record-panel:not([hidden])").forEach((panel) => {
@@ -565,7 +607,10 @@
       if (existingPanel?.hidden) {
         acquireDepthLock(getDepthScrollY(button));
         existingPanel.hidden = false;
-        existingPanel.classList.remove("is-revealed");
+        activeCareerPanel = existingPanel;
+        window.clearTimeout(careerExitTimer);
+        careerExitTimer = 0;
+        existingPanel.classList.remove("is-dissipating", "is-revealed");
         void existingPanel.offsetWidth;
         existingPanel.classList.add("is-revealed");
         existingPanel.querySelector("[data-career-close]")?.focus({ preventScroll: true });
@@ -586,6 +631,10 @@
       const panel = document.querySelector(`[data-unlock-content="${button.dataset.unlockDepth}"]`);
       panel?.querySelector("[data-career-close]")?.focus({ preventScroll: true });
       if (panel) {
+        activeCareerPanel = panel;
+        window.clearTimeout(careerExitTimer);
+        careerExitTimer = 0;
+        panel.classList.remove("is-dissipating");
         panel.classList.add("is-revealed");
         playSound("panel-open");
       }
@@ -906,7 +955,7 @@
     navigationTimer = window.setTimeout(() => {
       target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
       if (window.location.hash !== link.hash) window.history.replaceState(null, "", link.hash);
-    }, reducedMotion ? 25 : 500);
+    }, reducedMotion ? 25 : 625);
   });
 
   const profilePhoto = document.querySelector(".profile-photo");

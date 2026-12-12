@@ -290,9 +290,11 @@
       makeTone(74, 0.9, 0.23, "sawtooth", 32);
       makeNoiseBurst(0.78, 0.16, "lowpass", 450, 75, 0.04);
     } else if (name === "anchor") {
-      makeNoiseBurst(0.48, 0.1, "highpass", 1250, 320, 0.02);
-      makeTone(190, 0.22, 0.08, "triangle", 110, 0.18);
-      makeTone(420, 0.13, 0.07, "triangle", 300, 0.35);
+      makeNoiseBurst(0.62, 0.1, "bandpass", 820, 210, 0.02);
+      makeTone(112, 0.58, 0.09, "sawtooth", 54, 0.04);
+      [0, 0.13, 0.26, 0.39].forEach((delay) => {
+        makeNoiseBurst(0.09, 0.03, "highpass", 1650, 620, delay);
+      });
     } else if (name === "lock") {
       makeTone(240, 0.5, 0.18, "square", 72);
       makeNoiseBurst(0.55, 0.22, "highpass", 2400, 300, 0.12);
