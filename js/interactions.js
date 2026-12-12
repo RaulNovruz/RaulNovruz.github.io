@@ -9,6 +9,7 @@
   const toast = document.getElementById("expedition-toast");
   const lockForm = document.getElementById("lock-form");
   const lock = document.getElementById("iron-lock");
+  const lockStorageKey = "shore-descent-lock-breached-v2";
   const lockMessage = document.getElementById("lock-message");
   const strikeIndicators = [...document.querySelectorAll("#lock-strikes i")];
   const lockChest = document.querySelector(".lock-chest");
@@ -29,7 +30,7 @@
   let strikes = 0;
   let lockUnlocked = false;
   try {
-    lockUnlocked = window.localStorage.getItem("shore-descent-lock-breached") === "true";
+    lockUnlocked = window.sessionStorage.getItem(lockStorageKey) === "true";
   } catch (error) {
     console.warn("Could not read the saved depth barrier state.", error);
   }
@@ -48,6 +49,11 @@
   let pilotFrame = 0;
   let pilotLastFrameTime = 0;
   let pilotLastSoundTime = 0;
+  let pilotLastWakeTime = 0;
+  let pilotLastSplashSoundTime = 0;
+  let pilotY = 0;
+  let pilotPreviousScrollY = window.scrollY;
+  let pilotDriftTimer = 0;
   try {
     pilotOwned = window.localStorage.getItem(pilotStorageKey) === "true";
   } catch (error) {
@@ -85,7 +91,10 @@
     pilotCraft.setAttribute("aria-hidden", "false");
     pilotControls.hidden = false;
     pilotX = 0;
+    pilotY = 0;
+    pilotPreviousScrollY = window.scrollY;
     pilotCraft.style.setProperty("--pilot-x", "0px");
+    pilotCraft.style.setProperty("--pilot-y", "0px");
     pilotCraft.classList.add("is-deployed");
     playSound("sub-start");
     updatePilotUpgrade();
@@ -98,12 +107,39 @@
     if (pilotFrame) window.cancelAnimationFrame(pilotFrame);
     pilotFrame = 0;
     pilotLastFrameTime = 0;
+    window.clearTimeout(pilotDriftTimer);
+    pilotDriftTimer = 0;
     pilotCraft.hidden = true;
     pilotCraft.setAttribute("aria-hidden", "true");
     pilotCraft.classList.remove("is-deployed", "is-steering-left");
     pilotControls.hidden = true;
     playSound("sub-stop");
     updatePilotUpgrade();
+  }
+
+  function spawnPilotWake(steer, dive) {
+    if (reducedMotion || !pilotCraft) return;
+    const bounds = pilotCraft.getBoundingClientRect();
+    const side = steer ? -Math.sign(steer) : (Math.random() < 0.5 ? -1 : 1);
+    for (let index = 0; index < 2; index += 1) {
+      const particle = document.createElement("span");
+      particle.className = "pilot-wake-particle";
+      particle.setAttribute("aria-hidden", "true");
+      particle.style.left = `${bounds.left + bounds.width / 2 + side * (38 + index * 9)}px`;
+      particle.style.top = `${bounds.top + bounds.height / 2 + (dive ? -10 : 10) + (Math.random() - 0.5) * 16}px`;
+      particle.style.setProperty("--wake-x", `${side * (18 + Math.random() * 22)}px`);
+      particle.style.setProperty("--wake-y", `${(Math.random() - 0.5) * 30}px`);
+      document.body.append(particle);
+      particle.addEventListener("animationend", () => particle.remove(), { once: true });
+    }
+  }
+
+  function scrollPilotPage(distance) {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollBy(0, distance);
+    root.style.scrollBehavior = previousScrollBehavior;
   }
 
   function animatePilotSub(timestamp) {
@@ -116,10 +152,19 @@
     const wallPercent = Number(document.body.dataset.trenchZone) || 0;
     const wallInset = window.innerWidth * wallPercent / 100;
     const horizontalLimit = Math.max(0, window.innerWidth / 2 - wallInset - 78);
-    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 300 * elapsed));
+    pilotX = Math.max(-horizontalLimit, Math.min(horizontalLimit, pilotX + steer * 4500 * elapsed));
     pilotCraft.style.setProperty("--pilot-x", `${pilotX}px`);
     pilotCraft.classList.toggle("is-steering-left", steer < 0);
-    if (dive || steer) window.scrollBy(0, dive * 245 * elapsed);
+    pilotCraft.classList.toggle("is-gliding", Boolean(dive || steer));
+    if (dive) scrollPilotPage(dive * 3675 * elapsed);
+    if ((dive || steer) && timestamp - pilotLastWakeTime > 85) {
+      spawnPilotWake(steer, dive);
+      pilotLastWakeTime = timestamp;
+    }
+    if ((dive || steer) && timestamp - pilotLastSplashSoundTime > 950) {
+      playSound("sub-splash");
+      pilotLastSplashSoundTime = timestamp;
+    }
     if (timestamp - pilotLastSoundTime > 520) {
       playSound("sub-engine", { dive, steer });
       pilotLastSoundTime = timestamp;
@@ -135,7 +180,25 @@
 
   function stopPilotMovement(key) {
     pilotKeys.delete(key);
-    if (pilotKeys.size === 0) pilotLastFrameTime = 0;
+    if (pilotKeys.size === 0) {
+      pilotLastFrameTime = 0;
+      pilotCraft?.classList.remove("is-gliding", "is-steering-left");
+    }
+  }
+
+  function followPilotScroll() {
+    const currentScrollY = window.scrollY;
+    if (pilotActive && pilotCraft) {
+      const scrollDelta = currentScrollY - pilotPreviousScrollY;
+      pilotY = Math.max(-34, Math.min(34, pilotY + Math.max(-10, Math.min(10, scrollDelta * 0.08))));
+      pilotCraft.style.setProperty("--pilot-y", `${pilotY}px`);
+      window.clearTimeout(pilotDriftTimer);
+      pilotDriftTimer = window.setTimeout(() => {
+        pilotY = 0;
+        pilotCraft?.style.setProperty("--pilot-y", "0px");
+      }, 260);
+    }
+    pilotPreviousScrollY = currentScrollY;
   }
 
   function emitRarityBurst(animal, button) {
@@ -194,6 +257,76 @@
   function getDepthScrollY(element) {
     const section = element?.closest(".depth-section") || document.getElementById("lock");
     return Math.max(0, (section?.getBoundingClientRect().top || 0) + window.scrollY);
+  }
+
+  function getBarrierScrollY() {
+    return Math.round(getDepthScrollY(lock));
+  }
+
+  function scrollInstantlyToBarrier(targetY) {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, targetY);
+    root.style.scrollBehavior = previousScrollBehavior;
+  }
+
+  function isBarrierNestedScroller(target) {
+    return target instanceof Element && Boolean(target.closest(".project-panel-content, .career-record-panel"));
+  }
+
+  function syncBarrierPosition() {
+    if (lockUnlocked) return;
+    const targetY = getBarrierScrollY();
+    const scrollY = window.scrollY;
+    chainBarrier?.classList.toggle("is-active", scrollY >= targetY - 1);
+    if (scrollY > targetY + 1) scrollInstantlyToBarrier(targetY);
+  }
+
+  function stopWheelAtBarrier(event) {
+    if (lockUnlocked || event.deltaY <= 0 || isBarrierNestedScroller(event.target)) return;
+    const targetY = getBarrierScrollY();
+    const remaining = targetY - window.scrollY;
+    if (remaining > 0 && event.deltaY < remaining) return;
+    event.preventDefault();
+    chainBarrier?.classList.add("is-active");
+    if (remaining > 1) scrollInstantlyToBarrier(targetY);
+  }
+
+  let barrierTouchY = null;
+  function trackBarrierTouchStart(event) {
+    barrierTouchY = event.touches.length ? event.touches[0].clientY : null;
+  }
+
+  function stopTouchAtBarrier(event) {
+    if (lockUnlocked || isBarrierNestedScroller(event.target) || !event.touches.length) return;
+    const touchY = event.touches[0].clientY;
+    const movingDownPage = barrierTouchY !== null && barrierTouchY > touchY;
+    barrierTouchY = touchY;
+    if (!movingDownPage) return;
+    const targetY = getBarrierScrollY();
+    const remaining = targetY - window.scrollY;
+    const swipeDistance = Math.max(0, window.innerHeight * 0.9);
+    if (remaining > swipeDistance) return;
+    event.preventDefault();
+    chainBarrier?.classList.add("is-active");
+    if (remaining > 1) scrollInstantlyToBarrier(targetY);
+  }
+
+  function stopKeyboardAtBarrier(event) {
+    if (lockUnlocked || isBarrierNestedScroller(event.target)) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest("button, input, textarea, select, a, [contenteditable='true']")) return;
+    const amount = event.key === "End" ? Infinity
+      : event.key === "ArrowDown" ? 48
+        : ["PageDown", " "].includes(event.key) ? window.innerHeight * 0.9 : 0;
+    if (!amount) return;
+    const targetY = getBarrierScrollY();
+    const remaining = targetY - window.scrollY;
+    if (amount < remaining) return;
+    event.preventDefault();
+    chainBarrier?.classList.add("is-active");
+    if (remaining > 1) scrollInstantlyToBarrier(targetY);
   }
 
   function acquireDepthLock(targetY, allowAscend) {
@@ -481,7 +614,7 @@
     if (lockUnlocked) return;
     lockUnlocked = true;
     try {
-      window.localStorage.setItem("shore-descent-lock-breached", "true");
+      window.sessionStorage.setItem(lockStorageKey, "true");
     } catch (error) {
       console.warn("Could not save the depth barrier state in this browser.", error);
     }
@@ -504,6 +637,7 @@
     lockMessage.textContent = message;
     openTreasure(lockChest);
     releaseDepthScroll?.();
+    syncBarrierPosition();
     showToast("The kilometer chain has shattered. Descent unlocked.");
   }
 
@@ -528,6 +662,29 @@
 
     lockMessage.textContent = "Strike one. The lock overheats and fractures; one strike remains.";
   }
+
+  if (lockUnlocked) {
+    lock.classList.add("is-broken");
+    chainBarrier?.classList.add("is-shattered");
+    const codeInput = document.getElementById("lock-code");
+    if (codeInput) codeInput.disabled = true;
+    const submitButton = lockForm?.querySelector('[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+    if (lockStrikeButton) lockStrikeButton.disabled = true;
+    if (lockMessage) lockMessage.textContent = "The chain has already been breached in this tab.";
+    if (lockChest) openTreasure(lockChest);
+  }
+
+  window.addEventListener("scroll", syncBarrierPosition, { passive: true });
+  window.addEventListener("scroll", followPilotScroll, { passive: true });
+  window.addEventListener("resize", syncBarrierPosition, { passive: true });
+  window.addEventListener("wheel", stopWheelAtBarrier, { passive: false });
+  window.addEventListener("touchstart", trackBarrierTouchStart, { passive: true });
+  window.addEventListener("touchmove", stopTouchAtBarrier, { passive: false });
+  window.addEventListener("touchend", () => { barrierTouchY = null; }, { passive: true });
+  window.addEventListener("touchcancel", () => { barrierTouchY = null; }, { passive: true });
+  window.addEventListener("keydown", stopKeyboardAtBarrier, true);
+  syncBarrierPosition();
 
   const gateSimulator = document.querySelector(".project-gate-simulator");
   if (gateSimulator) {
@@ -644,6 +801,7 @@
   window.addEventListener("blur", () => {
     pilotKeys.clear();
     pilotLastFrameTime = 0;
+    pilotCraft?.classList.remove("is-gliding", "is-steering-left");
   });
   document.querySelectorAll("[data-pilot-key]").forEach((button) => {
     const key = button.dataset.pilotKey;
@@ -706,12 +864,7 @@
     if (!Number.isFinite(depth)) return;
     const previousDepth = lastDepth;
     const descending = depth > previousDepth;
-    if (depth >= 1000 && !lockUnlocked) {
-      chainBarrier?.classList.add("is-active");
-      if (!releaseDepthScroll) releaseDepthScroll = acquireDepthLock(getDepthScrollY(lock), true);
-    } else if (depth < 1000 && !lockUnlocked) {
-      chainBarrier?.classList.remove("is-active");
-    }
+    syncBarrierPosition();
     const openingChest = document.querySelector('[data-project-depth][data-project-unlock-started="true"]:not([data-project-unlocked="true"])');
     if (descending && !releaseDepthScroll && !openingChest) {
       const nextChest = [...document.querySelectorAll("[data-project-depth]")]

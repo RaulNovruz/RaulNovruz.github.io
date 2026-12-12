@@ -307,6 +307,9 @@
       makeTone(92, 0.22, 0.045, "triangle", 66);
       makeTone(184, 0.16, 0.018, "sine", 220, 0.025);
       makeNoiseBurst(0.12, 0.025, "lowpass", 430, 180);
+    } else if (name === "sub-splash") {
+      makeNoiseBurst(0.2, 0.05, "lowpass", 1250, 340);
+      makeTone(310, 0.2, 0.025, "sine", 150, 0.025);
     } else if (name === "sub-stop") {
       makeTone(112, 0.34, 0.05, "sine", 48);
       makeNoiseBurst(0.2, 0.035, "lowpass", 520, 110, 0.04);
