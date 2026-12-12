@@ -9,7 +9,6 @@
   const toast = document.getElementById("expedition-toast");
   const lockForm = document.getElementById("lock-form");
   const lock = document.getElementById("iron-lock");
-  const lockStorageKey = "shore-descent-lock-breached-v2";
   const lockMessage = document.getElementById("lock-message");
   const strikeIndicators = [...document.querySelectorAll("#lock-strikes i")];
   const lockChest = document.querySelector(".lock-chest");
@@ -29,11 +28,6 @@
   let lastDepth = Number(document.getElementById("depth-value")?.textContent.replace(/\D/g, "")) || 0;
   let strikes = 0;
   let lockUnlocked = false;
-  try {
-    lockUnlocked = window.sessionStorage.getItem(lockStorageKey) === "true";
-  } catch (error) {
-    console.warn("Could not read the saved depth barrier state.", error);
-  }
   let toastTimer = 0;
   let sonarTimer = 0;
   let navigationTimer = 0;
@@ -618,11 +612,6 @@
   function breachLock(message) {
     if (lockUnlocked) return;
     lockUnlocked = true;
-    try {
-      window.sessionStorage.setItem(lockStorageKey, "true");
-    } catch (error) {
-      console.warn("Could not save the depth barrier state in this browser.", error);
-    }
     lock.classList.add("is-broken");
     chainBarrier?.classList.add("is-shattered");
     const codeInput = document.getElementById("lock-code");
@@ -666,18 +655,6 @@
     }
 
     lockMessage.textContent = "Strike one. The lock overheats and fractures; one strike remains.";
-  }
-
-  if (lockUnlocked) {
-    lock.classList.add("is-broken");
-    chainBarrier?.classList.add("is-shattered");
-    const codeInput = document.getElementById("lock-code");
-    if (codeInput) codeInput.disabled = true;
-    const submitButton = lockForm?.querySelector('[type="submit"]');
-    if (submitButton) submitButton.disabled = true;
-    if (lockStrikeButton) lockStrikeButton.disabled = true;
-    if (lockMessage) lockMessage.textContent = "The chain has already been breached in this tab.";
-    if (lockChest) openTreasure(lockChest);
   }
 
   window.addEventListener("scroll", syncBarrierPosition, { passive: true });

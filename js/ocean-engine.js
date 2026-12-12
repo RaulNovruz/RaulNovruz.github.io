@@ -210,6 +210,8 @@
   let previousDepth = null;
   let scrollFrame = 0;
   let sonarTimer = 0;
+  let factCardFadeTimer = 0;
+  let factCardDismissTimer = 0;
   let lastCreature = null;
   let shoreCrabLogged = false;
   const creatureMotions = new Map();
@@ -606,6 +608,8 @@
 
   function showFactCard(animal, button, reward) {
     if (!factCard) return;
+    window.clearTimeout(factCardFadeTimer);
+    window.clearTimeout(factCardDismissTimer);
     lastCreature = button;
     factCard.dataset.rarity = animal.rarity;
     factCard.style.setProperty("--rank-color", animal.rarityColor === "rainbow" ? "#ffd965" : animal.rarityColor);
@@ -619,12 +623,18 @@
       ? `+${reward.toLocaleString()} coins added to your ocean wallet`
       : "Already logged · no duplicate coin reward";
     factCard.querySelector(".marine-fact-copy").textContent = animal.fact;
+    factCard.classList.remove("is-dismissing");
     factCard.hidden = false;
+    factCardFadeTimer = window.setTimeout(() => factCard.classList.add("is-dismissing"), 5000);
+    factCardDismissTimer = window.setTimeout(closeFactCard, 10000);
   }
 
   function closeFactCard() {
     if (!factCard || factCard.hidden) return;
+    window.clearTimeout(factCardFadeTimer);
+    window.clearTimeout(factCardDismissTimer);
     factCard.hidden = true;
+    factCard.classList.remove("is-dismissing");
     if (lastCreature?.isConnected) lastCreature.focus({ preventScroll: true });
   }
 
